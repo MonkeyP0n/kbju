@@ -1,30 +1,73 @@
 // Сервис-воркер: приложение работает без интернета и само подхватывает новую версию.
-// index.html берётся из сети, если она есть, иначе из памяти. Увеличьте VERSION, если меняете значки.
-const VERSION = "kbju-1";
-const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
+// При публикации новой версии приложения увеличивайте VERSION, чтобы устройства создали новый кэш.
+const VERSION = "kbju-2";
 
-self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+const FILES = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./icon-maskable-512.png",
+  "./apple-touch-icon.png"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open(VERSION)
+      .then(cache => cache.addAll(FILES))
+      .then(() => self.skipWaiting())
+  );
 });
 
-self.addEventListener("activate", e => {
-  e.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys =>
+        Promise.all(
+          keys
+            .filter(key => key !== VERSION)
+            .map(key => caches.delete(key))
+        )
+      )
       .then(() => self.clients.claim())
   );
 });
 
-self.addEventListener("fetch", e => {
-  const req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
-  const isPage = req.mode === "navigate" || req.url.endsWith("/index.html");
+self.addEventListener("fetch", event => {
+  const request = event.request;
+
+  if (
+    request.method !== "GET" ||
+    new URL(request.url).origin !== self.location.origin
+  ) {
+    return;
+  }
+
+  const isPage =
+    request.mode === "navigate" ||
+    new URL(request.url).pathname.endsWith("/index.html");
+
   if (isPage) {
-    e.respondWith(
-      fetch(req, { cache: "no-cache" })
-        .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put("./index.html", copy)); return res; })
+    event.respondWith(
+      fetch(request, { cache: "no-cache" })
+        .then(response => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(VERSION).then(cache =>
+              cache.put("./index.html", copy)
+            );
+          }
+          return response;
+        })
         .catch(() => caches.match("./index.html"))
     );
-  } else {
-    e.respondWith(caches.match(req).then(hit => hit || fetch(req)));
+    return;
   }
+
+  event.respondWith(
+    caches.match(request).then(cachedResponse =>
+      cachedResponse || fetch(request)
+    )
+  );
 });
