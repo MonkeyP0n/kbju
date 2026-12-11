@@ -36,6 +36,10 @@ button{cursor:pointer;background:var(--acc);color:var(--on);border-color:var(--a
 button.del{width:auto;background:none;color:var(--mute);border-color:var(--line);padding:6px 11px;min-height:36px}
 textarea{font:13px/1.4 ui-monospace,monospace;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;width:100%;min-height:90px}
 button.alt{background:none;color:var(--acc)}
+dialog.editDialog{width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);margin:auto;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card);color:var(--fg)}
+dialog.editDialog::backdrop{background:rgba(0,0,0,.45)}
+.editActions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+.editActions button{width:auto}
 #result{margin-top:10px}
 li.meal{border-top-width:2px;padding-top:12px;align-items:flex-start}
 li.meal>span{flex:1}
@@ -43,6 +47,9 @@ li.meal b{font-size:17px}
 #list li.food{font-size:13px;padding-left:16px;border-top-style:dashed}
 #list li.food small{font-size:12px}
 #list li.food button.del{min-height:30px;padding:3px 9px;font-size:14px}
+.foodActions{display:flex;gap:6px;flex-shrink:0}
+.foodActions button.edit{width:auto;min-height:30px;padding:3px 9px;font-size:14px;background:none;color:var(--acc);border-color:var(--line)}
+@media (max-width:420px){dialog.editDialog form{grid-template-columns:1fr}.editActions{position:sticky;bottom:-16px;padding:10px 0 0;background:var(--card)}}
 button.conf{width:auto;min-height:36px;padding:6px 12px;white-space:nowrap;flex-shrink:0}
 .pbar{margin:6px 0 3px}
 .bar.st-under i{background:var(--blue)}.bar.st-ok i{background:var(--acc)}.bar.st-over i{background:var(--over)}
@@ -165,8 +172,43 @@ small,.note{color:var(--mute);font-size:13px;display:block}
   <button type="submit" class="alt">Загрузить из поля</button></form>
  <small id="xmsg" aria-live="polite"></small>
 </details>
-<p class="note">Клетчатка в стандартной базе указана приблизительно; для точности сверяйте упаковку. Значения продуктов в списке средние и приблизительные. Записи хранятся только на этом устройстве. Версия приложения: 1.4.</p>
+<p class="note">Клетчатка в стандартной базе указана приблизительно; для точности сверяйте упаковку. Значения продуктов в списке средние и приблизительные. Записи хранятся только на этом устройстве. Версия приложения: 1.6.</p>
 </main>
+<dialog id="editDialog" class="editDialog" aria-labelledby="editTitle">
+ <form id="editForm">
+  <h2 id="editTitle" class="wide">Редактировать запись</h2>
+  <label class="wide">Приём пищи<select id="eMeal"><option>Завтрак</option><option>Обед</option><option>Перекус</option><option>Ужин</option></select></label>
+  <label class="wide">Название<input id="eName" maxlength="60" required></label>
+  <label class="wide">Вес, г<input id="eGrams" type="number" min="1" max="5000" step="any" required></label>
+  <label>Калории, ккал<input id="eK" type="number" min="0" max="10000" step="any" required></label>
+  <label>Белки, г<input id="eB" type="number" min="0" max="1000" step="any" required></label>
+  <label>Жиры, г<input id="eJ" type="number" min="0" max="1000" step="any" required></label>
+  <label>Углеводы, г<input id="eU" type="number" min="0" max="1000" step="any" required></label>
+  <label class="wide">Клетчатка, г<input id="eF" type="number" min="0" max="200" step="any" required></label>
+  <small class="wide" id="editHint">При изменении веса итоговые КБЖУ пересчитываются пропорционально. Можно отдельно изменить любое итоговое поле.</small>
+  <div class="editActions">
+   <button type="button" id="eCancel" class="alt">Отмена</button>
+   <button type="submit">Сохранить</button>
+  </div>
+ </form>
+</dialog>
+<dialog id="editFoodDialog" class="editDialog" aria-labelledby="editFoodTitle">
+ <form id="editFoodForm">
+  <h2 id="editFoodTitle" class="wide">Редактировать продукт</h2>
+  <label class="wide">Название<input id="efName" maxlength="60" required></label>
+  <label>Калории, ккал / 100 г<input id="efK" type="number" min="0" max="900" step="any" required></label>
+  <label>Белки, г / 100 г<input id="efB" type="number" min="0" max="100" step="any" required></label>
+  <label>Жиры, г / 100 г<input id="efJ" type="number" min="0" max="100" step="any" required></label>
+  <label>Углеводы, г / 100 г<input id="efU" type="number" min="0" max="100" step="any" required></label>
+  <label>Клетчатка, г / 100 г<input id="efF" type="number" min="0" max="100" step="any" required></label>
+  <label class="wide">Вес одной штуки, г (необязательно)<input id="efPc" type="number" min="1" max="2000" step="any"></label>
+  <label class="wide" style="display:flex;gap:8px;align-items:center;color:var(--fg)"><input type="checkbox" id="efFast" style="width:auto"> Быстрые углеводы</label>
+  <div class="editActions">
+   <button type="button" id="efCancel" class="alt">Отмена</button>
+   <button type="submit">Сохранить</button>
+  </div>
+ </form>
+</dialog>
 <script>
 const BASE=[["Куриная грудка варёная",165,31,3.6,0],["Говядина тушёная",232,26,14,0],["Лосось запечённый",206,22,12,0],["Яйцо варёное",155,12.6,10.6,1.1,50],["Яйцо жареное",196,13.6,14.8,0.8,50],["Творог 5%",121,17,5,1.8],["Молоко 2,5%",52,2.8,2.5,4.7],["Кефир 2,5%",50,2.8,2.5,3.9],["Сыр твёрдый",360,25,28,0],["Гречка варёная",110,4.2,1.1,21],["Гречка сухая",313,12.6,3.3,62.1],["Рис белый варёный",130,2.7,0.3,28],["Рис белый сухой",333,7,0.6,74],["Овсянка на воде",71,2.5,1.5,12],["Овсянка на молоке",102,3.2,4.1,14.2],["Овсяные хлопья сухие",342,12,6.2,60],["Пшённая каша варёная",90,3,0.9,17],["Пшено сухое",348,11.5,3.3,66.5],["Перловая каша варёная",109,3.1,0.4,22.2],["Перловка сухая",324,9.3,1.1,73.7],["Макароны варёные",158,5.8,0.9,31],["Картофель варёный",86,1.7,0.1,20],["Хлеб пшеничный",265,9,3.2,49],["Хлеб ржаной",210,6.6,1.2,41],["Огурец",15,0.7,0.1,3.6],["Помидор",18,0.9,0.2,3.9],["Яблоко",52,0.3,0.2,14],["Банан",89,1.1,0.3,23],["Масло подсолнечное",899,0,99.9,0],["Масло сливочное 82%",748,0.5,82.5,0.8],["Орехи грецкие",654,15,65,14],["Сахар",398,0,0,99.7]];
 const FIBER_BASE = {'Куриная грудка варёная': 0, 'Говядина тушёная': 0, 'Лосось запечённый': 0, 'Яйцо варёное': 0, 'Яйцо жареное': 0, 'Творог 5%': 0, 'Молоко 2,5%': 0, 'Кефир 2,5%': 0, 'Сыр твёрдый': 0, 'Гречка варёная': 2.7, 'Гречка сухая': 10, 'Рис белый варёный': 0.4, 'Рис белый сухой': 1.3, 'Овсянка на воде': 1.7, 'Овсянка на молоке': 1.5, 'Овсяные хлопья сухие': 8.0, 'Пшённая каша варёная': 0.8, 'Пшено сухое': 3.6, 'Перловая каша варёная': 2.1, 'Перловка сухая': 8.2, 'Макароны варёные': 1.8, 'Картофель варёный': 1.8, 'Хлеб пшеничный': 2.7, 'Хлеб ржаной': 5.8, 'Огурец': 0.5, 'Помидор': 1.2, 'Яблоко': 2.4, 'Банан': 2.6, 'Масло подсолнечное': 0, 'Масло сливочное 82%': 0, 'Орехи грецкие': 6.7, 'Сахар': 0};
@@ -201,8 +243,9 @@ function fillFoods(){const s=$("food");s.textContent="";foods().forEach((f,i)=>s
 function renderFoods(){
  const ul=$("foodList");ul.textContent="";
  foods().forEach(f=>{
-  const li=document.createElement("li"),sp=document.createElement("span"),sm=document.createElement("small"),b=document.createElement("button");
+  const li=document.createElement("li"),sp=document.createElement("span"),sm=document.createElement("small"),b=document.createElement("button"),edit=document.createElement("button");
   sp.textContent=f[0]+(isFast(f[0])?" (быстрые углеводы)":"")+(S.black.includes(f[0])?" (в чёрном списке)":"");sm.textContent=`${f1(f[1])} ккал · Б ${f1(f[2])} · Ж ${f1(f[3])} · У ${f1(f[4])} · клетчатка ${f1(nutrient(f,4))} г на 100 г`+(f[5]?` · 1 шт ≈ ${f1(f[5])} г`:"");sp.append(sm);
+  edit.type="button";edit.className="del";edit.textContent="Изменить";edit.setAttribute("aria-label","Редактировать продукт: "+f[0]);edit.onclick=()=>openFoodEdit(f);
   b.type="button";b.className="del";b.textContent="×";b.setAttribute("aria-label","Удалить из списка: "+f[0]);
   b.onclick=()=>removeFood(f);
   const bl=document.createElement("button"),on=S.black.includes(f[0]);
@@ -212,10 +255,52 @@ function renderFoods(){
   const fb=document.createElement("button"),fon=isFast(f[0]);
   fb.type="button";fb.className="del";fb.textContent=fon?"Не быстрые":"Быстрые";fb.setAttribute("aria-label",(fon?"Снять отметку быстрых углеводов: ":"Отметить быстрыми углеводами: ")+f[0]);
   fb.onclick=()=>{S.fast=fon?fastList().filter(n=>n!==f[0]):fastList().concat(f[0]);save();renderFoods();render()};
-  act.append(fb,bl,b);li.append(sp,act);ul.append(li)});
+  act.append(edit,fb,bl,b);li.append(sp,act);ul.append(li)});
  if(!foods().length)ul.innerHTML="<li><small>Список пуст. Добавьте продукт или верните стандартные.</small></li>";
  $("restore").hidden=!S.hidden.length;
 }
+let editingFood=null;
+function openFoodEdit(f){
+ editingFood=f;
+ $("efName").value=f[0];
+ $("efK").value=f1(f[1]);$("efB").value=f1(f[2]);$("efJ").value=f1(f[3]);$("efU").value=f1(f[4]);$("efF").value=f1(nutrient(f,4));
+ $("efPc").value=f[5]?f1(f[5]):"";
+ $("efFast").checked=isFast(f[0]);
+ if(typeof $("editFoodDialog").showModal==="function")$("editFoodDialog").showModal();else $("editFoodDialog").setAttribute("open","");
+ $("efName").focus();
+}
+function closeFoodEdit(){if($("editFoodDialog").close)$("editFoodDialog").close();else $("editFoodDialog").removeAttribute("open");editingFood=null}
+$("efCancel").onclick=closeFoodEdit;
+$("editFoodDialog").addEventListener("cancel",e=>{e.preventDefault();closeFoodEdit()});
+$("editFoodForm").onsubmit=e=>{
+ e.preventDefault();
+ if(!editingFood)return;
+ const oldName=editingFood[0],newName=$("efName").value.trim();
+ if(!newName)return;
+ const updated=[newName,+$("efK").value,+$("efB").value,+$("efJ").value,+$("efU").value,$("efPc").value>0?+$("efPc").value:null,+$("efF").value];
+ normalizeFood(updated);
+ const ownIndex=S.own.indexOf(editingFood);
+ if(ownIndex>=0){
+  S.own=S.own.filter((f,i)=>i!==ownIndex&&f[0]!==newName);
+  S.own.unshift(updated);
+ }else{
+  if(!S.hidden.includes(oldName))S.hidden.push(oldName);
+  S.own=S.own.filter(f=>f[0]!==newName);
+  S.own.unshift(updated);
+ }
+ if(BASE.some(f=>f[0]===newName)&&!S.hidden.includes(newName))S.hidden.push(newName);
+ if(oldName!==newName){
+  S.fast=fastList().map(n=>n===oldName?newName:n);
+  S.black=(S.black||[]).map(n=>n===oldName?newName:n);
+ }else if($("efFast").checked){
+  if(!fastList().includes(newName))S.fast=fastList().concat(newName);
+ }else{
+  S.fast=fastList().filter(n=>n!==newName);
+ }
+ if(!$("efFast").checked&&oldName!==newName)S.fast=fastList().filter(n=>n!==newName);
+ (S.set||[]).forEach(p=>{if(p.f[0]===oldName)p.f=updated.slice()});
+ save();closeFoodEdit();fillFoods();render();
+};
 function removeFood(f){
  const i=S.own.indexOf(f);
  if(i>=0)S.own.splice(i,1);else S.hidden.push(f[0]);
@@ -305,10 +390,13 @@ function render(){
  ul.append(head);
  inMeal.forEach(it=>{
   const v=[0,1,2,3,4].map(k=>nutrient(it.f,k)*it.g/100);v.forEach((x,k)=>sum[k]+=x);
-  const li=document.createElement("li"),sp=document.createElement("span"),sm=document.createElement("small"),b=document.createElement("button");li.className="food";
+  const li=document.createElement("li"),sp=document.createElement("span"),sm=document.createElement("small"),actions=document.createElement("div"),edit=document.createElement("button"),b=document.createElement("button");li.className="food";
   sp.textContent=`${it.f[0]}, ${qty(it.f,it.g,true)}`;sm.textContent=`${f1(v[0])} ккал · Б ${f1(v[1])} · Ж ${f1(v[2])} · У ${f1(v[3])} · клетчатка ${f1(nutrient(it.f,4)*it.g/100)} г`+(isFast(it.f[0])&&v[3]>0?" · быстрые углеводы":"");sp.append(sm);
+  actions.className="foodActions";
+  edit.type="button";edit.className="edit";edit.textContent="Изменить";edit.setAttribute("aria-label","Редактировать "+it.f[0]);edit.onclick=()=>openEdit(it);
   b.className="del";b.textContent="×";b.setAttribute("aria-label","Удалить "+it.f[0]);
-  b.onclick=()=>{items.splice(items.indexOf(it),1);save();render()};li.append(sp,b);ul.append(li)})});
+  b.onclick=()=>{items.splice(items.indexOf(it),1);save();render()};
+  actions.append(edit,b);li.append(sp,actions);ul.append(li)})});
  const t=$("totals");t.textContent="";
  ["Калории","Белки","Жиры","Углеводы","Клетчатка"].forEach((name,k)=>{
   const n=dayNorm(k)??(S.norm&&S.norm[k]),u=k?"г":"ккал",d=document.createElement("div");
@@ -317,6 +405,47 @@ function render(){
   t.append(d)});
  $("normNote").textContent=S.norm||[0,1,2,3,4].some(k=>dayNorm(k)!=null)?"":"Чтобы видеть остаток до нормы, рассчитайте её ниже.";
 }
+let editingItem=null,editingDay=null,editBase=null;
+function openEdit(it){
+ editingItem=it;editingDay=$("day").value;
+ editBase=[0,1,2,3,4].map(k=>nutrient(it.f,k));
+ $("eMeal").value=it.m&&MEALS.includes(it.m)?it.m:"Завтрак";
+ $("eName").value=it.f[0];$("eGrams").value=f1(it.g);
+ ["eK","eB","eJ","eU","eF"].forEach((id,k)=>$(id).value=f1(nutrient(it.f,k)*it.g/100));
+ if(typeof $("editDialog").showModal==="function")$("editDialog").showModal();else $("editDialog").setAttribute("open","");
+ $("eName").focus();
+}
+function closeEdit(){$("editDialog").close?$("editDialog").close():$("editDialog").removeAttribute("open");editingItem=null;editingDay=null;editBase=null}
+function recalcEditTotals(){
+ if(!editBase||!editingItem)return;
+ const g=+$("eGrams").value;
+ if(!(g>0))return;
+ ["eK","eB","eJ","eU","eF"].forEach((id,k)=>$(id).value=f1(editBase[k]*g/100));
+}
+$("eGrams").oninput=recalcEditTotals;
+["eK","eB","eJ","eU","eF"].forEach((id,k)=>{
+ $(id).oninput=()=>{
+  if(!editBase)return;
+  const g=+$("eGrams").value,v=+$(id).value;
+  if(g>0&&Number.isFinite(v))editBase[k]=v*100/g;
+ };
+});
+$("eCancel").onclick=closeEdit;
+$("editDialog").addEventListener("cancel",e=>{e.preventDefault();closeEdit()});
+$("editForm").onsubmit=e=>{
+ e.preventDefault();
+ if(!editingItem||!editingDay||!editBase)return;
+ const dayItems=S.days[editingDay]||[];
+ const i=dayItems.indexOf(editingItem);
+ if(i<0){closeEdit();return}
+ const name=$("eName").value.trim(),grams=+$("eGrams").value;
+ if(!name||!(grams>0))return;
+ const f=editingItem.f.slice();
+ f[0]=name;
+ f[1]=editBase[0];f[2]=editBase[1];f[3]=editBase[2];f[4]=editBase[3];f[6]=editBase[4];
+ dayItems[i]={f,g:grams,m:$("eMeal").value};
+ save();closeEdit();render();
+};
 $("food").onchange=per;$("pFood").onchange=pUnit;$("day").onchange=render;
 $("add").onsubmit=e=>{e.preventDefault();const d=$("day").value;if(!d||!foods()[$("food").value])return;(S.days[d]||=[]).push({f:foods()[$("food").value].slice(),g:+$("grams").value*(foods()[$("food").value][5]||1),m:$("meal").value});save();render()};
 $("own").onsubmit=e=>{e.preventDefault();const name=$("oName").value.trim();if(!name)return;
