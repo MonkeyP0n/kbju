@@ -108,6 +108,7 @@ small,.note{color:var(--mute);font-size:13px;display:block}
   <label>Белки, г<input id="t1" type="number" min="1" max="1000" step="any"></label>
   <label>Жиры, г<input id="t2" type="number" min="1" max="1000" step="any"></label>
   <label>Углеводы, г<input id="t3" type="number" min="1" max="1500" step="any"></label>
+   <label>Клетчатка, г<input id="t4" type="number" min="0" max="200" step="any"></label>
   <button type="button" id="rest" class="wide alt">Подставить остаток нормы на выбранный день</button>
   <label class="wide">Приём пищи для записи<select id="pMeal"><option>Завтрак</option><option>Обед</option><option>Перекус</option><option>Ужин</option></select></label>
   <button type="button" id="restMeal" class="wide alt">Подставить цель этого приёма пищи</button>
@@ -120,13 +121,14 @@ small,.note{color:var(--mute);font-size:13px;display:block}
 </section>
 <details>
  <summary>Список продуктов: добавить или удалить</summary>
- <small>Значения на 100 г, как на упаковке.</small>
+ <small>Значения на 100 г, как на упаковке. Клетчатку указывайте по упаковке.</small>
  <form id="own">
   <label class="wide">Название<input id="oName" required maxlength="60"></label>
   <label>Калории, ккал<input id="oK" type="number" min="0" max="900" step="any" required></label>
   <label>Белки, г<input id="oB" type="number" min="0" max="100" step="any" required></label>
   <label>Жиры, г<input id="oJ" type="number" min="0" max="100" step="any" required></label>
   <label>Углеводы, г<input id="oU" type="number" min="0" max="100" step="any" required></label>
+   <label>Клетчатка, г<input id="oF" type="number" min="0" max="100" step="any" value="0" required></label>
   <label class="wide" style="display:flex;gap:8px;align-items:center;color:var(--fg)"><input type="checkbox" id="oFast" style="width:auto"> Быстрые углеводы</label>
   <label class="wide">Вес одной штуки, г (если считаете поштучно)<input id="oPc" type="number" min="1" max="2000" step="any"></label>
   <button class="wide">Добавить в список</button>
@@ -163,14 +165,25 @@ small,.note{color:var(--mute);font-size:13px;display:block}
   <button type="submit" class="alt">Загрузить из поля</button></form>
  <small id="xmsg" aria-live="polite"></small>
 </details>
-<p class="note">Значения продуктов в списке средние и приблизительные. Записи хранятся только на этом устройстве. Версия приложения: 1.3.</p>
+<p class="note">Клетчатка в стандартной базе указана приблизительно; для точности сверяйте упаковку. Значения продуктов в списке средние и приблизительные. Записи хранятся только на этом устройстве. Версия приложения: 1.4.</p>
 </main>
 <script>
 const BASE=[["Куриная грудка варёная",165,31,3.6,0],["Говядина тушёная",232,26,14,0],["Лосось запечённый",206,22,12,0],["Яйцо варёное",155,12.6,10.6,1.1,50],["Яйцо жареное",196,13.6,14.8,0.8,50],["Творог 5%",121,17,5,1.8],["Молоко 2,5%",52,2.8,2.5,4.7],["Кефир 2,5%",50,2.8,2.5,3.9],["Сыр твёрдый",360,25,28,0],["Гречка варёная",110,4.2,1.1,21],["Гречка сухая",313,12.6,3.3,62.1],["Рис белый варёный",130,2.7,0.3,28],["Рис белый сухой",333,7,0.6,74],["Овсянка на воде",71,2.5,1.5,12],["Овсянка на молоке",102,3.2,4.1,14.2],["Овсяные хлопья сухие",342,12,6.2,60],["Пшённая каша варёная",90,3,0.9,17],["Пшено сухое",348,11.5,3.3,66.5],["Перловая каша варёная",109,3.1,0.4,22.2],["Перловка сухая",324,9.3,1.1,73.7],["Макароны варёные",158,5.8,0.9,31],["Картофель варёный",86,1.7,0.1,20],["Хлеб пшеничный",265,9,3.2,49],["Хлеб ржаной",210,6.6,1.2,41],["Огурец",15,0.7,0.1,3.6],["Помидор",18,0.9,0.2,3.9],["Яблоко",52,0.3,0.2,14],["Банан",89,1.1,0.3,23],["Масло подсолнечное",899,0,99.9,0],["Масло сливочное 82%",748,0.5,82.5,0.8],["Орехи грецкие",654,15,65,14],["Сахар",398,0,0,99.7]];
+const FIBER_BASE = {'Куриная грудка варёная': 0, 'Говядина тушёная': 0, 'Лосось запечённый': 0, 'Яйцо варёное': 0, 'Яйцо жареное': 0, 'Творог 5%': 0, 'Молоко 2,5%': 0, 'Кефир 2,5%': 0, 'Сыр твёрдый': 0, 'Гречка варёная': 2.7, 'Гречка сухая': 10, 'Рис белый варёный': 0.4, 'Рис белый сухой': 1.3, 'Овсянка на воде': 1.7, 'Овсянка на молоке': 1.5, 'Овсяные хлопья сухие': 8.0, 'Пшённая каша варёная': 0.8, 'Пшено сухое': 3.6, 'Перловая каша варёная': 2.1, 'Перловка сухая': 8.2, 'Макароны варёные': 1.8, 'Картофель варёный': 1.8, 'Хлеб пшеничный': 2.7, 'Хлеб ржаной': 5.8, 'Огурец': 0.5, 'Помидор': 1.2, 'Яблоко': 2.4, 'Банан': 2.6, 'Масло подсолнечное': 0, 'Масло сливочное 82%': 0, 'Орехи грецкие': 6.7, 'Сахар': 0};
+BASE.forEach(f=>{if(f.length===5)f.push(null);f[6]=FIBER_BASE[f[0]]??0});
+const nutrient=(f,k)=>k===4?(Number(f[6])||0):(Number(f[k+1])||0);
 const $=id=>document.getElementById(id);
 const fresh=()=>({own:[],days:{},norm:null,set:[],hidden:[],goals:{},black:[],t1d:false,carbDay:null,prof:null,fast:null,noFast:null,done:{}});
 let S=fresh();
 try{Object.assign(S,JSON.parse(localStorage.getItem("kbju"))||{})}catch(e){}
+// Мягкая миграция данных версии 1.3: старые записи сохраняются, клетчатка для них = 0.
+const normalizeFood=f=>{if(!Array.isArray(f))return f;if(f.length===5)f.push(null,0);else if(f.length===6)f.push(0);else if(f.length<7){while(f.length<7)f.push(0)}return f};
+(S.own||[]).forEach(normalizeFood);
+(S.set||[]).forEach(p=>normalizeFood(p.f));
+Object.values(S.days||{}).forEach(items=>(items||[]).forEach(it=>normalizeFood(it.f)));
+if(S.norm&&S.norm.length<5)S.norm[4]=25;
+Object.values(S.goals||{}).forEach(g=>{if(Array.isArray(g)&&g.length<5)g[4]=null});
+
 let stored=true;
 function save(){try{localStorage.setItem("kbju",JSON.stringify(S))}catch(e){stored=false}}
 const foods=()=>S.own.concat(BASE.filter(f=>!S.hidden.includes(f[0])));
@@ -189,7 +202,7 @@ function renderFoods(){
  const ul=$("foodList");ul.textContent="";
  foods().forEach(f=>{
   const li=document.createElement("li"),sp=document.createElement("span"),sm=document.createElement("small"),b=document.createElement("button");
-  sp.textContent=f[0]+(isFast(f[0])?" (быстрые углеводы)":"")+(S.black.includes(f[0])?" (в чёрном списке)":"");sm.textContent=`${f1(f[1])} ккал · Б ${f1(f[2])} · Ж ${f1(f[3])} · У ${f1(f[4])} на 100 г`+(f[5]?` · 1 шт ≈ ${f1(f[5])} г`:"");sp.append(sm);
+  sp.textContent=f[0]+(isFast(f[0])?" (быстрые углеводы)":"")+(S.black.includes(f[0])?" (в чёрном списке)":"");sm.textContent=`${f1(f[1])} ккал · Б ${f1(f[2])} · Ж ${f1(f[3])} · У ${f1(f[4])} · клетчатка ${f1(nutrient(f,4))} г на 100 г`+(f[5]?` · 1 шт ≈ ${f1(f[5])} г`:"");sp.append(sm);
   b.type="button";b.className="del";b.textContent="×";b.setAttribute("aria-label","Удалить из списка: "+f[0]);
   b.onclick=()=>removeFood(f);
   const bl=document.createElement("button"),on=S.black.includes(f[0]);
@@ -213,10 +226,10 @@ function removeFood(f){
  box.append(b);
 }
 function pUnit(){if(foods()[$("pFood").value])unitUI("pFood","pMax","pLabel","Есть в наличии",6,300)}
-function per(){const f=foods()[$("food").value];if(!f){$("per").textContent="Список продуктов пуст.";return}unitUI("food","grams","gLabel","Вес",1,100);$("per").textContent=(f[5]?`1 шт ≈ ${f1(f[5])} г. `:"")+`На 100 г: ${f1(f[1])} ккал · Б ${f1(f[2])} · Ж ${f1(f[3])} · У ${f1(f[4])}`}
+function per(){const f=foods()[$("food").value];if(!f){$("per").textContent="Список продуктов пуст.";return}unitUI("food","grams","gLabel","Вес",1,100);$("per").textContent=(f[5]?`1 шт ≈ ${f1(f[5])} г. `:"")+`На 100 г: ${f1(f[1])} ккал · Б ${f1(f[2])} · Ж ${f1(f[3])} · У ${f1(f[4])} · клетчатка ${f1(nutrient(f,4))} г`}
 const SHARE={"Завтрак":.25,"Обед":.35,"Перекус":.15,"Ужин":.25};
 const MEALS=Object.keys(SHARE);
-const total=items=>[0,1,2,3].map(k=>items.reduce((a,it)=>a+it.f[k+1]*it.g/100,0));
+const total=items=>[0,1,2,3,4].map(k=>items.reduce((a,it)=>a+nutrient(it.f,k)*it.g/100,0));
 // обычная цель приёма: своя, а если не задана, то доля дневной нормы
 const CSHARE={"Завтрак":.25,"Обед":.30,"Перекус":.15,"Ужин":.30};
 const base=(m,k)=>S.goals[m]?.[k]??(S.norm?S.norm[k]*(k===3&&S.t1d?CSHARE[m]:SHARE[m]):null);
@@ -235,7 +248,7 @@ function mealTargets(k){
   if(b[i]==null){t[i]=null;return}
   t[i]=fixedCarbs?b[i]:Math.max(b[i]*.5,b[i]+carry[i]);
   if(done[m]&&!fixedCarbs){
-   const eaten=items.filter(it=>it.m===m).reduce((a,it)=>a+it.f[k+1]*it.g/100,0);
+   const eaten=items.filter(it=>it.m===m).reduce((a,it)=>a+nutrient(it.f,k)*it.g/100,0);
    const next=MEALS.map((x,j)=>j).filter(j=>j>i&&b[j]!=null);
    next.forEach(j=>carry[j]+=(t[i]-eaten)/next.length);
   }
@@ -244,13 +257,13 @@ function mealTargets(k){
 }
 function mealNorm(meal){
  const i=MEALS.indexOf(meal);
- if(i<0||![0,1,2,3].some(k=>base(meal,k)!=null))return null;
- return [0,1,2,3].map(k=>mealTargets(k)[i]);
+ if(i<0||![0,1,2,3,4].some(k=>base(meal,k)!=null))return null;
+ return [0,1,2,3,4].map(k=>mealTargets(k)[i]);
 }
 // Полоска приёма пищи: красная при переборе больше 20% хотя бы по одному показателю,
 // иначе синяя при недоборе больше 20%, иначе зелёная.
 function mealProgress(ms,goal){
- const r=[0,1,2,3].map(k=>goal[k]>0?ms[k]/goal[k]:null),have=r.filter(v=>v!=null);
+ const r=[0,1,2,3,4].map(k=>goal[k]>0?ms[k]/goal[k]:null),have=r.filter(v=>v!=null);
  if(!have.length)return null;
  const main=r[0]??have.reduce((a,v)=>a+v,0)/have.length;
  return{st:have.some(v=>v>1.2)?"over":have.some(v=>v<.8)?"under":"ok",fill:Math.min(100,Math.round(main*100)),pct:r.map(v=>v==null?null:Math.round(v*100))};
@@ -259,19 +272,19 @@ const show=v=>v??"—";
 function renderNorms(){
  const box=$("mealNorms");
  if(!MEALS.some(mealNorm)){box.innerHTML="<small>Задайте свои цели ниже или рассчитайте норму в разделе «Рассчитать мою норму».</small>";return}
- box.innerHTML='<div class="scroll"><table class="num"><tr><th>Приём пищи</th><th>Ккал</th><th>Б, г</th><th>Ж, г</th><th>У, г</th><th>ХЕ</th></tr>'+
-  Object.keys(SHARE).map(m=>`<tr><td>${m}</td>${(mealNorm(m)||[null,null,null,null]).map(v=>`<td>${show(v)}</td>`).join("")}<td>${xe((mealNorm(m)||[])[3])}</td></tr>`).join("")+
+ box.innerHTML='<div class="scroll"><table class="num"><tr><th>Приём пищи</th><th>Ккал</th><th>Б, г</th><th>Ж, г</th><th>У, г</th><th>Клетчатка, г</th><th>ХЕ</th></tr>'+
+  Object.keys(SHARE).map(m=>`<tr><td>${m}</td>${(mealNorm(m)||[null,null,null,null,null]).map(v=>`<td>${show(v)}</td>`).join("")}<td>${xe((mealNorm(m)||[])[3])}</td></tr>`).join("")+
   '</table></div><small>Недобор и перебор переносятся только из подтверждённых приёмов пищи и делятся поровну между всеми последующими. Предыдущие цели не меняются, а цель не опускается ниже половины обычной. Без своих целей дневная норма делится так: завтрак 25%, обед 35%, перекус 15%, ужин 25%.'+(S.t1d?' Углеводы при диабете 1 типа делятся иначе (25/30/15/30%) и не переносятся между приёмами пищи. 1 ХЕ принята за 12 г углеводов.':'')+'</small>';
 }
 function render(){
  S.done=S.done||{};
  renderNorms();
- const items=S.days[$("day").value]||[],sum=[0,0,0,0],ul=$("list");ul.textContent="";
+ const items=S.days[$("day").value]||[],sum=[0,0,0,0,0],ul=$("list");ul.textContent="";
  const groups=["Завтрак","Обед","Перекус","Ужин"];
  if(items.some(it=>!groups.includes(it.m)))groups.push("Без приёма пищи");
  groups.forEach(meal=>{
  const inMeal=items.filter(it=>meal==="Без приёма пищи"?!["Завтрак","Обед","Перекус","Ужин"].includes(it.m):it.m===meal);
- const ms=[0,1,2,3].map(k=>inMeal.reduce((a,it)=>a+it.f[k+1]*it.g/100,0));
+ const ms=[0,1,2,3,4].map(k=>inMeal.reduce((a,it)=>a+nutrient(it.f,k)*it.g/100,0));
  const fastC=inMeal.reduce((a,it)=>a+(isFast(it.f[0])?it.f[4]*it.g/100:0),0);
  const head=document.createElement("li");head.className="meal num";
  const day=$("day").value,isMeal=MEALS.includes(meal),isDone=!!(S.done[day]||{})[meal],goal=isMeal?mealNorm(meal):null,pr=goal?mealProgress(ms,goal):null;
@@ -279,9 +292,9 @@ function render(){
  if(pr){
   const label=pr.st==="over"?"Перебор":pr.st==="ok"?"В норме":isDone?"Недобор":"Ещё не набрано";
   prog=`<span class="bar pbar st-${pr.st}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pr.fill}" aria-label="Выполнение цели: ${meal}"><i style="width:${pr.fill}%"></i></span>`+
-   `<small><span class="stat st-${pr.st}">${isDone?"Завершён · ":""}${label}</span> · ${["Ккал","Б","Ж","У"].map((n,k)=>pr.pct[k]==null?"":`${n} ${pr.pct[k]}%`).filter(Boolean).join(" · ")}</small>`;
+   `<small><span class="stat st-${pr.st}">${isDone?"Завершён · ":""}${label}</span> · ${["Ккал","Б","Ж","У","Клетчатка"].map((n,k)=>pr.pct[k]==null?"":`${n} ${pr.pct[k]}%`).filter(Boolean).join(" · ")}</small>`;
  }
- head.innerHTML=`<span><b>${meal}</b><small>${inMeal.length?`${f1(ms[0])} ккал · Б ${f1(ms[1])} · Ж ${f1(ms[2])} · У ${f1(ms[3])} (${xe(ms[3])} ХЕ)${fastC>0?` · из них быстрых: ${f1(fastC)} г`:""}`:"Пока пусто"}</small>${goal?`<small>Цель: ${show(goal[0])} ккал · Б ${show(goal[1])} · Ж ${show(goal[2])} · У ${show(goal[3])} (${xe(goal[3])} ХЕ)</small>`:""}${prog}</span>`;
+ head.innerHTML=`<span><b>${meal}</b><small>${inMeal.length?`${f1(ms[0])} ккал · Б ${f1(ms[1])} · Ж ${f1(ms[2])} · У ${f1(ms[3])} · клетчатка ${f1(ms[4])} г (${xe(ms[3])} ХЕ)${fastC>0?` · из них быстрых: ${f1(fastC)} г`:""}`:"Пока пусто"}</small>${goal?`<small>Цель: ${show(goal[0])} ккал · Б ${show(goal[1])} · Ж ${show(goal[2])} · У ${show(goal[3])} · клетчатка ${show(goal[4])} г (${xe(goal[3])} ХЕ)</small>`:""}${prog}</span>`;
  if(isMeal){
   const cb=document.createElement("button");cb.type="button";cb.className="conf"+(isDone?" alt":"");
   cb.textContent=isDone?"Изменить":inMeal.length?"Подтвердить":"Пропустить";
@@ -291,24 +304,24 @@ function render(){
  }
  ul.append(head);
  inMeal.forEach(it=>{
-  const v=it.f.slice(1).map(x=>x*it.g/100);v.forEach((x,k)=>sum[k]+=x);
+  const v=[0,1,2,3,4].map(k=>nutrient(it.f,k)*it.g/100);v.forEach((x,k)=>sum[k]+=x);
   const li=document.createElement("li"),sp=document.createElement("span"),sm=document.createElement("small"),b=document.createElement("button");li.className="food";
-  sp.textContent=`${it.f[0]}, ${qty(it.f,it.g,true)}`;sm.textContent=`${f1(v[0])} ккал · Б ${f1(v[1])} · Ж ${f1(v[2])} · У ${f1(v[3])}`+(isFast(it.f[0])&&v[3]>0?" · быстрые углеводы":"");sp.append(sm);
+  sp.textContent=`${it.f[0]}, ${qty(it.f,it.g,true)}`;sm.textContent=`${f1(v[0])} ккал · Б ${f1(v[1])} · Ж ${f1(v[2])} · У ${f1(v[3])} · клетчатка ${f1(nutrient(it.f,4)*it.g/100)} г`+(isFast(it.f[0])&&v[3]>0?" · быстрые углеводы":"");sp.append(sm);
   b.className="del";b.textContent="×";b.setAttribute("aria-label","Удалить "+it.f[0]);
   b.onclick=()=>{items.splice(items.indexOf(it),1);save();render()};li.append(sp,b);ul.append(li)})});
  const t=$("totals");t.textContent="";
- ["Калории","Белки","Жиры","Углеводы"].forEach((name,k)=>{
+ ["Калории","Белки","Жиры","Углеводы","Клетчатка"].forEach((name,k)=>{
   const n=dayNorm(k)??(S.norm&&S.norm[k]),u=k?"г":"ккал",d=document.createElement("div");
   d.className="m num"+(n&&sum[k]>n?" over":"");
   d.innerHTML=`<div><span>${name}</span><span>${f1(sum[k])}${n?" из "+n:""} ${u}</span></div>`+(n?`<span class="bar"><i style="width:${Math.min(100,sum[k]/n*100)}%"></i></span>`:"");
   t.append(d)});
- $("normNote").textContent=S.norm||[0,1,2,3].some(k=>dayNorm(k)!=null)?"":"Чтобы видеть остаток до нормы, рассчитайте её ниже.";
+ $("normNote").textContent=S.norm||[0,1,2,3,4].some(k=>dayNorm(k)!=null)?"":"Чтобы видеть остаток до нормы, рассчитайте её ниже.";
 }
 $("food").onchange=per;$("pFood").onchange=pUnit;$("day").onchange=render;
 $("add").onsubmit=e=>{e.preventDefault();const d=$("day").value;if(!d||!foods()[$("food").value])return;(S.days[d]||=[]).push({f:foods()[$("food").value].slice(),g:+$("grams").value*(foods()[$("food").value][5]||1),m:$("meal").value});save();render()};
 $("own").onsubmit=e=>{e.preventDefault();const name=$("oName").value.trim();if(!name)return;
  if($("oFast").checked)S.fast=fastList().concat(name);
- S.own.unshift([name,+$("oK").value,+$("oB").value,+$("oJ").value,+$("oU").value,...($("oPc").value>0?[+$("oPc").value]:[])]);save();fillFoods();e.target.reset();$("undoBox").textContent=""};
+ S.own.unshift([name,+$("oK").value,+$("oB").value,+$("oJ").value,+$("oU").value,$("oPc").value>0?+$("oPc").value:null,+$("oF").value]);save();fillFoods();e.target.reset();$("undoBox").textContent=""};
 $("restore").onclick=()=>{S.hidden=[];save();fillFoods();$("undoBox").textContent=""};
 function calc(sex,age,h,w,act,goal,t1d,carbDay){
  const bmr=10*w+6.25*h-5*age+(sex==="m"?5:-161);
@@ -318,7 +331,7 @@ function calc(sex,age,h,w,act,goal,t1d,carbDay){
  let c=Math.round(k*(t1d?.45:.5)/4);
  if(carbDay>0)c=Math.round(carbDay);
  const fa=carbDay>0?Math.max(0,Math.round((k-4*pr-4*c)/9)):Math.round(k*(t1d?.35:.3)/9);
- return [Math.round(k),pr,fa,c];
+ return [Math.round(k),pr,fa,c,25];
 }
 $("norm").onsubmit=e=>{e.preventDefault();
  const msg=$("normMsg"),num=id=>{const t=$(id).value.trim().replace(",",".");return t===""?NaN:Number(t)};
@@ -341,8 +354,8 @@ function solve(set,target){
  return solve0(fixed,target);
 }
 function solve0(set,target){
- const keys=[0,1,2,3].filter(k=>target[k]>0);
- const A=set.map(p=>keys.map(k=>p.f[k+1]/100/target[k]));
+ const keys=[0,1,2,3,4].filter(k=>target[k]>0);
+ const A=set.map(p=>keys.map(k=>nutrient(p.f,k)/100/target[k]));
  const x=set.map(p=>p.min||0),r=keys.map((_,k)=>A.reduce((s,a,i)=>s+a[k]*x[i],0)-1);
  for(let it=0;it<20000;it++){
   let moved=0;
@@ -368,10 +381,10 @@ $("pick").onsubmit=e=>{e.preventDefault();if(!foods()[$("pFood").value])return;c
 $("solve").oninput=clearResult;
 $("rest").onclick=()=>{
  clearResult();
- const day=[0,1,2,3].map(k=>dayNorm(k)??S.norm?.[k]??null);
+ const day=[0,1,2,3,4].map(k=>dayNorm(k)??S.norm?.[k]??null);
  if(day.every(n=>n==null)){$("result").textContent="Сначала рассчитайте норму в разделе «Рассчитать мою норму» ниже или впишите цели вручную.";return}
  const items=S.days[$("day").value]||[];
- day.forEach((n,k)=>{const left=n-items.reduce((s,it)=>s+it.f[k+1]*it.g/100,0);$("t"+k).value=left>=1?Math.round(left):""});
+ day.forEach((n,k)=>{const left=n-items.reduce((s,it)=>s+nutrient(it.f,k)*it.g/100,0);$("t"+k).value=left>=1?Math.round(left):""});
  if(day.every((n,k)=>!$("t"+k).value))$("result").textContent="Норма на этот день уже набрана.";
 };
 $("restMeal").onclick=()=>{
@@ -383,7 +396,7 @@ $("restMeal").onclick=()=>{
  if(goal.every((n,k)=>!$("t"+k).value))$("result").textContent="Цель этого приёма пищи уже набрана.";
 };
 $("solve").onsubmit=e=>{
- e.preventDefault();const out=$("result"),target=[0,1,2,3].map(k=>+$("t"+k).value);out.textContent="";
+ e.preventDefault();const out=$("result"),target=[0,1,2,3,4].map(k=>+$("t"+k).value);out.textContent="";
  if(!S.set.length){out.textContent="Добавьте в набор хотя бы один продукт.";return}
  if(!target.some(v=>v>0)){out.textContent="Укажите хотя бы одну цель.";return}
  showResult(S.set,target);
@@ -392,18 +405,18 @@ function showResult(set,target){
  const out=$("result");out.textContent="";
  set=set.map(p=>p.fixed?{...p,min:p.max,max:p.max}:p);
  const day=$("day").value,g=solve(set,target),picked=set.map((p,i)=>({f:p.f,g:g[i]}));
- const ul=document.createElement("ul"),sum=[0,0,0,0];
- picked.forEach((p,i)=>{const li=document.createElement("li"),sp=document.createElement("span"),sm=document.createElement("small"),v=[1,2,3,4].map(k=>p.f[k]*p.g/100);
+ const ul=document.createElement("ul"),sum=[0,0,0,0,0];
+ picked.forEach((p,i)=>{const li=document.createElement("li"),sp=document.createElement("span"),sm=document.createElement("small"),v=[0,1,2,3,4].map(k=>nutrient(p.f,k)*p.g/100);
   sp.textContent=`${p.f[0]}: ${qty(p.f,p.g,true)}`+(set[i].fixed?" (заданная порция)":"")+(isFast(p.f[0])&&p.f[4]>0?" · быстрые углеводы":"");
-  sm.textContent=`${f1(v[0])} ккал · Б ${f1(v[1])} · Ж ${f1(v[2])} · У ${f1(v[3])}`;sp.append(sm);li.append(sp);ul.append(li);sum.forEach((v,k)=>sum[k]+=p.f[k+1]*p.g/100)});
+  sm.textContent=`${f1(v[0])} ккал · Б ${f1(v[1])} · Ж ${f1(v[2])} · У ${f1(v[3])} · клетчатка ${f1(v[4])} г`;sp.append(sm);li.append(sp);ul.append(li);sum.forEach((v,k)=>sum[k]+=nutrient(p.f,k)*p.g/100)});
  let off=false;
- ["Калории","Белки","Жиры","Углеводы"].forEach((name,k)=>{
+ ["Калории","Белки","Жиры","Углеводы","Клетчатка"].forEach((name,k)=>{
   const li=document.createElement("li");li.className="num";
   li.textContent=`${name}: ${f1(sum[k])}`+(target[k]?` из ${f1(target[k])}`:"");
   if(target[k]&&Math.abs(sum[k]-target[k])>target[k]*.05)off=true;ul.append(li)});
  const note=document.createElement("small");
- const fs=[0,1,2,3].map(k=>set.reduce((a,p,i)=>a+(p.fixed?p.f[k+1]*g[i]/100:0),0));
- const over=["калориям","белкам","жирам","углеводам"].filter((n,k)=>target[k]>0&&fs[k]>target[k]*1.05);
+ const fs=[0,1,2,3,4].map(k=>set.reduce((a,p,i)=>a+(p.fixed?nutrient(p.f,k)*g[i]/100:0),0));
+ const over=["калориям","белкам","жирам","углеводам","клетчатке"].filter((n,k)=>target[k]>0&&fs[k]>target[k]*1.05);
  note.textContent=over.length?`Заданные порции уже превышают цель по ${over.join(", ")}. Уменьшите порцию или поднимите цель.`:off?"Точно попасть в цели из этих продуктов не получается. Это ближайший вариант: нажмите случайный подбор ещё раз или измените набор.":"Все цели выполнены с отклонением не больше 5%.";
  out.append(ul,note);
  if(picked.some(p=>p.g>0)){const b=document.createElement("button");b.type="button";b.textContent="Записать в дневник";
@@ -448,21 +461,21 @@ function randomSet(list,target,fixedItems=[],manualItems=[]){
   if(!set.length)continue;
   if(new Set(set.map(p=>p.f[0])).size<set.length||set.some(p=>p.min>p.max))continue;
   const g=solve(set,target),used=set.map((p,i)=>({...p,g:g[i]}));
-  const err=Math.max(...[0,1,2,3].filter(k=>target[k]>0).map(k=>Math.abs(used.reduce((a,p)=>a+p.f[k+1]*p.g/100,0)-target[k])/target[k]));
+  const err=Math.max(...[0,1,2,3,4].filter(k=>target[k]>0).map(k=>Math.abs(used.reduce((a,p)=>a+nutrient(p.f,k)*p.g/100,0)-target[k])/target[k]));
   if(err<bestErr){bestErr=err;best=set}
   if(err<=.07&&set.length>1)good.push(set);
  }
  return good.length?pick(good):best;
 }
 $("random").onclick=()=>{
- let target=[0,1,2,3].map(k=>+$("t"+k).value);
- if(!target.some(v=>v>0)){$("restMeal").click();target=[0,1,2,3].map(k=>+$("t"+k).value);if(!target.some(v=>v>0))return}
+ let target=[0,1,2,3,4].map(k=>+$("t"+k).value);
+ if(!target.some(v=>v>0)){$("restMeal").click();target=[0,1,2,3,4].map(k=>+$("t"+k).value);if(!target.some(v=>v>0))return}
  const set=randomSet(foods().filter(f=>!S.black.includes(f[0])&&!($("pNoFast").checked&&isFast(f[0]))).map(f=>f.slice()),target,S.set.filter(p=>p.fixed),S.set.filter(p=>!p.fixed));
  if(!set){$("result").textContent="Не из чего выбирать. Добавьте продукты в список или уберите часть из чёрного списка.";return}
  showResult(set,target);
 };
 $("day").addEventListener("change",clearResult);
-const NAMES=["Ккал","Белки","Жиры","Углеводы"];
+const NAMES=["Ккал","Белки","Жиры","Углеводы","Клетчатка"];
 $("goalFields").innerHTML=MEALS.map((m,i)=>`<fieldset><legend>${m}</legend>${NAMES.map((n,k)=>`<label>${n}<input id="g${i}${k}" type="number" min="0" max="5000" step="any"></label>`).join("")}</fieldset>`).join("");
 function fillGoals(){MEALS.forEach((m,i)=>NAMES.forEach((n,k)=>$(`g${i}${k}`).value=S.goals[m]?.[k]??""))}
 $("goals").onsubmit=e=>{e.preventDefault();
