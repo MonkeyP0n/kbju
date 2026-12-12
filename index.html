@@ -49,7 +49,7 @@ li.meal b{font-size:17px}
 #list li.food button.del{min-height:30px;padding:3px 9px;font-size:14px}
 .foodActions{display:flex;gap:6px;flex-shrink:0}
 .foodActions button.edit{width:auto;min-height:30px;padding:3px 9px;font-size:14px;background:none;color:var(--acc);border-color:var(--line)}
-@media (max-width:420px){dialog.editDialog form{grid-template-columns:1fr}.editActions{position:sticky;bottom:-16px;padding:10px 0 0;background:var(--card)}}
+@media (max-width:420px){dialog.editDialog form{grid-template-columns:1fr}.editActions{position:sticky;bottom:-16px;padding:10px 0 0;background:var(--card)}.searchRow{grid-template-columns:minmax(0,1fr) auto}.searchRow button{width:auto}}
 button.conf{width:auto;min-height:36px;padding:6px 12px;white-space:nowrap;flex-shrink:0}
 .pbar{margin:6px 0 3px}
 .bar.st-under i{background:var(--blue)}.bar.st-ok i{background:var(--acc)}.bar.st-over i{background:var(--over)}
@@ -65,19 +65,187 @@ fieldset{border:1px solid var(--line);border-radius:6px;margin:0 0 8px;display:g
 ul{list-style:none;margin:0;padding:0}
 li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 li span{min-width:0;overflow-wrap:anywhere}
+.searchRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:8px 0}
+.searchRow button{width:auto;white-space:nowrap}
+.searchMessage{margin:8px 0}
+.reportGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.reportGrid .m{margin:0;border:1px solid var(--line);border-radius:8px;padding:8px}
+.reportManual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.reportFood{display:block!important;border-top:1px solid var(--line)}
+.reportFood small{margin-top:3px}
+@media (max-width:420px){.reportGrid{grid-template-columns:1fr}.reportManual{grid-template-columns:1fr}}
 .err{color:var(--over)!important;font-weight:600}
 small,.note{color:var(--mute);font-size:13px;display:block}
+.appShell{padding-bottom:92px}
+.appHeader{display:none}
+.bottomNav{position:fixed;z-index:50;left:50%;bottom:max(10px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(600px,calc(100% - 20px));height:72px;border:1px solid #394762;border-radius:28px;background:rgba(27,38,62,.96);backdrop-filter:blur(14px);display:grid;grid-template-columns:repeat(3,1fr);align-items:center;padding:6px 8px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.navBtn{border:0;border-radius:18px;background:transparent;color:#9ba8c2;padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:600}
+.navBtn span:first-child{font-size:22px;line-height:1}
+.navBtn.active{color:#e9f5ff;background:rgba(73,125,198,.16)}
+.navBtn.active span:first-child{color:#63dc9a}
+.profileCard{border:0;border-radius:18px;background:linear-gradient(145deg,#202d4a,#1a253d);padding:16px;display:grid;grid-template-columns:1fr auto;align-items:center;margin-bottom:12px}
+.profileQuick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.profileMetric{border:1px solid #354260;border-radius:14px;padding:12px;background:#202b45}
+.profileMetric small{color:#aeb8cc}
+.profileMetric strong{display:block;margin-top:4px;font-size:22px}
+.editProfile{width:42px;height:42px;border-radius:50%;font-size:18px}
+.profileMenu{display:grid;gap:8px}
+.profileRow{width:100%;min-height:58px;border:1px solid #354260;border-radius:14px;background:#202b45;color:#edf3ff;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;text-align:left}
+.profileActions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.profileActions button{font-size:13px;padding:8px}
+.diaryWeek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:8px 0 14px}
+.dayCell{display:grid;justify-items:center;gap:5px;color:#98a4bc;font-size:13px}
+.dayCell i{width:42px;height:42px;border:2px solid #41506f;border-radius:50%;display:block}
+.dayCell.active i{border-color:#5b78c8;background:#5bcf91;box-shadow:0 0 0 2px rgba(91,207,145,.12)}
+.dayCell.active{color:#edf3ff}
+.calorieCard{border:1px solid #354260;border-radius:16px;background:#202b45;padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.calorieCard div{display:flex;justify-content:space-between;gap:8px}
+.calorieCard strong{font-size:20px}
+.mealCard{display:flex!important;align-items:center!important;justify-content:flex-start!important;min-height:78px;border:1px solid #354260;border-radius:16px;background:#202b45;margin:8px 0;padding:12px 14px}
+.mealCard b{font-size:18px}
+.mealCard .mealInfo{flex:1}
+.mealCard button.conf{margin-left:auto}
+.reportTabs{display:flex;overflow-x:auto;gap:18px;border-bottom:1px solid #354260;margin:8px 0 14px}
+.reportTabs span{white-space:nowrap;padding:10px 2px;color:#9ba8c2}
+.reportTabs span.active{color:#ffdd57;border-bottom:3px solid #b4d8ff}
+.reportMeals{margin-top:12px}
+.reportMealRow{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px;border-top:1px solid #354260;padding:10px 0}
+.reportHeader{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;margin:8px 0}
+.reportHeader .navArrow{width:44px;height:44px;border:1px solid #354260;border-radius:12px;background:#202b45;padding:0;font-size:18px}
+.reportHeader select{border:1px solid #354260;border-radius:12px;text-align:center;background:#202b45}
+.reportTabsButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-bottom:1px solid #354260;margin:10px 0 14px}
+.reportTab{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:#dce5f6;padding:10px 4px;font-size:14px;font-weight:700}
+.reportTab.active{color:#ffdf57;border-bottom-color:#b5d5ff}
+.reportView{display:none}
+.reportView.active{display:block}
+.reportHero{margin:4px 0 10px}
+.reportHero .value{font-size:44px;line-height:1.1;font-weight:500}
+.reportHeroGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}
+.reportChart{width:100%;height:190px;margin:8px 0 4px;overflow:hidden}
+.reportChart svg{width:100%;height:100%;display:block}
+.donutChart{display:flex;justify-content:center;align-items:center}
+.donutChart svg{max-width:320px}
+.macroSummary{margin:8px 0}
+.macroRow{display:grid!important;grid-template-columns:minmax(140px,1fr) 70px 70px!important;gap:8px;border-top:1px solid #354260;padding:11px 0}
+.macroName{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.macroDot{display:inline-block;width:12px;height:12px;border-radius:3px;flex:0 0 12px}
+.macroRow .overGoal{color:#ff8a86}
+.reportTable{width:100%;border-collapse:collapse;font-size:13px}
+.reportTable th,.reportTable td{padding:8px 4px;border-top:1px solid #354260;text-align:right;vertical-align:top}
+.reportTable th:first-child,.reportTable td:first-child{text-align:left}
+.reportFoodRow{display:grid!important;grid-template-columns:minmax(120px,1fr) repeat(4,minmax(50px,auto));gap:6px;align-items:start;padding:8px 0!important;border-top:1px solid #354260}
+.reportFoodRow span{text-align:right}
+.reportFoodRow span:first-child{text-align:left}
+@media(max-width:420px){.reportHeroGrid{grid-template-columns:1fr}.reportChart{height:170px}.macroRow{grid-template-columns:minmax(100px,1fr) 58px 58px!important}.reportFoodRow{grid-template-columns:minmax(95px,1fr) repeat(4,minmax(42px,auto));font-size:12px}.reportTab{font-size:12px}}
+.reportMealRow .mealDot{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:8px}
+.profileSubScreen{display:none!important;padding:10px 0 8px}
+.profileSubScreen.activeSub{display:block!important}
+.subHeader{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;margin-bottom:14px}
+.subHeader h2{margin:0;text-align:center}
+.subBack,.subAdd{width:44px;height:44px;border-radius:50%;padding:0;font-size:22px}
+.weightHero{text-align:center;padding:18px 12px 8px}
+.weightHero strong{display:block;font-size:44px;line-height:1.1}
+.weightHero small{margin-top:8px}
+.weightTargets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.weightTarget{border:1px solid #354260;border-radius:14px;background:#202b45;color:var(--fg);padding:12px;text-align:center}
+.weightTarget strong{display:block;font-size:22px;margin-top:4px}
+.weightDelta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.weightDelta div{text-align:center;color:#aeb8cc}
+.weightForm{margin:10px 0 14px!important}
+.weightChart{height:250px;border-radius:12px;overflow:hidden;margin:10px 0;background:linear-gradient(180deg,rgba(239,119,120,.42),rgba(34,46,74,.92))}
+.weightChart svg{width:100%;height:100%;display:block}
+.weightHistoryGroup h3{margin:18px 0 4px;font-size:16px;color:#98a4bc}
+.weightHistoryRow{display:grid;grid-template-columns:minmax(120px,1fr) 76px 48px 82px;gap:8px!important;align-items:center;border-top:1px solid #354260;padding:10px 0!important}
+.weightHistoryActions{display:flex;gap:5px;justify-content:flex-end}
+.weightHistoryActions button{width:auto;padding:4px 8px;min-height:32px;font-size:13px}
+.weightUp{color:#ff8a86}.weightDown{color:#63dc9a}
+.goalsSubCard{margin-bottom:10px}
+.mealActionsNav{display:flex;gap:6px;align-items:center}
+.mealAddBtn,.mealEditBtn{width:40px;height:40px;border-radius:50%;padding:0!important;display:grid;place-items:center}
+.mealAddBtn{font-size:24px}
+.mealEditBtn{font-size:18px}
+.mealSubScreen{display:none!important;padding-bottom:10px}
+.mealSubScreen.activeSub{display:block!important}
+.draftList{margin:10px 0}
+.draftRow{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;border-top:1px solid #354260}
+.draftActions{display:flex;gap:6px}
+.mealSubActions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.diaryTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.diaryTools button{min-height:48px}
+.randomizerCard{border:1px solid #40506f;border-radius:14px;background:#202b45;padding:12px;margin:12px 0}
+.randomizerCard h3{margin:0 0 8px;font-size:16px}
+.randomizerCard form{margin-top:6px}
+.randomizerCard #result{margin-top:8px}
+.comboBox{position:relative}
+.comboTrigger{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left}
+.comboMenu{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);max-height:220px;overflow:auto;border:1px solid #40506f;border-radius:10px;background:#202b45;padding:6px;box-shadow:0 12px 24px rgba(0,0,0,.35)}
+.comboMenu input{margin-bottom:6px}
+.comboOption{width:100%;border:0;border-radius:7px;background:transparent;color:var(--fg);text-align:left;padding:8px}
+.comboOption:hover,.comboOption.active{background:#2b3a5d}
+.comboEmpty{display:block;padding:8px;color:var(--mute)}
+.productControlRow{display:grid!important;grid-template-columns:minmax(0,1fr) 44px!important;gap:8px!important;align-items:start}
+.productControlRow .comboBox{min-width:0}
+.productAddBtn{width:44px;height:44px;border-radius:10px;padding:0!important;font-size:24px}
+.diaryToolSub,#addFoodSection,#randomizerScreen,#productsScreen{display:none!important}
+.diaryToolSub.activeSub,#addFoodSection.openBody,#randomizerScreen.openBody,#productsScreen.activeScreen{display:block!important}
+@media(max-width:420px){.weightTargets,.weightDelta{grid-template-columns:1fr 1fr}.weightHistoryRow{grid-template-columns:minmax(100px,1fr) 68px 42px}.weightHistoryActions{grid-column:1/-1}}
+[data-screen]{display:none!important}
+[data-screen].activeScreen{display:block!important}
+section.activeScreen,details.activeScreen{background:#172238;border-color:#354260}
+section,details{box-shadow:none}
+body{background:#10182a}
+:root{--bg:#202b45;--card:#172238;--fg:#edf3ff;--mute:#aeb8cc;--line:#354260;--acc:#63dc9a;--on:#102018}
+@media(max-width:420px){.profileActions{grid-template-columns:1fr}.dayCell i{width:36px;height:36px}.calorieCard{grid-template-columns:1fr}.bottomNav{height:68px}.appShell{padding-bottom:86px}}
 </style>
 </head>
 <body>
-<main>
-<h1>Дневник КБЖУ</h1>
-<section>
+<main class="appShell">
+<h1 class="appHeader">Дневник КБЖУ</h1>
+<section id="profileScreen" data-screen="profile" class="activeScreen">
+ <h2>Я</h2>
+ <div class="profileCard">
+  <div class="profileQuick">
+   <div class="profileMetric"><small>Вес</small><strong id="profileWeight">— кг</strong></div>
+   <div class="profileMetric"><small>Калории</small><strong id="profileCalories">— ккал</strong></div>
+  </div>
+ </div>
+ <div class="profileMenu">
+  <button type="button" id="profileWeightRow" class="profileRow"><span>Мой вес</span><span>›</span></button>
+  <button type="button" id="profileGoalsRow" class="profileRow"><span>Мои калории и цели</span><span>›</span></button>
+ </div>
+ <div class="profileActions">
+  <button type="button" id="openTransfer">Перенос данных</button>
+ </div>
+</section>
+ <section id="weightSubScreen" class="profileSubScreen" data-profile-sub="weight">
+  <div class="subHeader"><button type="button" id="weightBack" class="subBack alt" aria-label="Назад">&lt;</button><h2>Текущий вес</h2><button type="button" id="weightAdd" class="subAdd alt" aria-label="Добавить взвешивание">+</button></div>
+  <div class="weightHero"><strong id="weightCurrent">— кг</strong><small id="weightLast">Последнее взвешивание: нет данных</small></div>
+  <div class="weightTargets">
+   <button type="button" id="startWeightEdit" class="weightTarget"><span>Начальный вес</span><strong id="weightStart">— кг</strong></button>
+   <button type="button" id="targetWeightEdit" class="weightTarget"><span>Желаемый вес</span><strong id="weightTarget">— кг</strong></button>
+  </div>
+  <div class="weightDelta"><div id="weightLost">Сброшено: —</div><div id="weightRemaining">Осталось: —</div></div>
+  <form id="weightForm" class="weightForm" hidden>
+   <label>Дата<input id="weightDate" type="date" required></label>
+   <label>Вес, кг<input id="weightValue" type="number" min="30" max="300" step="0.1" required></label>
+   <button class="wide" id="weightSave">Сохранить взвешивание</button>
+  </form>
+  <div class="weightChart" id="weightChart" aria-label="График изменения веса"></div>
+  <h2>История взвешиваний</h2>
+  <div id="weightHistory"></div>
+ </section>
+ <section id="goalsSubScreen" class="profileSubScreen" data-profile-sub="goals">
+  <div class="subHeader"><button type="button" id="goalsBack" class="subBack alt" aria-label="Назад">&lt;</button><h2>Мои калории и цели</h2><span></span></div>
+  <div id="goalsSubContent"></div>
+ </section>
+<section id="diaryTotals" data-screen="diary">
+ <div class="diaryWeek" id="diaryWeek"></div>
  <label>День<input type="date" id="day"></label>
+ <div class="calorieCard" id="calorieCard"><div><span>Осталось калорий</span><strong id="caloriesLeft">—</strong></div><div><span>Употреблено</span><strong id="caloriesEaten">0 ккал</strong></div></div>
  <h2 style="margin-top:12px">Итог за день</h2><div id="totals"></div>
  <small id="normNote"></small>
 </section>
-<section>
+<section id="goalsScreen" data-screen="profile">
  <h2>Норма по приёмам пищи</h2>
  <div id="mealNorms"></div>
  <details style="margin-top:10px">
@@ -90,11 +258,23 @@ small,.note{color:var(--mute);font-size:13px;display:block}
   <small id="goalsMsg" aria-live="polite"></small>
  </details>
 </section>
-<section>
+<section id="addFoodSection" data-screen="diary">
  <h2>Добавить еду</h2>
  <form id="add">
-  <label class="wide">Приём пищи<select id="meal"><option>Завтрак</option><option>Обед</option><option>Перекус</option><option>Ужин</option></select></label>
-  <label class="wide">Продукт<select id="food"></select></label>
+  <label class="wide">Приём пищи<select id="meal"><option>Завтрак</option><option>Обед</option><option value="Перекус">Перекус/Другое</option><option>Ужин</option></select></label>
+  <label class="wide">Продукт
+   <div class="productControlRow">
+    <div class="comboBox" id="foodCombo">
+     <button type="button" class="comboTrigger" id="foodComboTrigger"><span id="foodComboLabel">Выберите продукт</span><span>⌄</span></button>
+     <div class="comboMenu" id="foodComboMenu" hidden>
+      <input id="foodComboSearch" type="search" placeholder="Поиск продукта по названию..." autocomplete="off">
+      <div id="foodComboOptions"></div>
+     </div>
+    </div>
+    <button type="button" id="openFoodProductBase" class="productAddBtn" aria-label="Добавить или изменить продукт в базе">+</button>
+   </div>
+   <select id="food" hidden></select>
+  </label>
   <label class="wide">Формат учёта<select id="addFormat"><option value="grams">По граммам</option><option value="pcs">Поштучно</option></select></label>
   <label><span id="gLabel">Вес, г</span><input id="grams" type="number" min="1" max="5000" step="any" value="100" required></label>
   <label id="aPcWeightLabel" hidden><span id="aPcWeightLabelText">Вес одной штуки, г</span><input id="aPcWeight" type="number" min="1" max="2000" step="any"></label>
@@ -102,11 +282,72 @@ small,.note{color:var(--mute);font-size:13px;display:block}
  </form>
  <small id="per"></small>
 </section>
-<section><h2>Съедено</h2><ul id="list"></ul></section>
-<section>
+<section data-screen="diary"><h2>Съедено</h2><ul id="list"></ul></section>
+<section id="addMealSubScreen" class="mealSubScreen" data-screen="diary">
+ <div class="subHeader"><button type="button" id="addMealCancel" class="subBack alt" aria-label="Назад">&lt;</button><h2 id="addMealTitle">Добавить еду</h2><span></span></div>
+ <div id="addMealBody"></div>
+ <h2 style="margin-top:12px">Черновик</h2>
+ <div id="addMealDraft" class="draftList"></div>
+ <div class="mealSubActions"><button type="button" id="addMealAbort" class="alt">Отмена</button><button type="button" id="addMealSave">Сохранить</button></div>
+</section>
+<section id="editMealSubScreen" class="mealSubScreen" data-screen="diary">
+ <div class="subHeader"><button type="button" id="editMealBack" class="subBack alt" aria-label="Назад">&lt;</button><h2 id="editMealTitle">Редактировать приём пищи</h2><span></span></div>
+ <div id="editMealBody"></div>
+ <button type="button" id="editMealAdd" class="wide alt">Добавить позицию</button>
+</section>
+<section data-screen="reports">
+ <h2>Отчёты</h2>
+ <form id="reportPeriod" onsubmit="return false">
+  <div class="reportHeader">
+   <button type="button" id="reportPrev" class="navArrow" aria-label="Предыдущий период">‹</button>
+   <select id="reportPreset" aria-label="Период отчёта">
+    <option value="today">Сегодня</option>
+    <option value="yesterday">Вчера</option>
+    <option value="week">Текущая неделя</option>
+    <option value="lastWeek">Прошлая неделя</option>
+    <option value="month">Текущий месяц</option>
+    <option value="lastMonth">Прошлый месяц</option>
+    <option value="manual">Задать период вручную</option>
+   </select>
+   <button type="button" id="reportNext" class="navArrow" aria-label="Следующий период">›</button>
+  </div>
+  <div id="reportManual" class="wide reportManual" hidden>
+   <label>С<input id="reportFrom" type="date"></label>
+   <label>По<input id="reportTo" type="date"></label>
+  </div>
+ </form>
+ <small id="reportRange" class="searchMessage" aria-live="polite"></small>
+ <div class="reportTabsButtons" role="tablist" aria-label="Подразделы отчётов">
+  <button type="button" class="reportTab active" id="reportTabCalories" data-report-tab="calories" role="tab" aria-selected="true">КАЛОРИИ</button>
+  <button type="button" class="reportTab" id="reportTabMacros" data-report-tab="macros" role="tab" aria-selected="false">МАКРОЭЛЕМЕНТЫ</button>
+ </div>
+ <div id="reportCaloriesView" class="reportView active">
+  <div id="reportSummary" class="num"></div>
+  <div id="reportChartCalories" class="reportChart"></div>
+  <div id="reportMeals" class="reportMeals"></div>
+ </div>
+ <div id="reportMacrosView" class="reportView">
+  <h2>Макроэлементы</h2>
+  <div id="reportChartMacros" class="reportChart"></div>
+  <div id="reportMacroSummary" class="macroSummary"></div>
+  <h2 style="margin-top:14px">Съеденная пища</h2>
+  <div id="reportFoodHeader" class="reportTableHead"></div>
+  <div id="reportFoods" aria-live="polite"></div>
+ </div>
+</section>
+<section id="randomizerScreen" data-screen="diary">
  <h2>Подобрать порции из того, что есть</h2>
  <form id="pick">
-  <label class="wide">Продукт из базы<select id="pFood"></select></label>
+  <label class="wide">Продукт из базы
+   <div class="comboBox" id="pFoodCombo">
+    <button type="button" class="comboTrigger" id="pFoodComboTrigger"><span id="pFoodComboLabel">Выберите продукт</span><span>⌄</span></button>
+    <div class="comboMenu" id="pFoodComboMenu" hidden>
+     <input id="pFoodComboSearch" type="search" placeholder="Поиск продукта по названию..." autocomplete="off">
+     <div id="pFoodComboOptions"></div>
+    </div>
+   </div>
+   <select id="pFood" hidden></select>
+  </label>
   <label><span id="pLabel">Есть в наличии, г</span><input id="pMax" type="number" min="1" max="10000" step="any" value="300" required></label>
   <label>&nbsp;<button>В набор</button></label>
   <label class="wide" style="display:flex;gap:8px;align-items:center;color:var(--fg)"><input type="checkbox" id="pFix" style="width:auto"> Съесть это количество целиком, не меняя порцию</label>
@@ -118,8 +359,7 @@ small,.note{color:var(--mute);font-size:13px;display:block}
   <label>Жиры, г<input id="t2" type="number" min="1" max="1000" step="any"></label>
   <label>Углеводы, г<input id="t3" type="number" min="1" max="1500" step="any"></label>
    <label>Клетчатка, г<input id="t4" type="number" min="0" max="200" step="any"></label>
-  <button type="button" id="rest" class="wide alt">Подставить остаток нормы на выбранный день</button>
-  <label class="wide">Приём пищи для записи<select id="pMeal"><option>Завтрак</option><option>Обед</option><option>Перекус</option><option>Ужин</option></select></label>
+  <label class="wide">Приём пищи для записи<select id="pMeal"><option>Завтрак</option><option>Обед</option><option value="Перекус">Перекус/Другое</option><option>Ужин</option></select></label>
   <button type="button" id="restMeal" class="wide alt">Подставить цель этого приёма пищи</button>
   <button class="wide">Подобрать порции из набора</button>
   <label class="wide" style="display:flex;gap:8px;align-items:center;color:var(--fg)"><input type="checkbox" id="pNoFast" style="width:auto"> Без быстрых углеводов в случайном подборе</label>
@@ -128,7 +368,8 @@ small,.note{color:var(--mute);font-size:13px;display:block}
  <small>Пустое поле не учитывается.</small>
  <div id="result" aria-live="polite"></div>
 </section>
-<details>
+<details id="productsScreen" data-screen="diary">
+ <div class="subHeader"><button type="button" id="productsBack" class="subBack alt" aria-label="Назад">&lt;</button><h2>База продуктов</h2><span></span></div>
  <summary>Список продуктов: добавить или удалить</summary>
  <small>Значения на 100 г, как на упаковке. Клетчатку указывайте по упаковке.</small>
  <form id="own">
@@ -144,10 +385,12 @@ small,.note{color:var(--mute);font-size:13px;display:block}
  </form>
  <div id="undoBox" aria-live="polite"></div>
  <small>Продукты из чёрного списка не попадают в случайный подбор. Вручную их по-прежнему можно добавлять в дневник и в набор.</small>
+ <label class="wide" for="baseFoodSearch" style="margin-top:8px">Поиск в базе продуктов</label>
+ <div class="searchRow"><input id="baseFoodSearch" type="search" placeholder="Поиск продукта по названию..." autocomplete="off"><button type="button" id="clearBaseFoodSearch" class="alt" aria-label="Очистить поиск в базе продуктов" hidden>Очистить</button></div>
  <ul id="foodList"></ul>
  <button type="button" id="restore" class="alt">Вернуть удалённые продукты из стандартного списка</button>
 </details>
-<details>
+<details id="normScreen" data-screen="profile">
  <summary>Рассчитать мою норму</summary>
  <small>Формула Миффлина — Сан Жеора, для взрослых. Не учитывает беременность, кормление и заболевания.</small>
  <form id="norm" novalidate>
@@ -166,7 +409,7 @@ small,.note{color:var(--mute);font-size:13px;display:block}
   <small id="normMsg" class="wide" aria-live="polite"></small>
  </form>
 </details>
-<details>
+<details id="transferScreen" data-screen="profile">
  <summary>Перенос данных между устройствами</summary>
  <small>Записи хранятся в браузере каждого устройства отдельно. Чтобы перенести их, скопируйте данные здесь, вставьте на другом устройстве в это поле и нажмите «Загрузить».</small>
  <fieldset class="wide" id="xCategories" style="grid-column:1/-1">
@@ -181,12 +424,17 @@ small,.note{color:var(--mute);font-size:13px;display:block}
  <small id="xAvailable" aria-live="polite"></small>
  <small id="xmsg" aria-live="polite"></small>
 </details>
-<p class="note">Клетчатка в стандартной базе указана приблизительно; для точности сверяйте упаковку. Значения продуктов в списке средние и приблизительные. Записи хранятся только на этом устройстве. Версия приложения: 1.6.</p>
+<p class="note">Клетчатка в стандартной базе указана приблизительно; для точности сверяйте упаковку. Значения продуктов в списке средние и приблизительные. Записи хранятся только на этом устройстве. Версия приложения: 2.0.</p>
 </main>
+<nav class="bottomNav" aria-label="Основная навигация">
+ <button type="button" class="navBtn active" data-target="profile" aria-label="Я"><span>●</span><span>Я</span></button>
+ <button type="button" class="navBtn" data-target="diary" aria-label="Дневник"><span>🍴</span><span>Дневник</span></button>
+ <button type="button" class="navBtn" data-target="reports" aria-label="Отчёты"><span>▥</span><span>Отчёты</span></button>
+</nav>
 <dialog id="editDialog" class="editDialog" aria-labelledby="editTitle">
  <form id="editForm">
   <h2 id="editTitle" class="wide">Редактировать запись</h2>
-  <label class="wide">Приём пищи<select id="eMeal"><option>Завтрак</option><option>Обед</option><option>Перекус</option><option>Ужин</option></select></label>
+  <label class="wide">Приём пищи<select id="eMeal"><option>Завтрак</option><option>Обед</option><option value="Перекус">Перекус/Другое</option><option>Ужин</option></select></label>
   <label class="wide">Название<input id="eName" maxlength="60" required></label>
   <label class="wide">Формат учёта<select id="eFormat"><option value="grams">По граммам</option><option value="pcs">Поштучно</option></select></label>
   <label class="wide"><span id="eQuantityLabel">Вес, г</span><input id="eGrams" type="number" min="1" max="5000" step="any" required></label>
@@ -226,7 +474,7 @@ const FIBER_BASE = {'Куриная грудка варёная': 0, 'Говяд
 BASE.forEach(f=>{if(f.length===5)f.push(null);f[6]=FIBER_BASE[f[0]]??0});
 const nutrient=(f,k)=>k===4?(Number(f[6])||0):(Number(f[k+1])||0);
 const $=id=>document.getElementById(id);
-const fresh=()=>({own:[],days:{},norm:null,set:[],hidden:[],goals:{},black:[],t1d:false,carbDay:null,prof:null,fast:null,noFast:null,done:{}});
+const fresh=()=>({own:[],days:{},norm:null,set:[],hidden:[],goals:{},black:[],t1d:false,carbDay:null,prof:null,fast:null,noFast:null,done:{},weightHistory:[],startWeight:null,targetWeight:null});
 let S=fresh();
 try{Object.assign(S,JSON.parse(localStorage.getItem("kbju"))||{})}catch(e){}
 // Мягкая миграция данных версии 1.3: старые записи сохраняются, клетчатка для них = 0.
@@ -234,6 +482,7 @@ const normalizeFood=f=>{if(!Array.isArray(f))return f;if(f.length===5)f.push(nul
 (S.own||[]).forEach(normalizeFood);
 (S.set||[]).forEach(p=>normalizeFood(p.f));
 Object.values(S.days||{}).forEach(items=>(items||[]).forEach(it=>normalizeFood(it.f)));
+S.weightHistory=Array.isArray(S.weightHistory)?S.weightHistory.filter(r=>r&&r.date&&Number.isFinite(+r.weight)).map(r=>({date:String(r.date),weight:+r.weight})):[];
 if(S.norm&&S.norm.length<5)S.norm[4]=25;
 Object.values(S.goals||{}).forEach(g=>{if(Array.isArray(g)&&g.length<5)g[4]=null});
 const normalizeProductName=name=>String(name||"").trim().replace(/\s+/g," ").toLocaleLowerCase("ru");
@@ -242,6 +491,188 @@ let stored=true;
 function save(){try{localStorage.setItem("kbju",JSON.stringify(S))}catch(e){stored=false}}
 const foods=()=>S.own.concat(BASE.filter(f=>!S.hidden.includes(f[0])));
 const f1=n=>(Math.round(n*10)/10).toLocaleString("ru-RU");
+const localDateString=(d=new Date())=>{
+ const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");
+ return `${y}-${m}-${day}`;
+};
+const dateFromString=value=>{
+ const [y,m,d]=String(value||"").split("-").map(Number);
+ return y&&m&&d?new Date(y,m-1,d):null;
+};
+const addLocalDays=(value,days)=>{
+ const d=dateFromString(value)||new Date();
+ d.setDate(d.getDate()+days);
+ return localDateString(d);
+};
+const startOfWeek=value=>{
+ const d=dateFromString(value)||new Date();
+ const offset=(d.getDay()+6)%7;
+ d.setDate(d.getDate()-offset);
+ return localDateString(d);
+};
+const formatReportDate=value=>{
+ const d=dateFromString(value);
+ return d?d.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"}):value;
+};
+function reportPresetRange(){
+ const preset=$("reportPreset").value,today=localDateString();
+ if(preset==="yesterday")return{from:addLocalDays(today,-1),to:addLocalDays(today,-1)};
+ if(preset==="week")return{from:startOfWeek(today),to:today};
+ if(preset==="lastWeek"){const monday=startOfWeek(today);return{from:addLocalDays(monday,-7),to:addLocalDays(monday,-1)}}
+ if(preset==="month"){const d=dateFromString(today);return{from:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-01`,to:today}}
+ if(preset==="lastMonth"){
+  const d=dateFromString(today),from=new Date(d.getFullYear(),d.getMonth()-1,1),last=new Date(d.getFullYear(),d.getMonth(),0);
+  return{from:localDateString(from),to:localDateString(last)};
+ }
+ if(preset==="manual")return{from:$("reportFrom").value,to:$("reportTo").value};
+ return{from:today,to:today};
+}
+function calendarDayCount(from,to){
+ const a=dateFromString(from),b=dateFromString(to);
+ if(!a||!b||b<a)return 0;
+ return Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/86400000)+1;
+}
+function setReportPreset(){
+ const manual=$("reportPreset").value==="manual";
+ $("reportManual").hidden=!manual;
+ const range=reportPresetRange();
+ if(!manual){
+  $("reportFrom").value=range.from;$("reportTo").value=range.to;
+ }
+ renderReport();
+}
+function buildStackedChart(dayStats,type,segments,colors){
+ const width=560,height=176,left=28,right=8,top=10,bottom=28,plotW=width-left-right,plotH=height-top-bottom;
+ const values=dayStats.map(d=>type==="calories"?d.total:d.macros.c+d.macros.f+d.macros.p+d.macros.fb);
+ let max=Math.max(1,...values);
+ max=Math.ceil(max/50)*50;
+ const slot=plotW/dayStats.length,barW=Math.min(44,slot*.52);
+ let svg=`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${type==="calories"?"График калорий по дням":"График макроэлементов по дням"}">`;
+ for(let i=0;i<5;i++){
+  const y=top+plotH*i/4;
+  svg+=`<line x1="${left}" y1="${y}" x2="${width-right}" y2="${y}" stroke="#354260" stroke-width="1" stroke-dasharray="4 5"/>`;
+ }
+ dayStats.forEach((d,i)=>{
+  const x=left+i*slot+(slot-barW)/2;
+  let y=top+plotH;
+  if(type==="calories"){
+   segments.forEach((meal,j)=>{
+    const v=d.meals[meal]||0,h=v/max*plotH;
+    y-=h;svg+=`<rect x="${x}" y="${y}" width="${barW}" height="${h}" fill="${colors[j]}"/>`;
+   });
+  }else{
+   segments.forEach((key,j)=>{
+    const v=d.macros[key]||0,h=v/max*plotH;
+    y-=h;svg+=`<rect x="${x}" y="${y}" width="${barW}" height="${h}" fill="${colors[j]}"/>`;
+   });
+  }
+  const date=dateFromString(d.date),label=dayStats.length<=7?(["Вс","Пн","Вт","Ср","Чт","Пт","Сб"][date.getDay()]+" "+date.getDate()):(String(date.getDate()));
+  svg+=`<text x="${x+barW/2}" y="${height-7}" fill="#aeb8cc" font-size="12" text-anchor="middle">${label}</text>`;
+ });
+ svg+="</svg>";
+ return svg;
+}
+function buildDonutChart(values,colors,ariaLabel){
+ const radius=74,circumference=2*Math.PI*radius,total=values.reduce((sum,value)=>sum+(Number(value)||0),0);
+ let svg=`<svg viewBox="0 0 180 180" role="img" aria-label="${ariaLabel}">`;
+ svg+=`<circle cx="90" cy="90" r="${radius}" fill="none" stroke="#354260" stroke-width="34"/>`;
+ if(total>0){
+  let offset=0;
+  values.forEach((value,i)=>{
+   const portion=(Number(value)||0)/total;
+   if(portion>0){
+    svg+=`<circle cx="90" cy="90" r="${radius}" fill="none" stroke="${colors[i]}" stroke-width="34" stroke-dasharray="${portion*circumference} ${circumference}" stroke-dashoffset="${-offset*circumference}" transform="rotate(-90 90 90)"/>`;
+    offset+=portion;
+   }
+  });
+ }
+ svg+="</svg>";
+ return svg;
+}
+function renderReport(){
+ const range=reportPresetRange(),from=range.from,to=range.to,summary=$("reportSummary"),foodsBox=$("reportFoods"),mealsBox=$("reportMeals");
+ const macroSummary=$("reportMacroSummary"),calChart=$("reportChartCalories"),macroChart=$("reportChartMacros");
+ summary.textContent="";foodsBox.textContent="";mealsBox.textContent="";macroSummary.textContent="";
+ calChart.textContent="";macroChart.textContent="";
+ if(!from||!to||from>to){
+  $("reportRange").textContent="Укажите корректный период.";
+  summary.innerHTML="<small>Укажите корректный период.</small>";
+  macroSummary.innerHTML="<small>Укажите корректный период.</small>";
+  foodsBox.innerHTML="<small>За выбранный период записей нет</small>";
+  return;
+ }
+ $("reportRange").textContent=`Период: ${formatReportDate(from)} — ${formatReportDate(to)}`;
+ const entries=[];
+ Object.keys(S.days||{}).sort().forEach(date=>{
+  if(date>=from&&date<=to)(S.days[date]||[]).forEach(it=>entries.push({date,it}));
+ });
+ const sum=[0,0,0,0,0];
+ entries.forEach(({it})=>{
+  const grams=Number(it.g)||0;
+  for(let k=0;k<5;k++)sum[k]+=nutrient(it.f,k)*grams/100;
+ });
+ const days=calendarDayCount(from,to)||1,avg=sum[0]/days,goal=S.norm?.[0]||dayNorm(0)||null;
+ if(days===1){
+  const pct=goal>0?Math.round(sum[0]/goal*100):null;
+  summary.innerHTML=`<div class="reportHero"><div>Калории</div><div class="value">${f1(sum[0])}</div></div><div class="reportHeroGrid"><div>${pct!=null?pct+"% от цели":"Среднесуточная норма"}</div><div>Цель: ${goal?f1(goal)+" ккал":"не задана"}</div></div>`;
+ }else{
+  summary.innerHTML=`<div class="reportHero"><div>Калории</div><div class="value">${f1(sum[0])}</div></div><div class="reportHeroGrid"><div>Среднесуточная норма: ${f1(avg)}<br><small>за выбранные ${days} дн.</small></div><div>Цель: ${goal?f1(goal)+" ккал":"не задана"}</div></div>`;
+ }
+ const mealNames=["Завтрак","Обед","Перекус","Ужин"],mealLabels=["Завтрак","Обед","Перекус/Другое","Ужин"],mealColors=["#e3b84b","#46b7dd","#b76ad9","#f08a70"];
+ mealNames.forEach((meal,i)=>{
+  const kcal=entries.reduce((a,{it})=>a+(it.m===meal?nutrient(it.f,0)*(Number(it.g)||0)/100:0),0);
+  const pct=sum[0]>0?Math.round(kcal/sum[0]*100):0;
+  const row=document.createElement("div");row.className="reportMealRow";
+  row.innerHTML=`<span><i class="mealDot" style="background:${mealColors[i]}"></i>${mealLabels[i]} (${pct}%)</span><span>${f1(kcal)} ккал</span>`;
+  mealsBox.append(row);
+ });
+ const dayStats=[];
+ for(let i=0;i<days;i++){
+  const date=addLocalDays(from,i),items=(S.days[date]||[]);
+  const meals={},macros={c:0,f:0,p:0,fb:0};
+  mealNames.forEach(meal=>meals[meal]=items.reduce((a,it)=>a+(it.m===meal?nutrient(it.f,0)*(Number(it.g)||0)/100:0),0));
+  items.forEach(it=>{const g=Number(it.g)||0;macros.c+=nutrient(it.f,3)*g/100;macros.f+=nutrient(it.f,2)*g/100;macros.p+=nutrient(it.f,1)*g/100;macros.fb+=nutrient(it.f,4)*g/100});
+  dayStats.push({date,meals,macros,total:mealNames.reduce((a,m)=>a+meals[m],0)});
+ }
+ if(days===1){
+  const calorieValues=mealNames.map(meal=>dayStats[0].meals[meal]||0);
+  calChart.classList.add("donutChart");
+  calChart.innerHTML=buildDonutChart(calorieValues,mealColors,"Калории по приёмам пищи за день");
+  macroChart.classList.add("donutChart");
+  macroChart.innerHTML=buildDonutChart([dayStats[0].macros.c,dayStats[0].macros.f,dayStats[0].macros.p,dayStats[0].macros.fb],["#52afd8","#e3b84b","#ef7778","#9ad09c"],"Макроэлементы за день");
+ }else{
+  calChart.classList.remove("donutChart");
+  macroChart.classList.remove("donutChart");
+  calChart.innerHTML=buildStackedChart(dayStats,"calories",mealNames,mealColors);
+  macroChart.innerHTML=buildStackedChart(dayStats,"macros",["p","f","c","fb"],["#ef7778","#e3b84b","#52afd8","#9ad09c"]);
+ }
+ const macros=[
+  ["Углеводы",sum[3],S.norm?.[3],"#52afd8"],
+  ["Жиры",sum[2],S.norm?.[2],"#e3b84b"],
+  ["Белки",sum[1],S.norm?.[1],"#ef7778"],
+  ["Клетчатка",sum[4],S.norm?.[4],"#9ad09c"]
+ ];
+ macros.forEach(([name,value,target,color])=>{
+  const pct=target>0?Math.round(value/target*100):null;
+  const row=document.createElement("div");row.className="macroRow";
+  row.innerHTML=`<span class="macroName"><i class="macroDot" style="background:${color}"></i>${name}</span><span class="${pct!=null&&pct>100?"overGoal":""}">${pct!=null?pct+"%":""}</span><span>${f1(value)} г</span>`;
+  macroSummary.append(row);
+ });
+ const header=document.createElement("div");header.className="reportFoodRow";header.innerHTML="<strong>Продукт</strong><strong>Углев.</strong><strong>Жиры</strong><strong>Белки</strong><strong>Клет.</strong>";header.style.borderBottom="1px solid #354260";$("reportFoodHeader").replaceChildren(header);
+ if(!entries.length){foodsBox.innerHTML="<small>За выбранный период записей нет</small>";return}
+ const byDate={};
+ entries.forEach(({date,it})=>{(byDate[date]||(byDate[date]=[])).push(it)});
+ Object.keys(byDate).sort((a,b)=>b.localeCompare(a)).forEach(date=>{
+  const title=document.createElement("h3");title.style.margin="12px 0 0";title.textContent=formatReportDate(date);foodsBox.append(title);
+  const list=document.createElement("div");
+  byDate[date].forEach(it=>{
+   const g=Number(it.g)||0,row=document.createElement("div");row.className="reportFoodRow";
+   row.innerHTML=`<span>${it.f[0]}<small>${it.m||"Без приёма пищи"} · ${qty(it.f,g,true,it)}</small></span><span>${f1(nutrient(it.f,3)*g/100)} г</span><span>${f1(nutrient(it.f,2)*g/100)} г</span><span>${f1(nutrient(it.f,1)*g/100)} г</span><span>${f1(nutrient(it.f,4)*g/100)} г</span>`;
+   list.append(row);
+  });
+  foodsBox.append(list);
+ });
+}
 // продукты со штуками (f[5] — вес одной штуки в граммах) показываем в штуках
 const qty=(f,g,withG,item)=>item&&item.unit==="pcs"?`${f1(item.pcs)} шт`+(withG?` (${f1(g)} г)`:""):(f[5]?`${f1(g/f[5])} шт`+(withG?` (${f1(g)} г)`:""): `${f1(g)} г`);
 function unitUI(selId,inputId,labelId,text,valPc,valG){
@@ -251,10 +682,36 @@ function unitUI(selId,inputId,labelId,text,valPc,valG){
 }
 const now=new Date();
 $("day").value=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
-function fillFoods(){const s=$("food");s.textContent="";foods().forEach((f,i)=>s.add(new Option(f[0],i)));const q=$("pFood");q.textContent="";foods().forEach((f,i)=>q.add(new Option(f[0],i)));per();pUnit();renderFoods()}
+function fillFoods(){
+ const selectedFood=$("food").selectedOptions[0]?.textContent||"",selectedPick=$("pFood").selectedOptions[0]?.textContent||"";
+ const s=$("food");s.textContent="";foods().forEach((f,i)=>s.add(new Option(f[0],i)));
+ const q=$("pFood");q.textContent="";foods().forEach((f,i)=>q.add(new Option(f[0],i)));
+ filterFoodSelect(selectedFood);filterPickSelect(selectedPick);initProductCombos();per();pUnit();renderFoods();
+}
+function filterFoodSelect(preferredName){
+ const s=$("food"),query="";
+ const all=foods(),matches=[];
+ s.textContent="";
+ all.forEach((f,i)=>{if(!query||normalizeProductName(f[0]).includes(query))matches.push([f,i])});
+ matches.forEach(([f,i])=>s.add(new Option(f[0],i)));
+ if(preferredName){
+  const preserved=Array.from(s.options).find(o=>o.textContent===preferredName);
+  if(preserved)s.value=preserved.value;
+ }
+ per();
+}
+function filterPickSelect(preferredName){
+ const s=$("pFood"),query="";
+ const all=foods();
+ s.textContent="";
+ all.forEach((f,i)=>{if(!query||normalizeProductName(f[0]).includes(query))s.add(new Option(f[0],i))});
+ if(preferredName){const preserved=Array.from(s.options).find(o=>o.textContent===preferredName);if(preserved)s.value=preserved.value}
+}
 function renderFoods(){
  const ul=$("foodList");ul.textContent="";
- foods().forEach(f=>{
+ const query=normalizeProductName($("baseFoodSearch").value);
+ const matches=foods().filter(f=>!query||normalizeProductName(f[0]).includes(query));
+ matches.forEach(f=>{
   const li=document.createElement("li"),sp=document.createElement("span"),sm=document.createElement("small"),b=document.createElement("button"),edit=document.createElement("button");
   sp.textContent=f[0]+(isFast(f[0])?" (быстрые углеводы)":"")+(S.black.includes(f[0])?" (в чёрном списке)":"");sm.textContent=`${f1(f[1])} ккал · Б ${f1(f[2])} · Ж ${f1(f[3])} · У ${f1(f[4])} · клетчатка ${f1(nutrient(f,4))} г на 100 г`+(f[5]?` · 1 шт ≈ ${f1(f[5])} г`:"");sp.append(sm);
   edit.type="button";edit.className="del";edit.textContent="Изменить";edit.setAttribute("aria-label","Редактировать продукт: "+f[0]);edit.onclick=()=>openFoodEdit(f);
@@ -268,7 +725,9 @@ function renderFoods(){
   fb.type="button";fb.className="del";fb.textContent=fon?"Не быстрые":"Быстрые";fb.setAttribute("aria-label",(fon?"Снять отметку быстрых углеводов: ":"Отметить быстрыми углеводами: ")+f[0]);
   fb.onclick=()=>{S.fast=fon?fastList().filter(n=>n!==f[0]):fastList().concat(f[0]);save();renderFoods();render()};
   act.append(edit,fb,bl,b);li.append(sp,act);ul.append(li)});
- if(!foods().length)ul.innerHTML="<li><small>Список пуст. Добавьте продукт или верните стандартные.</small></li>";
+ $("clearBaseFoodSearch").hidden=!$("baseFoodSearch").value.trim();
+ if(query&&!matches.length)ul.innerHTML="<li><small>Ничего не найдено</small></li>";
+ else if(!foods().length)ul.innerHTML="<li><small>Список пуст. Добавьте продукт или верните стандартные.</small></li>";
  $("restore").hidden=!S.hidden.length;
 }
 let editingFood=null;
@@ -325,7 +784,10 @@ function removeFood(f){
 function pUnit(){if(foods()[$("pFood").value])unitUI("pFood","pMax","pLabel","Есть в наличии",6,300)}
 function per(){
  const f=foods()[$("food").value];
- if(!f){$("per").textContent="Список продуктов пуст.";return}
+ if(!f){
+  $("per").textContent="Список продуктов пуст.";
+  return;
+ }
  const pcs=$("addFormat").value==="pcs";
  $("gLabel").textContent=pcs?"Количество штук":"Вес, г";
  $("grams").step=pcs?"any":"any";
@@ -339,6 +801,58 @@ function per(){
  if(pcs&&f[5])$("aPcWeight").value=f1(f[5]);
  $("per").textContent=(pcs&&f[5]?`1 шт ≈ ${f1(f[5])} г. `:(pcs?"Укажите вес одной штуки. ":""))+`На 100 г: ${f1(f[1])} ккал · Б ${f1(f[2])} · Ж ${f1(f[3])} · У ${f1(f[4])} · клетчатка ${f1(nutrient(f,4))} г`;
 }
+function rankedProducts(query){
+ const q=normalizeProductName(query);
+ if(!q)return foods().map((f,i)=>({f,i}));
+ return foods().map((f,i)=>{
+  const name=normalizeProductName(f[0]);
+  let rank=3;
+  if(name===q)rank=0;
+  else if(name.startsWith(q))rank=1;
+  else if(name.includes(q))rank=2;
+  else{
+   const words=name.split(/\s+/),qWords=q.split(/\s+/);
+   if(qWords.every(w=>words.some(word=>word.includes(w))))rank=3;
+   else return null;
+  }
+  return{f,i,rank};
+ }).filter(Boolean).sort((a,b)=>a.rank-b.rank||normalizeProductName(a.f[0]).localeCompare(normalizeProductName(b.f[0]),"ru"));
+}
+function initProductCombos(){
+ setupProductCombo("food","foodComboTrigger","foodComboMenu","foodComboSearch","foodComboOptions","foodComboLabel",()=>per());
+ setupProductCombo("pFood","pFoodComboTrigger","pFoodComboMenu","pFoodComboSearch","pFoodComboOptions","pFoodComboLabel",()=>pUnit());
+}
+function setupProductCombo(selectId,triggerId,menuId,searchId,optionsId,labelId,onChange){
+ const trigger=$(triggerId),menu=$(menuId),search=$(searchId),options=$(optionsId),select=$(selectId),label=$(labelId);
+ if(!trigger||!menu||!search||!options||!select||!label)return;
+ const sync=()=>{
+  const current=foods()[select.value];
+  label.textContent=current?current[0]: "Выберите продукт";
+ };
+ const render=()=>{
+  options.textContent="";
+  const matches=rankedProducts(search.value);
+  if(!matches.length){options.innerHTML='<span class="comboEmpty">Ничего не найдено</span>';return}
+  matches.forEach(({f,i})=>{
+   const b=document.createElement("button");b.type="button";b.className="comboOption"+(select.value===String(i)?" active":"");
+   b.textContent=f[0];b.onclick=()=>{select.value=String(i);sync();menu.hidden=true;search.value="";onChange();render();};
+   options.append(b);
+  });
+ };
+ trigger.onclick=()=>{menu.hidden=!menu.hidden;if(!menu.hidden){search.value="";render();search.focus()}};
+ search.oninput=render;
+ select.onchange=()=>{sync();onChange()};
+ sync();render();
+}
+document.addEventListener("click",e=>{
+ ["foodCombo","pFoodCombo"].forEach(id=>{
+  const box=$(id);
+  if(box&&!box.contains(e.target)){
+   const menu=box.querySelector(".comboMenu");
+   if(menu)menu.hidden=true;
+  }
+ });
+});
 const SHARE={"Завтрак":.25,"Обед":.35,"Перекус":.15,"Ужин":.25};
 const MEALS=Object.keys(SHARE);
 const total=items=>[0,1,2,3,4].map(k=>items.reduce((a,it)=>a+nutrient(it.f,k)*it.g/100,0));
@@ -385,8 +899,22 @@ function renderNorms(){
  const box=$("mealNorms");
  if(!MEALS.some(mealNorm)){box.innerHTML="<small>Задайте свои цели ниже или рассчитайте норму в разделе «Рассчитать мою норму».</small>";return}
  box.innerHTML='<div class="scroll"><table class="num"><tr><th>Приём пищи</th><th>Ккал</th><th>Б, г</th><th>Ж, г</th><th>У, г</th><th>Клетчатка, г</th><th>ХЕ</th></tr>'+
-  Object.keys(SHARE).map(m=>`<tr><td>${m}</td>${(mealNorm(m)||[null,null,null,null,null]).map(v=>`<td>${show(v)}</td>`).join("")}<td>${xe((mealNorm(m)||[])[3])}</td></tr>`).join("")+
+  Object.keys(SHARE).map(m=>`<tr><td>${m==="Перекус"?"Перекус/Другое":m}</td>${(mealNorm(m)||[null,null,null,null,null]).map(v=>`<td>${show(v)}</td>`).join("")}<td>${xe((mealNorm(m)||[])[3])}</td></tr>`).join("")+
   '</table></div><small>Недобор и перебор переносятся только из подтверждённых приёмов пищи и делятся поровну между всеми последующими. Предыдущие цели не меняются, а цель не опускается ниже половины обычной. Без своих целей дневная норма делится так: завтрак 25%, обед 35%, перекус 15%, ужин 25%.'+(S.t1d?' Углеводы при диабете 1 типа делятся иначе (25/30/15/30%) и не переносятся между приёмами пищи. 1 ХЕ принята за 12 г углеводов.':'')+'</small>';
+}
+function renderDiaryWeek(){
+ const selected=dateFromString($("day").value)||new Date();
+ const monday=startOfWeek(localDateString(selected));
+ const names=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],box=$("diaryWeek");
+ box.textContent="";
+ names.forEach((name,i)=>{
+  const date=addLocalDays(monday,i),d=dateFromString(date),cell=document.createElement("button");
+  cell.type="button";cell.className="dayCell"+(date===$("day").value?" active":"");
+  cell.style.cssText="border:0;background:transparent;padding:0";
+  cell.innerHTML=`<i></i><span>${name}</span>`;
+  cell.onclick=()=>{$("day").value=date;render()};
+  box.append(cell);
+ });
 }
 function render(){
  S.done=S.done||{};
@@ -398,7 +926,7 @@ function render(){
  const inMeal=items.filter(it=>meal==="Без приёма пищи"?!["Завтрак","Обед","Перекус","Ужин"].includes(it.m):it.m===meal);
  const ms=[0,1,2,3,4].map(k=>inMeal.reduce((a,it)=>a+nutrient(it.f,k)*it.g/100,0));
  const fastC=inMeal.reduce((a,it)=>a+(isFast(it.f[0])?it.f[4]*it.g/100:0),0);
- const head=document.createElement("li");head.className="meal num";
+ const head=document.createElement("li");head.className="meal mealCard num";
  const day=$("day").value,isMeal=MEALS.includes(meal),isDone=!!(S.done[day]||{})[meal],goal=isMeal?mealNorm(meal):null,pr=goal?mealProgress(ms,goal):null;
  let prog="";
  if(pr){
@@ -406,13 +934,12 @@ function render(){
   prog=`<span class="bar pbar st-${pr.st}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pr.fill}" aria-label="Выполнение цели: ${meal}"><i style="width:${pr.fill}%"></i></span>`+
    `<small><span class="stat st-${pr.st}">${isDone?"Завершён · ":""}${label}</span> · ${["Ккал","Б","Ж","У","Клетчатка"].map((n,k)=>pr.pct[k]==null?"":`${n} ${pr.pct[k]}%`).filter(Boolean).join(" · ")}</small>`;
  }
- head.innerHTML=`<span><b>${meal}</b><small>${inMeal.length?`${f1(ms[0])} ккал · Б ${f1(ms[1])} · Ж ${f1(ms[2])} · У ${f1(ms[3])} · клетчатка ${f1(ms[4])} г (${xe(ms[3])} ХЕ)${fastC>0?` · из них быстрых: ${f1(fastC)} г`:""}`:"Пока пусто"}</small>${goal?`<small>Цель: ${show(goal[0])} ккал · Б ${show(goal[1])} · Ж ${show(goal[2])} · У ${show(goal[3])} · клетчатка ${show(goal[4])} г (${xe(goal[3])} ХЕ)</small>`:""}${prog}</span>`;
+ head.innerHTML=`<span class="mealInfo"><b>${meal==="Перекус"?"Перекус/Другое":meal}</b><small>${inMeal.length?`${f1(ms[0])} ккал · Б ${f1(ms[1])} · Ж ${f1(ms[2])} · У ${f1(ms[3])} · клетчатка ${f1(ms[4])} г (${xe(ms[3])} ХЕ)${fastC>0?` · из них быстрых: ${f1(fastC)} г`:""}`:"Пока пусто"}</small>${goal?`<small>Цель: ${show(goal[0])} ккал · Б ${show(goal[1])} · Ж ${show(goal[2])} · У ${show(goal[3])} · клетчатка ${show(goal[4])} г (${xe(goal[3])} ХЕ)</small>`:""}${prog}</span>`;
  if(isMeal){
-  const cb=document.createElement("button");cb.type="button";cb.className="conf"+(isDone?" alt":"");
-  cb.textContent=isDone?"Изменить":inMeal.length?"Подтвердить":"Пропустить";
-  cb.setAttribute("aria-label",(isDone?"Снять подтверждение: ":inMeal.length?"Подтвердить приём пищи: ":"Пропустить приём пищи: ")+meal);
-  cb.onclick=()=>{(S.done[day]||(S.done[day]={}));if(isDone)delete S.done[day][meal];else S.done[day][meal]=true;save();clearResult();render()};
-  head.append(cb);
+  const actions=document.createElement("div");actions.className="mealActionsNav";
+   const add=document.createElement("button");
+  add.type="button";add.className="mealAddBtn";add.textContent="+";add.setAttribute("aria-label","Добавить еду: "+meal);add.onclick=()=>openMealAdd(meal);
+   actions.append(add);head.append(actions);
  }
  ul.append(head);
  inMeal.forEach(it=>{
@@ -431,6 +958,13 @@ function render(){
   d.innerHTML=`<div><span>${name}</span><span>${f1(sum[k])}${n?" из "+n:""} ${u}</span></div>`+(n?`<span class="bar"><i style="width:${Math.min(100,sum[k]/n*100)}%"></i></span>`:"");
   t.append(d)});
  $("normNote").textContent=S.norm||[0,1,2,3,4].some(k=>dayNorm(k)!=null)?"":"Чтобы видеть остаток до нормы, рассчитайте её ниже.";
+  const kcalGoal=S.norm?.[0]||dayNorm(0)||null;
+  $("caloriesEaten").textContent=`${f1(sum[0])} ккал`;
+  $("caloriesLeft").textContent=kcalGoal!=null?f1(Math.max(0,kcalGoal-sum[0])):f1(sum[0]);
+  $("profileCalories").textContent=kcalGoal!=null?`${f1(kcalGoal)} ккал`:"— ккал";
+  syncProfileWeight();
+  renderDiaryWeek();
+ renderReport();
 }
 let editingItem=null,editingDay=null,editBase=null;
 function openEdit(it){
@@ -507,15 +1041,53 @@ $("editForm").onsubmit=e=>{
  f[1]=editBase[0];f[2]=editBase[1];f[3]=editBase[2];f[4]=editBase[3];f[6]=editBase[4];
  dayItems[i]={f,g:grams,m:$("eMeal").value,unit:pieces?"pcs":"grams",pcs:pieces?+$("eGrams").value:null,pcG:pieces?(+$("ePcWeight").value||editingItem.pcG||editingItem.f[5]||null):null};
  save();closeEdit();render();
+ if($("editMealSubScreen").classList.contains("activeSub"))openMealEdit($("eMeal").value);
 };
 $("food").onchange=per;$("addFormat").onchange=per;$("pFood").onchange=pUnit;$("day").onchange=render;
+$("baseFoodSearch").oninput=renderFoods;
+$("clearBaseFoodSearch").onclick=()=>{$("baseFoodSearch").value="";renderFoods()};
+$("reportPreset").onchange=setReportPreset;
+$("reportFrom").oninput=renderReport;
+$("reportTo").oninput=renderReport;
+function shiftReportPeriod(direction){
+ const preset=$("reportPreset").value;
+ const base=reportPresetRange();
+ let from=base.from,to=base.to;
+ let amount=1;
+ if(preset==="week"||preset==="lastWeek")amount=7;
+ if(preset==="month"||preset==="lastMonth"){
+  const a=dateFromString(from),first=new Date(a.getFullYear(),a.getMonth()+direction,1),last=new Date(a.getFullYear(),a.getMonth()+direction+1,0);
+  from=localDateString(first);to=localDateString(last);
+ }else{
+  const a=dateFromString(from),b=dateFromString(to);
+  if(preset==="manual"&&a&&b)amount=Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/86400000)+1;
+  from=addLocalDays(from,amount*direction);to=addLocalDays(to,amount*direction);
+ }
+ $("reportPreset").value="manual";
+ $("reportManual").hidden=false;
+ $("reportFrom").value=from;$("reportTo").value=to;
+ renderReport();
+}
+$("reportPrev").onclick=()=>shiftReportPeriod(-1);
+$("reportNext").onclick=()=>shiftReportPeriod(1);
+document.querySelectorAll("[data-report-tab]").forEach(btn=>{
+ btn.onclick=()=>{
+  const tab=btn.dataset.reportTab;
+  document.querySelectorAll("[data-report-tab]").forEach(b=>{
+   const active=b===btn;b.classList.toggle("active",active);b.setAttribute("aria-selected",active?"true":"false");
+  });
+  $("reportCaloriesView").classList.toggle("active",tab==="calories");
+  $("reportMacrosView").classList.toggle("active",tab==="macros");
+ };
+});
 $("add").onsubmit=e=>{
  e.preventDefault();const d=$("day").value,f=foods()[$("food").value];if(!d||!f)return;
  const pieces=$("addFormat").value==="pcs",pcs=+$("grams").value,pcG=pieces?(+$("aPcWeight").value||f[5]||0):0;
  if(pieces&&(!(pcs>0)||!(pcG>0)))return;
  const g=pieces?pcs*pcG:+$("grams").value;
  if(!(g>0))return;
- (S.days[d]||=[]).push({f:f.slice(),g,m:$("meal").value,unit:pieces?"pcs":"grams",pcs:pieces?pcs:null,pcG:pieces?pcG:null});save();render();
+ mealDraft.push({f:f.slice(),g,m:activeMeal||$("meal").value,unit:pieces?"pcs":"grams",pcs:pieces?pcs:null,pcG:pieces?pcG:null});
+ renderMealDraft();
 };
 $("own").onsubmit=e=>{e.preventDefault();const name=$("oName").value.trim();if(!name)return;
  if($("oFast").checked)S.fast=fastList().concat(name);
@@ -587,14 +1159,6 @@ function renderSet(){
 $("pick").onsubmit=e=>{e.preventDefault();if(!foods()[$("pFood").value])return;const f=foods()[$("pFood").value].slice(),max=+$("pMax").value*(f[5]||1);
  const old=S.set.find(p=>p.f.join()===f.join());const fixed=$("pFix").checked;if(old){old.max=max;old.fixed=fixed}else S.set.push({f,max,fixed});save();renderSet()};
 $("solve").oninput=clearResult;
-$("rest").onclick=()=>{
- clearResult();
- const day=[0,1,2,3,4].map(k=>dayNorm(k)??S.norm?.[k]??null);
- if(day.every(n=>n==null)){$("result").textContent="Сначала рассчитайте норму в разделе «Рассчитать мою норму» ниже или впишите цели вручную.";return}
- const items=S.days[$("day").value]||[];
- day.forEach((n,k)=>{const left=n-items.reduce((s,it)=>s+nutrient(it.f,k)*it.g/100,0);$("t"+k).value=left>=1?Math.round(left):""});
- if(day.every((n,k)=>!$("t"+k).value))$("result").textContent="Норма на этот день уже набрана.";
-};
 $("restMeal").onclick=()=>{
  clearResult();
  const meal=$("pMeal").value,goal=mealNorm(meal);
@@ -627,8 +1191,8 @@ function showResult(set,target){
  const over=["калориям","белкам","жирам","углеводам","клетчатке"].filter((n,k)=>target[k]>0&&fs[k]>target[k]*1.05);
  note.textContent=over.length?`Заданные порции уже превышают цель по ${over.join(", ")}. Уменьшите порцию или поднимите цель.`:off?"Точно попасть в цели из этих продуктов не получается. Это ближайший вариант: нажмите случайный подбор ещё раз или измените набор.":"Все цели выполнены с отклонением не больше 5%.";
  out.append(ul,note);
- if(picked.some(p=>p.g>0)){const b=document.createElement("button");b.type="button";b.textContent="Записать в дневник";
-  b.onclick=()=>{const d=$("day").value;if(!d)return;(S.days[d]||=[]).push(...picked.filter(p=>p.g>0).map(p=>({f:p.f.slice(),g:p.g,m:$("pMeal").value})));save();render();b.disabled=true;b.textContent="Записано в дневник"};out.append(b)}
+ if(picked.some(p=>p.g>0)){const b=document.createElement("button");b.type="button";b.textContent="Добавить в черновик";
+  b.onclick=()=>{if(!activeMeal){activeMeal=$("pMeal").value}picked.filter(p=>p.g>0).forEach(p=>mealDraft.push({f:p.f.slice(),g:p.g,m:activeMeal,unit:"grams",pcs:null,pcG:null}));renderMealDraft();b.disabled=true;b.textContent="Добавлено в черновик"};out.append(b)}
 }
 // Роль продукта по тому, из чего складываются его калории
 function role(f){
@@ -691,15 +1255,256 @@ $("goals").onsubmit=e=>{e.preventDefault();
  save();clearResult();render();$("goalsMsg").textContent="Цели сохранены."};
 $("goalsReset").onclick=()=>{S.goals={};save();fillGoals();clearResult();render();$("goalsMsg").textContent="Свои цели сброшены."};
 $("goals").oninput=()=>$("goalsMsg").textContent="";
+S.weightHistory=Array.isArray(S.weightHistory)?S.weightHistory:[];
+S.weightHistory=S.weightHistory.filter(r=>r&&r.date&&Number.isFinite(+r.weight)).map(r=>({date:String(r.date),weight:+r.weight}));
+if(S.startWeight==null&&S.weightHistory.length)S.startWeight=[].concat(S.weightHistory).sort((a,b)=>a.date.localeCompare(b.date))[0].weight;
+function weightChart(){
+ const box=$("weightChart"),history=[].concat(S.weightHistory).sort((a,b)=>a.date.localeCompare(b.date));
+ box.textContent="";
+ if(!history.length){
+  box.innerHTML='<svg viewBox="0 0 600 250" role="img" aria-label="Нет истории взвешиваний"><text x="300" y="125" text-anchor="middle" fill="#98a4bc" font-size="18">История взвешиваний пуста</text></svg>';
+  return;
+ }
+ const start=Number(S.startWeight)>0?Number(S.startWeight):null,target=Number(S.targetWeight)>0?Number(S.targetWeight):null;
+ const values=history.map(r=>r.weight).concat(start?[start]:[],target?[target]:[]);
+ let min=Math.floor(Math.min(...values)-2),max=Math.ceil(Math.max(...values)+2);
+ if(max===min){min-=1;max+=1}
+ const left=55,right=20,top=20,bottom=35,w=600,h=250,plotW=w-left-right,plotH=h-top-bottom;
+ const x=i=>history.length===1?left+plotW/2:left+i*plotW/(history.length-1);
+ const y=v=>top+(max-v)/(max-min)*plotH;
+ let svg='<svg viewBox="0 0 600 250" role="img" aria-label="График изменения веса">';
+ [0,.25,.5,.75,1].forEach(p=>{
+  const yy=top+plotH*p,yyLabel=Math.round(max-(max-min)*p);
+  svg+=`<line x1="${left}" y1="${yy}" x2="${w-right}" y2="${yy}" stroke="#98a4bc" stroke-opacity=".35" stroke-dasharray="7 7"/><text x="${left-8}" y="${yy+4}" text-anchor="end" fill="#c6cfde" font-size="13">${yyLabel}</text>`;
+ });
+ if(start!=null)svg+=`<line x1="${left}" y1="${y(start)}" x2="${w-right}" y2="${y(start)}" stroke="#98a4bc" stroke-width="2" stroke-dasharray="10 8"/><rect x="${w-right-52}" y="${y(start)-13}" width="52" height="26" rx="6" fill="#eef3f8"/><text x="${w-right-26}" y="${y(start)+5}" text-anchor="middle" fill="#172238" font-size="13">${f1(start)}</text>`;
+ if(target!=null)svg+=`<line x1="${left}" y1="${y(target)}" x2="${w-right}" y2="${y(target)}" stroke="#63dc9a" stroke-width="2" stroke-dasharray="10 8"/><rect x="${w-right-52}" y="${y(target)-13}" width="52" height="26" rx="6" fill="#eef3f8"/><text x="${w-right-26}" y="${y(target)+5}" text-anchor="middle" fill="#172238" font-size="13">${f1(target)}</text>`;
+ if(history.length>1){
+  let path=`M ${x(0)} ${y(history[0].weight)}`;
+  history.forEach((r,i)=>{if(i)path+=` L ${x(i)} ${y(r.weight)}`});
+  svg+=`<path d="${path}" fill="none" stroke="#ef7778" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+ }
+ history.forEach((r,i)=>{svg+=`<circle cx="${x(i)}" cy="${y(r.weight)}" r="5" fill="#ef7778" stroke="#172238" stroke-width="2"/>`});
+ svg+="</svg>";box.innerHTML=svg;
+}
+ function syncProfileWeight(){
+  S.weightHistory=Array.isArray(S.weightHistory)?S.weightHistory.filter(r=>r&&r.date&&Number.isFinite(+r.weight)).map(r=>({date:String(r.date),weight:+r.weight})):[];
+  const latest=[].concat(S.weightHistory).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  const current=latest?latest.weight:(S.prof?.[3]!=null&&Number.isFinite(+S.prof[3])?+S.prof[3]:null);
+  if($("profileWeight"))$("profileWeight").textContent=current!=null?f1(current)+" кг":"— кг";
+  if($("weightCurrent"))$("weightCurrent").textContent=current!=null?f1(current)+" кг":"— кг";
+ }
+function renderWeight(){
+ const history=[].concat(S.weightHistory).sort((a,b)=>b.date.localeCompare(a.date));
+ const latest=history[0],start=Number(S.startWeight)>0?Number(S.startWeight):null,target=Number(S.targetWeight)>0?Number(S.targetWeight):null;
+ const current=latest?latest.weight:(S.prof?.[3]?+S.prof[3]:null);
+ syncProfileWeight();
+ $("weightCurrent").textContent=current!=null?f1(current)+" кг":"— кг";
+ $("weightStart").textContent=start!=null?f1(start)+" кг":"— кг";
+ $("weightTarget").textContent=target!=null?f1(target)+" кг":"— кг";
+ if(latest){
+  const today=dateFromString(localDateString()),past=dateFromString(latest.date);
+  const days=past?Math.max(0,Math.round((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(past.getFullYear(),past.getMonth(),past.getDate()))/86400000)):null;
+  $("weightLast").textContent=days==null?"Последнее взвешивание: "+latest.date:(days===0?"Последнее взвешивание: сегодня":`Последнее взвешивание: ${days} дн. назад`);
+ }else $("weightLast").textContent="Последнее взвешивание: нет данных";
+ $("weightLost").textContent=start!=null&&current!=null?`Сброшено: ${f1(Math.max(0,start-current))} кг`:"Сброшено: —";
+ $("weightRemaining").textContent=target!=null&&current!=null?`Осталось: ${f1(Math.max(0,current-target))} кг`:"Осталось: —";
+ const box=$("weightHistory");box.textContent="";
+ const asc=[].concat(S.weightHistory).sort((a,b)=>a.date.localeCompare(b.date));
+ const desc=[].concat(S.weightHistory).sort((a,b)=>b.date.localeCompare(a.date));
+ const years=[...new Set(desc.map(r=>r.date.slice(0,4)))];
+ years.forEach(year=>{
+  const group=document.createElement("div");group.className="weightHistoryGroup";
+  const title=document.createElement("h3");title.textContent=year;group.append(title);
+  desc.filter(r=>r.date.slice(0,4)==year).forEach(r=>{
+   const row=document.createElement("div"),actions=document.createElement("div"),idx=asc.findIndex(x=>x.date===r.date&&x.weight===r.weight),prev=idx>0?asc[idx-1]:null,delta=prev?r.weight-prev.weight:null;
+   row.className="weightHistoryRow";
+   const date=dateFromString(r.date);
+   const dateLabel=date?date.toLocaleDateString("ru-RU",{day:"numeric",month:"long"}):r.date;
+   const change=delta==null?"":delta<0?`<span class="weightDown">↓ ${f1(Math.abs(delta))}</span>`:delta>0?`<span class="weightUp">↑ ${f1(delta)}</span>`:"<span>—</span>";
+   row.innerHTML=`<span>${dateLabel}</span><strong>${f1(r.weight)} кг</strong><span>${change}</span>`;
+   actions.className="weightHistoryActions";
+   const edit=document.createElement("button"),del=document.createElement("button");edit.type="button";edit.className="alt";edit.textContent="Изменить";del.type="button";del.className="del";del.textContent="×";
+   edit.onclick=()=>{const date=prompt("Дата взвешивания (ГГГГ-ММ-ДД)",r.date);if(!date)return;const weight=prompt("Вес в кг",f1(r.weight));if(weight==null)return;const value=+String(weight).replace(",",".");if(!(value>0)||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;r.date=date;r.weight=value;save();syncProfileWeight();renderWeight()};
+   del.onclick=()=>{if(!confirm("Удалить эту запись взвешивания?"))return;S.weightHistory=S.weightHistory.filter(x=>!(x.date===r.date&&x.weight===r.weight));save();syncProfileWeight();renderWeight()};
+   actions.append(edit,del);row.append(actions);group.append(row);
+  });
+  box.append(group);
+ });
+ weightChart();
+}
 function refreshAll(){
 if(S.prof)["sex","age","height","weight","act","goal"].forEach((id,i)=>$(id).value=S.prof[i]);
 $("t1d").checked=!!S.t1d;$("normMsg").textContent="";$("pNoFast").checked=S.noFast??!!S.t1d;$("pNoFast").onchange=()=>{S.noFast=$("pNoFast").checked;save()};$("carbDay").value=S.carbDay??"";
-fillGoals();fillFoods();render();renderSet();}
+fillGoals();fillFoods();render();renderSet();renderWeight();}
 refreshAll();
+$("reportPreset").value="today";setReportPreset();
+function openProfileSub(target){
+ $("profileScreen").classList.remove("activeScreen");
+ document.querySelectorAll("[data-screen]").forEach(el=>el.classList.remove("activeScreen"));
+ document.querySelectorAll(".profileSubScreen").forEach(el=>el.classList.toggle("activeSub",el.id===target+"SubScreen"));
+ if(target==="weight")renderWeight();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function switchScreen(target){
+ document.querySelectorAll("[data-screen]").forEach(el=>{
+  const hiddenSub=["productsScreen","randomizerScreen","addFoodSection","addMealSubScreen","editMealSubScreen"].includes(el.id);
+  const visible=target==="profile"?el.id==="profileScreen":el.dataset.screen===target&&!hiddenSub;
+  el.classList.toggle("activeScreen",visible);
+ });
+ document.querySelectorAll(".navBtn").forEach(btn=>btn.classList.toggle("active",btn.dataset.target===target));
+ document.querySelectorAll(".profileSubScreen").forEach(el=>el.classList.remove("activeSub"));
+ document.querySelectorAll(".mealSubScreen").forEach(el=>el.classList.remove("activeSub"));
+ activeMeal=null;mealDraft=[];
+ rehomeMealTools();
+ if(target==="profile")$("profileScreen").classList.add("activeScreen");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+let activeMeal=null,mealDraft=[];
+function rehomeMealTools(){
+ const add=$("addFoodSection"),randomizer=$("randomizerScreen"),anchor=$("addMealSubScreen");
+ if(add&&anchor){
+  add.classList.remove("openBody");
+  add.setAttribute("data-screen","diary");
+  anchor.parentNode.insertBefore(add,anchor);
+ }
+ if(randomizer&&anchor){
+  randomizer.classList.remove("openBody");
+  randomizer.setAttribute("data-screen","diary");
+  const title=randomizer.querySelector("h2");
+  if(title)title.hidden=false;
+  anchor.parentNode.insertBefore(randomizer,anchor);
+ }
+}
+function renderMealDraft(){
+ const box=$("addMealDraft");box.textContent="";
+ if(!mealDraft.length){box.innerHTML="<small>Черновик пуст.</small>";return}
+ mealDraft.forEach((it,i)=>{
+  const row=document.createElement("div"),sp=document.createElement("span"),remove=document.createElement("button");
+  row.className="draftRow";
+  sp.textContent=it.f[0]+" · "+qty(it.f,it.g,true,it);
+  remove.type="button";remove.className="del";remove.textContent="×";remove.setAttribute("aria-label","Убрать из черновика");
+  remove.onclick=()=>{mealDraft.splice(i,1);renderMealDraft()};
+  row.append(sp,remove);box.append(row);
+ });
+}
+function openMealAdd(meal,randomizerOnly=false){
+ rehomeMealTools();
+ if(!$("addMealSubScreen")||!$("addMealBody")||!$("addMealDraft")||!$("meal")||!$("addFoodSection"))return;
+ activeMeal=meal||"Завтрак";mealDraft=[];
+ document.querySelectorAll("[data-screen]").forEach(el=>el.classList.remove("activeScreen"));
+ document.querySelectorAll(".mealSubScreen").forEach(el=>el.classList.remove("activeSub"));
+ $("addMealSubScreen").classList.add("activeSub");
+ $("addMealTitle").textContent="Добавить еду: "+(meal==="Перекус"?"Перекус/Другое":meal);
+ $("meal").value=meal==="Перекус"?"Перекус":(meal||"Завтрак");
+ $("addMealBody").textContent="";
+ $("addMealBody").append($("addFoodSection"));
+ $("addFoodSection").removeAttribute("data-screen");
+ $("addFoodSection").classList.add("openBody");
+ const card=document.createElement("div");card.className="randomizerCard";
+ const title=document.createElement("h3");title.textContent="Рандомайзер";
+ $("randomizerScreen").removeAttribute("data-screen");
+ $("randomizerScreen").classList.add("openBody");
+ const existingTitle=$("randomizerScreen").querySelector("h2");
+ if(existingTitle)existingTitle.hidden=true;
+ card.append(title,$("randomizerScreen"));
+ $("addMealBody").append(card);
+ if(randomizerOnly)card.scrollIntoView({behavior:"smooth",block:"start"});
+ renderMealDraft();window.scrollTo({top:0,behavior:"smooth"});
+}
+function closeMealSub(){
+ activeMeal=null;mealDraft=[];
+ $("addMealSubScreen").classList.remove("activeSub");
+ $("editMealSubScreen").classList.remove("activeSub");
+ $("addFoodSection").classList.remove("openBody");
+ $("randomizerScreen").classList.remove("openBody");
+ rehomeMealTools();
+ switchScreen("diary");
+}
+$("addMealCancel").onclick=closeMealSub;$("addMealAbort").onclick=closeMealSub;
+$("addMealSave").onclick=()=>{
+ if(!activeMeal||!mealDraft.length){closeMealSub();return}
+ const d=$("day").value;
+ if(d){
+  (S.days[d]||(S.days[d]=[])).push(...mealDraft.map(it=>({...it,m:activeMeal,f:it.f.slice()})));
+  (S.done[d]||(S.done[d]={}))[activeMeal]=true;
+  save();closeMealSub();render();
+ }
+};
+function openMealEdit(meal){
+ if(!$("editMealSubScreen")||!$("editMealBody"))return;
+ activeMeal=meal;
+ document.querySelectorAll("[data-screen]").forEach(el=>el.classList.remove("activeScreen"));
+ document.querySelectorAll(".mealSubScreen").forEach(el=>el.classList.remove("activeSub"));
+ $("editMealSubScreen").classList.add("activeSub");
+ $("editMealTitle").textContent="Редактировать: "+(meal==="Перекус"?"Перекус/Другое":meal);
+ const box=$("editMealBody"),items=(S.days[$("day").value]||[]).filter(it=>it.m===meal);box.textContent="";
+ if(!items.length)box.innerHTML="<small>В этом приёме пока нет продуктов.</small>";
+ items.forEach(it=>{
+  const row=document.createElement("div"),edit=document.createElement("button"),del=document.createElement("button");
+  row.className="draftRow";row.innerHTML=`<span>${it.f[0]} · ${qty(it.f,it.g,true,it)}</span>`;
+  edit.type="button";edit.className="edit";edit.textContent="Изменить";edit.onclick=()=>openEdit(it);
+  del.type="button";del.className="del";del.textContent="×";del.onclick=()=>{const list=S.days[$("day").value]||[];list.splice(list.indexOf(it),1);save();openMealEdit(meal);render()};
+  const actions=document.createElement("div");actions.className="draftActions";actions.append(edit,del);row.append(actions);box.append(row);
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+$("editMealBack").onclick=closeMealSub;
+$("editMealAdd").onclick=()=>openMealAdd(activeMeal);
+document.querySelectorAll(".navBtn").forEach(btn=>btn.onclick=()=>switchScreen(btn.dataset.target));
+$("profileWeightRow").onclick=()=>openProfileSub("weight");
+$("profileGoalsRow").onclick=()=>openProfileSub("goals");
+$("weightBack").onclick=()=>switchScreen("profile");
+$("goalsBack").onclick=()=>switchScreen("profile");
+$("weightAdd").onclick=()=>{
+ $("weightForm").hidden=!$("weightForm").hidden;
+ if(!$("weightForm").hidden){$("weightDate").value=localDateString();$("weightValue").value=S.prof?.[3]||S.weightHistory[0]?.weight||"";$("weightValue").focus()}
+};
+$("weightForm").onsubmit=e=>{
+ e.preventDefault();
+ const date=$("weightDate").value,weight=+$("weightValue").value;
+ if(!date||!(weight>0))return;
+ S.weightHistory=S.weightHistory.filter(r=>r.date!==date);
+ S.weightHistory.push({date,weight});
+ S.weightHistory.sort((a,b)=>a.date.localeCompare(b.date));
+ save();syncProfileWeight();$("weightForm").hidden=true;renderWeight();
+};
+$("startWeightEdit").onclick=()=>{
+ const value=prompt("Начальный вес, кг",S.startWeight||S.prof?.[3]||"");
+ if(value==null)return;
+ const weight=+String(value).replace(",",".");
+ if(!(weight>0))return;
+ S.startWeight=weight;save();renderWeight();
+};
+$("targetWeightEdit").onclick=()=>{
+ const value=prompt("Желаемый вес, кг",S.targetWeight||"");
+ if(value==null)return;
+ const weight=+String(value).replace(",",".");
+ if(!(weight>0))return;
+ S.targetWeight=weight;save();renderWeight();
+};
+$("goalsSubContent").append($("goalsScreen"),$("normScreen"));
+$("goalsScreen").removeAttribute("data-screen");
+$("normScreen").removeAttribute("data-screen");
+$("openFoodProductBase").onclick=()=>{
+ document.querySelectorAll("[data-screen]").forEach(el=>el.classList.remove("activeScreen"));
+ document.querySelectorAll(".mealSubScreen").forEach(el=>el.classList.remove("activeSub"));
+ $("productsScreen").classList.add("activeScreen");$("productsScreen").open=true;
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+$("productsBack").onclick=()=>{
+ $("productsScreen").classList.remove("activeScreen");$("productsScreen").open=false;
+ $("addMealSubScreen").classList.add("activeSub");
+ fillFoods();
+ renderMealDraft();
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+$("openTransfer").onclick=()=>{$("transferScreen").open=true;$("transferScreen").classList.add("activeScreen");$("transferScreen").scrollIntoView({behavior:"smooth",block:"start"})};
+switchScreen("profile");
 $("xcopy").onclick=async()=>{
  const cats=selectedTransferCategories(),sections={},names=[];
  if(cats.diary){sections.diary={days:S.days||{},done:S.done||{},set:S.set||[]};names.push("Данные дневника")}
- if(cats.profile){sections.profile={norm:S.norm,goals:S.goals||{},prof:S.prof,t1d:!!S.t1d,carbDay:S.carbDay??null,noFast:S.noFast};names.push("Данные профиля")}
+ if(cats.profile){sections.profile={norm:S.norm,goals:S.goals||{},prof:S.prof,t1d:!!S.t1d,carbDay:S.carbDay??null,noFast:S.noFast,weightHistory:S.weightHistory||[],startWeight:S.startWeight??null,targetWeight:S.targetWeight??null};names.push("Данные профиля")}
  if(cats.products){sections.products={own:S.own||[],hidden:S.hidden||[],black:S.black||[],fast:S.fast};names.push("База продуктов")}
  if(!names.length){$("xmsg").className="err";$("xmsg").textContent="Выберите хотя бы одну категорию данных.";return}
  const pkg={format:"kbju-transfer",version:1,categories:Object.keys(sections),sections};
@@ -719,7 +1524,7 @@ function transferSectionsAvailable(d){
  if(d.format==="kbju-transfer"&&d.sections&&typeof d.sections==="object"){
   return["diary","profile","products"].filter(k=>Object.prototype.hasOwnProperty.call(d.sections,k));
  }
- const keys={diary:["days","done","set"],profile:["norm","goals","prof","t1d","carbDay","noFast"],products:["own","hidden","black","fast"]};
+ const keys={diary:["days","done","set"],profile:["norm","goals","prof","t1d","carbDay","noFast","weightHistory","startWeight","targetWeight"],products:["own","hidden","black","fast"]};
  return["diary","profile","products"].filter(k=>keys[k].some(key=>Object.prototype.hasOwnProperty.call(d,key)));
 }
 $("xdata").oninput=()=>{
@@ -748,13 +1553,16 @@ $("xfer").onsubmit=e=>{
   loaded.push("Данные дневника");
  }
  if(cats.profile&&available.includes("profile")){
-  const src=legacy?{norm:d.norm,goals:d.goals||{},prof:d.prof,t1d:d.t1d,carbDay:d.carbDay,noFast:d.noFast}:sections.profile||{};
+  const src=legacy?{norm:d.norm,goals:d.goals||{},prof:d.prof,t1d:d.t1d,carbDay:d.carbDay,noFast:d.noFast,weightHistory:d.weightHistory,targetWeight:d.targetWeight,startWeight:d.startWeight}:sections.profile||{};
   if(Object.prototype.hasOwnProperty.call(src,"norm"))S.norm=src.norm;
   if(Object.prototype.hasOwnProperty.call(src,"goals"))S.goals=src.goals&&typeof src.goals==="object"?src.goals:{};
   if(Object.prototype.hasOwnProperty.call(src,"prof"))S.prof=src.prof;
   if(Object.prototype.hasOwnProperty.call(src,"t1d"))S.t1d=!!src.t1d;
   if(Object.prototype.hasOwnProperty.call(src,"carbDay"))S.carbDay=src.carbDay??null;
   if(Object.prototype.hasOwnProperty.call(src,"noFast"))S.noFast=src.noFast;
+  if(Object.prototype.hasOwnProperty.call(src,"weightHistory"))S.weightHistory=Array.isArray(src.weightHistory)?src.weightHistory:[];
+  if(Object.prototype.hasOwnProperty.call(src,"startWeight"))S.startWeight=src.startWeight??null;
+  if(Object.prototype.hasOwnProperty.call(src,"targetWeight"))S.targetWeight=src.targetWeight??null;
   loaded.push("Данные профиля");
  }
  if(cats.products&&available.includes("products")){
