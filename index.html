@@ -236,6 +236,7 @@ const normalizeFood=f=>{if(!Array.isArray(f))return f;if(f.length===5)f.push(nul
 Object.values(S.days||{}).forEach(items=>(items||[]).forEach(it=>normalizeFood(it.f)));
 if(S.norm&&S.norm.length<5)S.norm[4]=25;
 Object.values(S.goals||{}).forEach(g=>{if(Array.isArray(g)&&g.length<5)g[4]=null});
+const normalizeProductName=name=>String(name||"").trim().replace(/\s+/g," ").toLocaleLowerCase("ru");
 
 let stored=true;
 function save(){try{localStorage.setItem("kbju",JSON.stringify(S))}catch(e){stored=false}}
@@ -758,11 +759,24 @@ $("xfer").onsubmit=e=>{
  }
  if(cats.products&&available.includes("products")){
   const src=legacy?{own:d.own||[],hidden:d.hidden||[],black:d.black||[],fast:d.fast}:sections.products||{};
-  S.own=Array.isArray(src.own)?src.own:[];
-  S.hidden=Array.isArray(src.hidden)?src.hidden:[];
-  S.black=Array.isArray(src.black)?src.black:[];
-  if(Object.prototype.hasOwnProperty.call(src,"fast"))S.fast=src.fast;
-  loaded.push("База продуктов");
+  const existing=new Set([].concat(S.own||[],BASE).map(f=>normalizeProductName(f&&f[0])).filter(Boolean));
+  const imported=Array.isArray(src.own)?src.own:[];
+  let added=0,duplicates=0;
+  imported.forEach(raw=>{
+   if(!Array.isArray(raw)||!raw[0])return;
+   const f=raw.slice();
+   normalizeFood(f);
+   f[0]=String(f[0]).trim();
+   const key=normalizeProductName(f[0]);
+   if(!f[0]||!key||existing.has(key)){duplicates++;return}
+   existing.add(key);
+   S.own.unshift(f);
+   added++;
+  });
+  S.hidden=Array.isArray(src.hidden)?Array.from(new Set((S.hidden||[]).concat(src.hidden))):(S.hidden||[]);
+  S.black=Array.isArray(src.black)?Array.from(new Set((S.black||[]).concat(src.black))):(S.black||[]);
+  if(Array.isArray(src.fast))S.fast=Array.from(new Set((S.fast||[]).concat(src.fast)));
+  loaded.push("База продуктов: добавлено "+added+", дублей пропущено "+duplicates);
  }
  if(!loaded.length){$("xmsg").className="err";$("xmsg").textContent="Выбранные категории отсутствуют в вставленных данных.";return}
  (S.own||[]).forEach(normalizeFood);
