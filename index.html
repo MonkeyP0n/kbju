@@ -169,9 +169,16 @@ small,.note{color:var(--mute);font-size:13px;display:block}
 <details>
  <summary>Перенос данных между устройствами</summary>
  <small>Записи хранятся в браузере каждого устройства отдельно. Чтобы перенести их, скопируйте данные здесь, вставьте на другом устройстве в это поле и нажмите «Загрузить».</small>
- <form id="xfer"><textarea id="xdata" class="wide" aria-label="Данные дневника" spellcheck="false"></textarea>
+ <fieldset class="wide" id="xCategories" style="grid-column:1/-1">
+  <legend>Категории данных</legend>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--fg)"><input type="checkbox" id="xDiary" checked style="width:auto"> Данные дневника</label>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--fg)"><input type="checkbox" id="xProfile" checked style="width:auto"> Данные профиля</label>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--fg)"><input type="checkbox" id="xProducts" checked style="width:auto"> База продуктов</label>
+ </fieldset>
+ <form id="xfer"><textarea id="xdata" class="wide" aria-label="Данные для переноса" spellcheck="false"></textarea>
   <button type="button" id="xcopy">Скопировать данные</button>
   <button type="submit" class="alt">Загрузить из поля</button></form>
+ <small id="xAvailable" aria-live="polite"></small>
  <small id="xmsg" aria-live="polite"></small>
 </details>
 <p class="note">Клетчатка в стандартной базе указана приблизительно; для точности сверяйте упаковку. Значения продуктов в списке средние и приблизительные. Записи хранятся только на этом устройстве. Версия приложения: 1.6.</p>
@@ -689,15 +696,81 @@ $("t1d").checked=!!S.t1d;$("normMsg").textContent="";$("pNoFast").checked=S.noFa
 fillGoals();fillFoods();render();renderSet();}
 refreshAll();
 $("xcopy").onclick=async()=>{
- const t=$("xdata");t.value=JSON.stringify(S);t.focus();t.select();
- try{await navigator.clipboard.writeText(t.value);$("xmsg").textContent="Данные скопированы."}
- catch(e){$("xmsg").textContent="Выделите текст в поле и скопируйте его вручную."}
+ const cats=selectedTransferCategories(),sections={},names=[];
+ if(cats.diary){sections.diary={days:S.days||{},done:S.done||{},set:S.set||[]};names.push("Данные дневника")}
+ if(cats.profile){sections.profile={norm:S.norm,goals:S.goals||{},prof:S.prof,t1d:!!S.t1d,carbDay:S.carbDay??null,noFast:S.noFast};names.push("Данные профиля")}
+ if(cats.products){sections.products={own:S.own||[],hidden:S.hidden||[],black:S.black||[],fast:S.fast};names.push("База продуктов")}
+ if(!names.length){$("xmsg").className="err";$("xmsg").textContent="Выберите хотя бы одну категорию данных.";return}
+ const pkg={format:"kbju-transfer",version:1,categories:Object.keys(sections),sections};
+ const t=$("xdata");t.value=JSON.stringify(pkg);t.focus();t.select();
+ $("xmsg").className="";$("xmsg").textContent="Выбрано для копирования: "+names.join(", ")+".";
+ try{await navigator.clipboard.writeText(t.value);$("xmsg").textContent+=" Данные скопированы."}
+ catch(e){$("xmsg").textContent+=" Выделите текст в поле и скопируйте его вручную."}
 };
-$("xfer").onsubmit=e=>{e.preventDefault();
- try{const d=JSON.parse($("xdata").value);
-  if(!d||typeof d!=="object"||typeof d.days!=="object"||!Array.isArray(d.own))throw 0;
-  S=Object.assign(fresh(),d);save();refreshAll();$("xmsg").textContent="Данные загружены."
- }catch(err){$("xmsg").textContent="Не удалось прочитать данные. Вставьте текст, который вы копировали кнопкой «Скопировать данные»."}
+function selectedTransferCategories(){
+ return{diary:$("xDiary").checked,profile:$("xProfile").checked,products:$("xProducts").checked};
+}
+function transferSectionNames(){
+ return{diary:"Данные дневника",profile:"Данные профиля",products:"База продуктов"};
+}
+function transferSectionsAvailable(d){
+ if(!d||typeof d!=="object")return[];
+ if(d.format==="kbju-transfer"&&d.sections&&typeof d.sections==="object"){
+  return["diary","profile","products"].filter(k=>Object.prototype.hasOwnProperty.call(d.sections,k));
+ }
+ const keys={diary:["days","done","set"],profile:["norm","goals","prof","t1d","carbDay","noFast"],products:["own","hidden","black","fast"]};
+ return["diary","profile","products"].filter(k=>keys[k].some(key=>Object.prototype.hasOwnProperty.call(d,key)));
+}
+$("xdata").oninput=()=>{
+ const text=$("xdata").value.trim();
+ if(!text){$("xAvailable").textContent="";return}
+ try{
+  const d=JSON.parse(text),available=transferSectionsAvailable(d),names=transferSectionNames();
+  $("xAvailable").textContent=available.length?"В коде присутствуют разделы: "+available.map(k=>names[k]).join(", ")+".":"В коде не найдено ни одного известного раздела для импорта.";
+ }catch(e){$("xAvailable").textContent="Код не является корректным JSON."}
+};
+$("xfer").onsubmit=e=>{
+ e.preventDefault();
+ const cats=selectedTransferCategories();
+ if(!Object.values(cats).some(Boolean)){ $("xmsg").className="err";$("xmsg").textContent="Выберите хотя бы одну категорию для загрузки.";return}
+ let d;
+ try{d=JSON.parse($("xdata").value)}
+ catch(e){$("xmsg").className="err";$("xmsg").textContent="Не удалось прочитать данные: вставьте корректный JSON-код переноса.";return}
+ const available=transferSectionsAvailable(d);
+ if(!available.length){$("xmsg").className="err";$("xmsg").textContent="В коде нет известных разделов для загрузки.";return}
+ const legacy=d.format!=="kbju-transfer",sections=legacy?d:d.sections||{},loaded=[];
+ if(cats.diary&&available.includes("diary")){
+  const src=legacy?{days:d.days||{},done:d.done||{},set:d.set||[]}:sections.diary||{};
+  S.days=src.days&&typeof src.days==="object"?src.days:{};
+  S.done=src.done&&typeof src.done==="object"?src.done:{};
+  S.set=Array.isArray(src.set)?src.set:[];
+  loaded.push("Данные дневника");
+ }
+ if(cats.profile&&available.includes("profile")){
+  const src=legacy?{norm:d.norm,goals:d.goals||{},prof:d.prof,t1d:d.t1d,carbDay:d.carbDay,noFast:d.noFast}:sections.profile||{};
+  if(Object.prototype.hasOwnProperty.call(src,"norm"))S.norm=src.norm;
+  if(Object.prototype.hasOwnProperty.call(src,"goals"))S.goals=src.goals&&typeof src.goals==="object"?src.goals:{};
+  if(Object.prototype.hasOwnProperty.call(src,"prof"))S.prof=src.prof;
+  if(Object.prototype.hasOwnProperty.call(src,"t1d"))S.t1d=!!src.t1d;
+  if(Object.prototype.hasOwnProperty.call(src,"carbDay"))S.carbDay=src.carbDay??null;
+  if(Object.prototype.hasOwnProperty.call(src,"noFast"))S.noFast=src.noFast;
+  loaded.push("Данные профиля");
+ }
+ if(cats.products&&available.includes("products")){
+  const src=legacy?{own:d.own||[],hidden:d.hidden||[],black:d.black||[],fast:d.fast}:sections.products||{};
+  S.own=Array.isArray(src.own)?src.own:[];
+  S.hidden=Array.isArray(src.hidden)?src.hidden:[];
+  S.black=Array.isArray(src.black)?src.black:[];
+  if(Object.prototype.hasOwnProperty.call(src,"fast"))S.fast=src.fast;
+  loaded.push("База продуктов");
+ }
+ if(!loaded.length){$("xmsg").className="err";$("xmsg").textContent="Выбранные категории отсутствуют в вставленных данных.";return}
+ (S.own||[]).forEach(normalizeFood);
+ (S.set||[]).forEach(p=>normalizeFood(p.f));
+ Object.values(S.days||{}).forEach(items=>(items||[]).forEach(it=>normalizeFood(it.f)));
+ save();refreshAll();
+ $("xmsg").className="";
+ $("xmsg").textContent="Загружены разделы: "+loaded.join(", ")+". Остальные данные устройства сохранены.";
 };
 </script>
 
