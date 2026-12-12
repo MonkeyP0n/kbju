@@ -98,13 +98,31 @@ small,.note{color:var(--mute);font-size:13px;display:block}
 .dayCell i{width:42px;height:42px;border:2px solid #41506f;border-radius:50%;display:block}
 .dayCell.active i{border-color:#5b78c8;background:#5bcf91;box-shadow:0 0 0 2px rgba(91,207,145,.12)}
 .dayCell.active{color:#edf3ff}
-.calorieCard{border:1px solid #354260;border-radius:16px;background:#202b45;padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.calorieCard{border:1px solid #354260;border-radius:16px;background:#202b45;padding:14px;display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0}
 .calorieCard div{display:flex;justify-content:space-between;gap:8px}
 .calorieCard strong{font-size:20px}
 .mealCard{display:flex!important;align-items:center!important;justify-content:flex-start!important;min-height:78px;border:1px solid #354260;border-radius:16px;background:#202b45;margin:8px 0;padding:12px 14px}
 .mealCard b{font-size:18px}
 .mealCard .mealInfo{flex:1}
 .mealCard button.conf{margin-left:auto}
+.mealToggleRow{display:flex!important;justify-content:center!important;align-items:center!important;margin:-2px 0 8px!important;padding:0!important;border-top:0!important}
+.mealToggleRow .mealToggleBtn{width:44px;height:28px;border-radius:14px;font-size:18px}
+.diarySummaryCard{border:1px solid #354260;border-radius:16px;background:#202b45;margin:12px 0 calc(82px + env(safe-area-inset-bottom,0px));padding:14px}
+.diarySummaryGrid{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:14px;align-items:center}
+.diarySummaryStats{display:grid;gap:7px}
+.diarySummaryLine{display:flex;justify-content:space-between;gap:10px}
+.diarySummaryLine span:first-child{color:#aeb8cc}
+.diarySummaryLine strong{font-size:16px;text-align:right}
+.diaryMacroGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.diaryMacroGrid div{border-top:1px solid #354260;padding-top:7px}
+.diaryMacroGrid span{display:block;color:#aeb8cc;font-size:12px}
+.diaryMacroGrid strong{display:block;font-size:18px}
+.diarySummaryRing{display:grid;justify-items:center;gap:6px}
+.diarySummaryRing svg{width:min(170px,100%);height:auto}
+.diaryMacroLegend{display:grid;gap:4px;width:100%;font-size:12px;color:#dce5f6}
+.diaryMacroLegend span{display:flex;justify-content:space-between;gap:8px}
+.diaryMacroLegend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+@media(max-width:420px){.diarySummaryGrid{grid-template-columns:minmax(0,1fr) 130px}.diarySummaryRing svg{width:130px}}
 .reportTabs{display:flex;overflow-x:auto;gap:18px;border-bottom:1px solid #354260;margin:8px 0 14px}
 .reportTabs span{white-space:nowrap;padding:10px 2px;color:#9ba8c2}
 .reportTabs span.active{color:#ffdd57;border-bottom:3px solid #b4d8ff}
@@ -161,9 +179,22 @@ small,.note{color:var(--mute);font-size:13px;display:block}
 .weightUp{color:#ff8a86}.weightDown{color:#63dc9a}
 .goalsSubCard{margin-bottom:10px}
 .mealActionsNav{display:flex;gap:6px;align-items:center}
-.mealAddBtn,.mealEditBtn{width:40px;height:40px;border-radius:50%;padding:0!important;display:grid;place-items:center}
+.mealAddBtn,.mealEditBtn,.mealToggleBtn{width:40px;height:40px;border-radius:50%;padding:0!important;display:grid;place-items:center}
 .mealAddBtn{font-size:24px}
 .mealEditBtn{font-size:18px}
+.mealToggleBtn{border-color:#354260;background:#202b45;color:#edf3ff;font-size:20px;line-height:1}
+.mealFoodCollapse{display:grid!important;grid-template-rows:0fr;opacity:0;padding:0 14px!important;border-top-width:0!important;overflow:hidden;transition:grid-template-rows .28s ease,opacity .28s ease,padding .28s ease,border-top-width .28s ease}
+.mealFoodCollapse.open{grid-template-rows:1fr;opacity:1;padding-top:4px!important;padding-bottom:8px!important;border-top-width:1px!important}
+.mealFoodCollapseInner{min-height:0;overflow:hidden}
+.macroStatus{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.macroStatusDot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#98a4bc;flex:0 0 7px}
+.macroStatus.over .macroStatusDot{background:var(--over)}
+.macroStatus.under .macroStatusDot{background:var(--blue)}
+.macroStatus.ok .macroStatusDot{background:var(--acc)}
+.macroStatus.over{color:var(--over)}
+.macroStatus.under{color:var(--blue)}
+.macroStatus.ok{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){.mealFoodCollapse{transition:none}}
 .mealSubScreen{display:none!important;padding-bottom:10px}
 .mealSubScreen.activeSub{display:block!important}
 .draftList{margin:10px 0}
@@ -176,6 +207,11 @@ small,.note{color:var(--mute);font-size:13px;display:block}
 .randomizerCard h3{margin:0 0 8px;font-size:16px}
 .randomizerCard form{margin-top:6px}
 .randomizerCard #result{margin-top:8px}
+.randomizerHeader{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.randomizerHeader h3{margin:0!important}
+.randomizerToggle{width:40px;height:40px;border-radius:50%;padding:0!important;font-size:20px;line-height:1}
+.randomizerBody{overflow:hidden;transition:opacity .18s ease}
+.randomizerBody.is-collapsed{display:none!important}
 .comboBox{position:relative}
 .comboTrigger{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left}
 .comboMenu{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);max-height:220px;overflow:auto;border:1px solid #40506f;border-radius:10px;background:#202b45;padding:6px;box-shadow:0 12px 24px rgba(0,0,0,.35)}
@@ -186,8 +222,8 @@ small,.note{color:var(--mute);font-size:13px;display:block}
 .productControlRow{display:grid!important;grid-template-columns:minmax(0,1fr) 44px!important;gap:8px!important;align-items:start}
 .productControlRow .comboBox{min-width:0}
 .productAddBtn{width:44px;height:44px;border-radius:10px;padding:0!important;font-size:24px}
-.diaryToolSub,#addFoodSection,#randomizerScreen,#productsScreen{display:none!important}
-.diaryToolSub.activeSub,#addFoodSection.openBody,#randomizerScreen.openBody,#productsScreen.activeScreen{display:block!important}
+.diaryToolSub,#addFoodSection,#randomizerScreen,#productsSubScreen{display:none!important}
+.diaryToolSub.activeSub,#addFoodSection.openBody,#randomizerScreen.openBody,#productsSubScreen.activeScreen,#productsSubScreen.activeSub{display:block!important}
 @media(max-width:420px){.weightTargets,.weightDelta{grid-template-columns:1fr 1fr}.weightHistoryRow{grid-template-columns:minmax(100px,1fr) 68px 42px}.weightHistoryActions{grid-column:1/-1}}
 [data-screen]{display:none!important}
 [data-screen].activeScreen{display:block!important}
@@ -215,6 +251,7 @@ body{background:#10182a}
  </div>
  <div class="profileActions">
   <button type="button" id="openTransfer">Перенос данных</button>
+  <button type="button" id="openProducts">База продуктов</button>
  </div>
 </section>
  <section id="weightSubScreen" class="profileSubScreen" data-profile-sub="weight">
@@ -283,6 +320,10 @@ body{background:#10182a}
  <small id="per"></small>
 </section>
 <section data-screen="diary"><h2>Съедено</h2><ul id="list"></ul></section>
+<section id="diarySummary" class="diarySummaryCard" data-screen="diary">
+ <h2>Сводка</h2>
+ <div id="diarySummaryContent"></div>
+</section>
 <section id="addMealSubScreen" class="mealSubScreen" data-screen="diary">
  <div class="subHeader"><button type="button" id="addMealCancel" class="subBack alt" aria-label="Назад">&lt;</button><h2 id="addMealTitle">Добавить еду</h2><span></span></div>
  <div id="addMealBody"></div>
@@ -368,9 +409,9 @@ body{background:#10182a}
  <small>Пустое поле не учитывается.</small>
  <div id="result" aria-live="polite"></div>
 </section>
-<details id="productsScreen" data-screen="diary">
+<section id="productsSubScreen" class="profileSubScreen" data-profile-sub="products">
  <div class="subHeader"><button type="button" id="productsBack" class="subBack alt" aria-label="Назад">&lt;</button><h2>База продуктов</h2><span></span></div>
- <summary>Список продуктов: добавить или удалить</summary>
+ <h3>Список продуктов: добавить или удалить</h3>
  <small>Значения на 100 г, как на упаковке. Клетчатку указывайте по упаковке.</small>
  <form id="own">
   <label class="wide">Название<input id="oName" required maxlength="60"></label>
@@ -389,7 +430,7 @@ body{background:#10182a}
  <div class="searchRow"><input id="baseFoodSearch" type="search" placeholder="Поиск продукта по названию..." autocomplete="off"><button type="button" id="clearBaseFoodSearch" class="alt" aria-label="Очистить поиск в базе продуктов" hidden>Очистить</button></div>
  <ul id="foodList"></ul>
  <button type="button" id="restore" class="alt">Вернуть удалённые продукты из стандартного списка</button>
-</details>
+</section>
 <details id="normScreen" data-screen="profile">
  <summary>Рассчитать мою норму</summary>
  <small>Формула Миффлина — Сан Жеора, для взрослых. Не учитывает беременность, кормление и заболевания.</small>
@@ -448,6 +489,24 @@ body{background:#10182a}
   <div class="editActions">
    <button type="button" id="eCancel" class="alt">Отмена</button>
    <button type="submit">Сохранить</button>
+  </div>
+ </form>
+</dialog>
+<dialog id="quickAddProductDialog" class="editDialog" aria-labelledby="quickAddProductTitle">
+ <form id="quickAddProductForm">
+  <h2 id="quickAddProductTitle" class="wide">Добавить новый продукт</h2>
+  <label class="wide">Название<input id="qName" maxlength="60" required></label>
+  <label>Калории, ккал / 100 г<input id="qK" type="number" min="0" max="900" step="any" required></label>
+  <label>Белки, г / 100 г<input id="qB" type="number" min="0" max="100" step="any" required></label>
+  <label>Жиры, г / 100 г<input id="qJ" type="number" min="0" max="100" step="any" required></label>
+  <label>Углеводы, г / 100 г<input id="qU" type="number" min="0" max="100" step="any" required></label>
+  <label class="wide">Клетчатка, г / 100 г<input id="qF" type="number" min="0" max="100" step="any" value="0" required></label>
+  <label class="wide">Вес одной штуки, г (необязательно)<input id="qPc" type="number" min="1" max="2000" step="any"></label>
+  <label class="wide">Формат учёта<select id="qFormat"><option value="grams">По граммам</option><option value="pcs">Поштучно</option></select></label>
+  <label class="wide"><span id="qPortionLabel">Порция, г</span><input id="qPortion" type="number" min="1" max="5000" step="any" value="100" required></label>
+  <div class="editActions">
+   <button type="button" id="qCancel" class="alt">Отмена</button>
+   <button type="submit">Добавить и выбрать</button>
   </div>
  </form>
 </dialog>
@@ -773,6 +832,7 @@ $("editFoodForm").onsubmit=e=>{
  save();closeFoodEdit();fillFoods();render();
 };
 function removeFood(f){
+ if(!confirm(`Удалить продукт "${f[0]}" из базы?`))return;
  const i=S.own.indexOf(f);
  if(i>=0)S.own.splice(i,1);else S.hidden.push(f[0]);
  save();fillFoods();
@@ -886,13 +946,25 @@ function mealNorm(meal){
  if(i<0||![0,1,2,3,4].some(k=>base(meal,k)!=null))return null;
  return [0,1,2,3,4].map(k=>mealTargets(k)[i]);
 }
-// Полоска приёма пищи: красная при переборе больше 20% хотя бы по одному показателю,
-// иначе синяя при недоборе больше 20%, иначе зелёная.
+// Полоска приёма пищи отображает только выполнение калорий относительно цели калорий.
 function mealProgress(ms,goal){
- const r=[0,1,2,3,4].map(k=>goal[k]>0?ms[k]/goal[k]:null),have=r.filter(v=>v!=null);
- if(!have.length)return null;
- const main=r[0]??have.reduce((a,v)=>a+v,0)/have.length;
- return{st:have.some(v=>v>1.2)?"over":have.some(v=>v<.8)?"under":"ok",fill:Math.min(100,Math.round(main*100)),pct:r.map(v=>v==null?null:Math.round(v*100))};
+ const fact=Number.isFinite(+ms[0])?Math.max(0,+ms[0]):0;
+ const target=goal&&Number.isFinite(+goal[0])?+goal[0]:0;
+ if(target<=0)return{st:"ok",fill:0,pct:[0,null,null,null,null]};
+ const pct= fact/target*100;
+ const displayPct=Math.round(pct);
+ return{
+  st:pct>120?"over":pct<80?"under":"ok",
+  fill:Math.max(0,Math.min(100,Math.round(pct))),
+  pct:[displayPct,null,null,null,null]
+ };
+}
+function macroProgress(factValue,targetValue){
+ const fact=Number.isFinite(+factValue)?Math.max(0,+factValue):0;
+ const target=Number.isFinite(+targetValue)?+targetValue:0;
+ if(target<=0)return{st:"ok",pct:0};
+ const pct=fact/target*100;
+ return{st:pct>120?"over":pct<80?"under":"ok",pct};
 }
 const show=v=>v??"—";
 function renderNorms(){
@@ -916,6 +988,46 @@ function renderDiaryWeek(){
   box.append(cell);
  });
 }
+const openMealLists=new Set();
+function renderDiarySummary(sum){
+ const box=$("diarySummaryContent");
+ if(!box)return;
+ const kcalGoal=S.norm?.[0]||dayNorm(0)||null;
+ const eaten=Number.isFinite(+sum[0])?Math.max(0,+sum[0]):0;
+ const left=kcalGoal>0?Math.max(0,kcalGoal-eaten):null;
+ const pct=kcalGoal>0?Math.round(eaten/kcalGoal*100):null;
+ const fill=kcalGoal>0?Math.max(0,Math.min(100,Math.round(pct))):0;
+ const protein=Number.isFinite(+sum[1])?Math.max(0,+sum[1]):0;
+ const fat=Number.isFinite(+sum[2])?Math.max(0,+sum[2]):0;
+ const carbs=Number.isFinite(+sum[3])?Math.max(0,+sum[3]):0;
+ const fiber=Number.isFinite(+sum[4])?Math.max(0,+sum[4]):0;
+ const ringValues=[protein,fat,carbs,fiber];
+ const ringColors=["#ef7778","#e3b84b","#52afd8","#9ad09c"];
+ const ringNames=["Белки","Жиры","Углеводы","Клетчатка"];
+ const total=ringValues.reduce((a,v)=>a+v,0);
+ const legend=ringNames.map((name,i)=>{
+  const share=total>0?Math.round(ringValues[i]/total*100):0;
+  return `<span><span><i style="background:${ringColors[i]}"></i>${name}</span><strong>${share}%</strong></span>`;
+ }).join("");
+ box.innerHTML=`<div class="diarySummaryGrid">
+  <div>
+   <div class="diarySummaryStats">
+    <div class="diarySummaryLine"><span>Осталось Калорий</span><strong>${left==null?"—":f1(left)+" ккал"}</strong></div>
+    <div class="diarySummaryLine"><span>Употреблено Калорий</span><strong>${f1(eaten)} ккал</strong></div>
+    <div class="diarySummaryLine"><span>% от цели по калориям</span><strong>${pct==null?"—":pct+"%"}</strong></div>
+    <div class="diarySummaryLine"><span>Цель по калориям</span><strong>${kcalGoal>0?f1(kcalGoal)+" ккал":"не задана"}</strong></div>
+   </div>
+   <span class="bar pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${fill}" aria-label="Выполнение цели калорий"><i style="width:${fill}%"></i></span>
+   <div class="diaryMacroGrid">
+    <div><span>Всего Жиров</span><strong>${f1(fat)} г</strong></div>
+    <div><span>Всего Углеводов</span><strong>${f1(carbs)} г</strong></div>
+    <div><span>Диетическая Клетчатка</span><strong>${f1(fiber)} г</strong></div>
+    <div><span>Белок</span><strong>${f1(protein)} г</strong></div>
+   </div>
+  </div>
+  <div class="diarySummaryRing">${buildDonutChart(ringValues,ringColors,"Макроэлементы за выбранный день")}<div class="diaryMacroLegend">${legend}</div></div>
+ </div>`;
+}
 function render(){
  S.done=S.done||{};
  renderNorms();
@@ -930,18 +1042,48 @@ function render(){
  const day=$("day").value,isMeal=MEALS.includes(meal),isDone=!!(S.done[day]||{})[meal],goal=isMeal?mealNorm(meal):null,pr=goal?mealProgress(ms,goal):null;
  let prog="";
  if(pr){
-  const label=pr.st==="over"?"Перебор":pr.st==="ok"?"В норме":isDone?"Недобор":"Ещё не набрано";
+  const label=pr.st==="over"?"Перебор калорий":pr.st==="ok"?"Калории в норме":isDone?"Недобор калорий":"Ещё не набрано калорий";
   prog=`<span class="bar pbar st-${pr.st}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pr.fill}" aria-label="Выполнение цели: ${meal}"><i style="width:${pr.fill}%"></i></span>`+
-   `<small><span class="stat st-${pr.st}">${isDone?"Завершён · ":""}${label}</span> · ${["Ккал","Б","Ж","У","Клетчатка"].map((n,k)=>pr.pct[k]==null?"":`${n} ${pr.pct[k]}%`).filter(Boolean).join(" · ")}</small>`;
+   `<small><span class="stat st-${pr.st}">${isDone?"Завершён · ":""}${label}</span> · Ккал ${pr.pct[0]}%</small>`;
  }
- head.innerHTML=`<span class="mealInfo"><b>${meal==="Перекус"?"Перекус/Другое":meal}</b><small>${inMeal.length?`${f1(ms[0])} ккал · Б ${f1(ms[1])} · Ж ${f1(ms[2])} · У ${f1(ms[3])} · клетчатка ${f1(ms[4])} г (${xe(ms[3])} ХЕ)${fastC>0?` · из них быстрых: ${f1(fastC)} г`:""}`:"Пока пусто"}</small>${goal?`<small>Цель: ${show(goal[0])} ккал · Б ${show(goal[1])} · Ж ${show(goal[2])} · У ${show(goal[3])} · клетчатка ${show(goal[4])} г (${xe(goal[3])} ХЕ)</small>`:""}${prog}</span>`;
+ const macroNames=["Б","Ж","У","клетчатка"];
+ const macroFacts=[ms[1],ms[2],ms[3],ms[4]];
+ const macroGoals=[goal?.[1],goal?.[2],goal?.[3],goal?.[4]];
+ const macroMarkup=macroNames.map((name,i)=>{
+  const fact=macroFacts[i],target=macroGoals[i];
+  const progress=macroProgress(fact,target),status=progress.st;
+  const title=status==="over"?"Перебор цели":status==="under"?"Недобор до цели":"В цели";
+  const unit=i===3?" г":"";
+  return `<span class="macroStatus ${status}" title="${title}"><i class="macroStatusDot"></i>${name} ${f1(fact)}${unit}</span>`;
+ }).join(" · ");
+ head.innerHTML=`<span class="mealInfo"><b>${meal==="Перекус"?"Перекус/Другое":meal}</b><small>${inMeal.length?`${f1(ms[0])} ккал · ${macroMarkup} (${xe(ms[3])} ХЕ)${fastC>0?` · из них быстрых: ${f1(fastC)} г`:""}`:"Пока пусто"}</small>${goal?`<small>Цель: ${show(goal[0])} ккал · Б ${show(goal[1])} · Ж ${show(goal[2])} · У ${show(goal[3])} · клетчатка ${show(goal[4])} г (${xe(goal[3])} ХЕ)</small>`:""}${prog}</span>`;
  if(isMeal){
   const actions=document.createElement("div");actions.className="mealActionsNav";
    const add=document.createElement("button");
   add.type="button";add.className="mealAddBtn";add.textContent="+";add.setAttribute("aria-label","Добавить еду: "+meal);add.onclick=()=>openMealAdd(meal);
-   actions.append(add);head.append(actions);
+  actions.append(add);head.append(actions);
  }
  ul.append(head);
+ let collapse=null;
+ if(inMeal.length){
+  collapse=document.createElement("li");
+  collapse.className="mealFoodCollapse"+(openMealLists.has(`${day}|${meal}`)?" open":"");
+  collapse.innerHTML='<div class="mealFoodCollapseInner"><ul class="mealFoodList"></ul></div>';
+  const toggleRow=document.createElement("li"),toggle=document.createElement("button"),listKey=`${day}|${meal}`,open=openMealLists.has(listKey);
+  toggleRow.className="mealToggleRow";
+  toggle.type="button";toggle.className="mealToggleBtn";toggle.textContent=open?"⌃":"⌄";
+  toggle.setAttribute("aria-label",(open?"Свернуть":"Развернуть")+" список продуктов: "+meal);
+  toggle.setAttribute("aria-expanded",open?"true":"false");
+  toggle.onclick=()=>{
+   const isOpen=collapse.classList.toggle("open");
+   if(isOpen)openMealLists.add(listKey);else openMealLists.delete(listKey);
+   toggle.textContent=isOpen?"⌃":"⌄";
+   toggle.setAttribute("aria-expanded",isOpen?"true":"false");
+   toggle.setAttribute("aria-label",(isOpen?"Свернуть":"Развернуть")+" список продуктов: "+meal);
+  };
+  toggleRow.append(toggle);
+  ul.append(toggleRow);
+ }
  inMeal.forEach(it=>{
   const v=[0,1,2,3,4].map(k=>nutrient(it.f,k)*it.g/100);v.forEach((x,k)=>sum[k]+=x);
   const li=document.createElement("li"),sp=document.createElement("span"),sm=document.createElement("small"),actions=document.createElement("div"),edit=document.createElement("button"),b=document.createElement("button");li.className="food";
@@ -950,13 +1092,18 @@ function render(){
   edit.type="button";edit.className="edit";edit.textContent="Изменить";edit.setAttribute("aria-label","Редактировать "+it.f[0]);edit.onclick=()=>openEdit(it);
   b.className="del";b.textContent="×";b.setAttribute("aria-label","Удалить "+it.f[0]);
   b.onclick=()=>{items.splice(items.indexOf(it),1);save();render()};
-  actions.append(edit,b);li.append(sp,actions);ul.append(li)})});
+  actions.append(edit,b);li.append(sp,actions);
+  (collapse?collapse.querySelector(".mealFoodList"):ul).append(li);
+ });
+ if(collapse)ul.append(collapse);
+ });
  const t=$("totals");t.textContent="";
  ["Калории","Белки","Жиры","Углеводы","Клетчатка"].forEach((name,k)=>{
   const n=dayNorm(k)??(S.norm&&S.norm[k]),u=k?"г":"ккал",d=document.createElement("div");
   d.className="m num"+(n&&sum[k]>n?" over":"");
   d.innerHTML=`<div><span>${name}</span><span>${f1(sum[k])}${n?" из "+n:""} ${u}</span></div>`+(n?`<span class="bar"><i style="width:${Math.min(100,sum[k]/n*100)}%"></i></span>`:"");
   t.append(d)});
+ renderDiarySummary(sum);
  $("normNote").textContent=S.norm||[0,1,2,3,4].some(k=>dayNorm(k)!=null)?"":"Чтобы видеть остаток до нормы, рассчитайте её ниже.";
   const kcalGoal=S.norm?.[0]||dayNorm(0)||null;
   $("caloriesEaten").textContent=`${f1(sum[0])} ккал`;
@@ -966,80 +1113,169 @@ function render(){
   renderDiaryWeek();
  renderReport();
 }
-let editingItem=null,editingDay=null,editBase=null;
+let editingItem=null,editingDay=null,editModalState=null;
+const parseEditNumber=(value)=>{
+ const parsed=Number(String(value??"").trim().replace(",", "."));
+ return Number.isFinite(parsed)&&parsed>=0?parsed:0;
+};
+const formatEditDecimal=value=>{
+ const safe=Math.max(0,Number.isFinite(value)?value:0);
+ return String(Math.round(safe*10)/10);
+};
+const formatEditKcal=value=>{
+ const safe=Math.max(0,Number.isFinite(value)?value:0);
+ return String(Math.round(safe));
+};
+function closeEdit(){
+ if($("editDialog").close)$("editDialog").close();else $("editDialog").removeAttribute("open");
+ editingItem=null;editingDay=null;editModalState=null;
+}
 function openEdit(it){
- editingItem=it;editingDay=$("day").value;
- editBase=[0,1,2,3,4].map(k=>nutrient(it.f,k));
+ editingItem=it;
+ editingDay=$("day").value;
+ const grams=Number(it.g)>0?Number(it.g):0;
+ const pieceWeight=Number(it.pcG||it.f[5])>0?Number(it.pcG||it.f[5]):0;
+ const pieces=it.unit==="pcs"?(Number(it.pcs)>0?Number(it.pcs):(pieceWeight>0&&grams>0?grams/pieceWeight:1)):1;
+ const pcsFormat=it.unit==="pcs";
+ const basePortion=pcsFormat?pieces:grams;
+ const baseNutrients={
+  kcal:grams>0?parseEditNumber(nutrient(it.f,0)*grams/100):0,
+  protein:grams>0?parseEditNumber(nutrient(it.f,1)*grams/100):0,
+  fat:grams>0?parseEditNumber(nutrient(it.f,2)*grams/100):0,
+  carbs:grams>0?parseEditNumber(nutrient(it.f,3)*grams/100):0,
+  fiber:grams>0?parseEditNumber(nutrient(it.f,4)*grams/100):0
+ };
+ editModalState={basePortion:basePortion>0?basePortion:1,baseNutrients,pieceWeight};
  $("eMeal").value=it.m&&MEALS.includes(it.m)?it.m:"Завтрак";
- $("eName").value=it.f[0];$("eGrams").value=f1(it.g);
- $("eFormat").dataset.mode="";
- $("eFormat").value=it.unit==="pcs"?"pcs":"grams";
- $("ePcWeight").value=f1(it.pcG||it.f[5]||"");
- updateEditFormat();
- if(it.unit==="pcs")$("eGrams").value=f1(it.pcs||it.g/(it.pcG||it.f[5]||1));
- else $("eGrams").value=f1(it.g);
- recalcEditTotals();
- ["eK","eB","eJ","eU","eF"].forEach((id,k)=>$(id).value=f1(nutrient(it.f,k)*it.g/100));
+ $("eName").value=it.f[0];
+ $("eFormat").value=pcsFormat?"pcs":"grams";
+ $("eFormat").dataset.previous=pcsFormat?"pcs":"grams";
+ $("ePcWeight").value=pieceWeight>0?formatEditDecimal(pieceWeight):"";
+ $("eQuantityLabel").textContent=pcsFormat?"Количество штук":"Вес, г";
+ $("eGrams").value=pcsFormat?formatEditDecimal(pieces):formatEditDecimal(grams);
+ $("eGrams").min=pcsFormat?"0.1":"1";
+ $("ePcWeightLabel").hidden=!(pcsFormat&&pieceWeight<=0);
+ $("eK").value=formatEditKcal(baseNutrients.kcal);
+ $("eB").value=formatEditDecimal(baseNutrients.protein);
+ $("eJ").value=formatEditDecimal(baseNutrients.fat);
+ $("eU").value=formatEditDecimal(baseNutrients.carbs);
+ $("eF").value=formatEditDecimal(baseNutrients.fiber);
  if(typeof $("editDialog").showModal==="function")$("editDialog").showModal();else $("editDialog").setAttribute("open","");
  $("eName").focus();
 }
-function closeEdit(){$("editDialog").close?$("editDialog").close():$("editDialog").removeAttribute("open");editingItem=null;editingDay=null;editBase=null}
 function editEffectiveGrams(){
- const qtyValue=+$("eGrams").value;
+ const portion=parseEditNumber($("eGrams").value);
  if($("eFormat").value==="pcs"){
-  const pc=+$("ePcWeight").value||editingItem?.pcG||editingItem?.f[5]||0;
-  return qtyValue>0&&pc>0?qtyValue*pc:0;
+  const pieceWeight=parseEditNumber($("ePcWeight").value);
+  return portion>0&&pieceWeight>0?portion*pieceWeight:0;
  }
- return qtyValue;
-}
-function updateEditFormat(){
- const pcs=$("eFormat").value==="pcs";
- const pc=editingItem?.pcG||editingItem?.f[5];
- const previous=$("eFormat").dataset.mode;
- if(previous&&previous!==($("eFormat").value)){
-  const quantity=+$("eGrams").value;
-  if(pcs&&pc&&quantity>0)$("eGrams").value=f1(quantity/pc);
-  else if(!pcs&&pc&&quantity>0)$("eGrams").value=f1(quantity*pc);
- }
- $("eFormat").dataset.mode=pcs?"pcs":"grams";
- $("eQuantityLabel").textContent=pcs?"Количество штук":"Вес, г";
- $("eGrams").min=pcs?"0.1":"1";
- $("eGrams").step="any";
- $("ePcWeightLabel").hidden=!(pcs&&!pc);
- if(pcs&&pc)$("ePcWeight").value=f1(pc);
- recalcEditTotals();
+ return portion;
 }
 function recalcEditTotals(){
- if(!editBase||!editingItem)return;
- const g=editEffectiveGrams();
- if(!(g>0))return;
- ["eK","eB","eJ","eU","eF"].forEach((id,k)=>$(id).value=f1(editBase[k]*g/100));
+ if(!editModalState)return;
+ const newPortion=parseEditNumber($("eGrams").value);
+ if(newPortion<=0||editModalState.basePortion<=0){
+  ["eK","eB","eJ","eU","eF"].forEach(id=>$(id).value="");
+  return;
+ }
+ const ratio=newPortion/editModalState.basePortion;
+ $("eK").value=formatEditKcal(editModalState.baseNutrients.kcal*ratio);
+ $("eB").value=formatEditDecimal(editModalState.baseNutrients.protein*ratio);
+ $("eJ").value=formatEditDecimal(editModalState.baseNutrients.fat*ratio);
+ $("eU").value=formatEditDecimal(editModalState.baseNutrients.carbs*ratio);
+ $("eF").value=formatEditDecimal(editModalState.baseNutrients.fiber*ratio);
 }
+const editNutrientFields={
+ eK:"kcal",
+ eB:"protein",
+ eJ:"fat",
+ eU:"carbs",
+ eF:"fiber"
+};
 $("eGrams").oninput=recalcEditTotals;
-$("eFormat").onchange=updateEditFormat;
-$("ePcWeight").oninput=recalcEditTotals;
-["eK","eB","eJ","eU","eF"].forEach((id,k)=>{
- $(id).oninput=()=>{
-  if(!editBase)return;
-  const g=+$("eGrams").value,v=+$(id).value;
-  if(g>0&&Number.isFinite(v))editBase[k]=v*100/g;
+$("eGrams").onchange=recalcEditTotals;
+$("eFormat").onchange=()=>{
+ if(!editModalState)return;
+ const previous=$("eFormat").dataset.previous;
+ const format=$("eFormat").value;
+ if(previous===format)return;
+ const portion=parseEditNumber($("eGrams").value);
+ const currentValues={
+  kcal:parseEditNumber($("eK").value),
+  protein:parseEditNumber($("eB").value),
+  fat:parseEditNumber($("eJ").value),
+  carbs:parseEditNumber($("eU").value),
+  fiber:parseEditNumber($("eF").value)
  };
+ let pieceWeight=parseEditNumber($("ePcWeight").value);
+ if(pieceWeight<=0)pieceWeight=parseEditNumber(editModalState.pieceWeight);
+ if(format==="pcs"){
+  const grams=previous==="pcs"?portion*pieceWeight:portion;
+  const pieces=pieceWeight>0&&grams>0?grams/pieceWeight:portion;
+  $("eQuantityLabel").textContent="Количество штук";
+  $("eGrams").min="0.1";
+  $("eGrams").value=formatEditDecimal(pieces);
+  $("ePcWeightLabel").hidden=pieceWeight<=0;
+ }else{
+  const grams=previous==="pcs"&&pieceWeight>0?portion*pieceWeight:portion;
+  $("eQuantityLabel").textContent="Вес, г";
+  $("eGrams").min="1";
+  $("eGrams").value=formatEditDecimal(grams);
+  $("ePcWeightLabel").hidden=true;
+ }
+ if(pieceWeight>0)$("ePcWeight").value=formatEditDecimal(pieceWeight);
+ const newPortion=parseEditNumber($("eGrams").value);
+ editModalState={
+  basePortion:newPortion>0?newPortion:1,
+  baseNutrients:currentValues,
+  pieceWeight
+ };
+ $("eFormat").dataset.previous=format;
+};
+$("ePcWeight").oninput=()=>{
+ if(!editModalState||$("eFormat").value!=="pcs")return;
+ const oldWeight=parseEditNumber(editModalState.pieceWeight);
+ const newWeight=parseEditNumber($("ePcWeight").value);
+ if(oldWeight<=0||newWeight<=0)return;
+ const ratio=newWeight/oldWeight;
+ Object.keys(editModalState.baseNutrients).forEach(key=>{
+  editModalState.baseNutrients[key]=Math.max(0,editModalState.baseNutrients[key]*ratio);
+ });
+ editModalState.pieceWeight=newWeight;
+ recalcEditTotals();
+};
+$("ePcWeight").onchange=$("ePcWeight").oninput;
+Object.entries(editNutrientFields).forEach(([id,key])=>{
+ $(id).oninput=()=>{
+  if(!editModalState)return;
+  const manual=parseEditNumber($(id).value);
+  const currentPortion=parseEditNumber($("eGrams").value);
+  const ratio=currentPortion>0&&editModalState.basePortion>0?currentPortion/editModalState.basePortion:0;
+  editModalState.baseNutrients[key]=ratio>0?manual/ratio:manual;
+ };
+ $(id).onchange=$(id).oninput;
 });
 $("eCancel").onclick=closeEdit;
 $("editDialog").addEventListener("cancel",e=>{e.preventDefault();closeEdit()});
 $("editForm").onsubmit=e=>{
  e.preventDefault();
- if(!editingItem||!editingDay||!editBase)return;
+ if(!editingItem||!editingDay||!editModalState)return;
  const dayItems=S.days[editingDay]||[];
  const i=dayItems.indexOf(editingItem);
  if(i<0){closeEdit();return}
  const name=$("eName").value.trim(),pieces=$("eFormat").value==="pcs";
- const grams=pieces?editEffectiveGrams():+$("eGrams").value;
+ const grams=pieces?editEffectiveGrams():parseEditNumber($("eGrams").value);
  if(!name||!(grams>0))return;
  const f=editingItem.f.slice();
  f[0]=name;
- f[1]=editBase[0];f[2]=editBase[1];f[3]=editBase[2];f[4]=editBase[3];f[6]=editBase[4];
- dayItems[i]={f,g:grams,m:$("eMeal").value,unit:pieces?"pcs":"grams",pcs:pieces?+$("eGrams").value:null,pcG:pieces?(+$("ePcWeight").value||editingItem.pcG||editingItem.f[5]||null):null};
+ f[1]=Math.max(0,parseEditNumber($("eK").value)*100/grams);
+ f[2]=Math.max(0,parseEditNumber($("eB").value)*100/grams);
+ f[3]=Math.max(0,parseEditNumber($("eJ").value)*100/grams);
+ f[4]=Math.max(0,parseEditNumber($("eU").value)*100/grams);
+ f[6]=Math.max(0,parseEditNumber($("eF").value)*100/grams);
+ const portion=parseEditNumber($("eGrams").value);
+ const pieceWeight=parseEditNumber($("ePcWeight").value);
+ dayItems[i]={f,g:grams,m:$("eMeal").value,unit:pieces?"pcs":"grams",pcs:pieces?portion:null,pcG:pieces?(pieceWeight>0?pieceWeight:(editingItem.pcG||editingItem.f[5]||null)):null};
  save();closeEdit();render();
  if($("editMealSubScreen").classList.contains("activeSub"))openMealEdit($("eMeal").value);
 };
@@ -1344,11 +1580,15 @@ function openProfileSub(target){
  document.querySelectorAll("[data-screen]").forEach(el=>el.classList.remove("activeScreen"));
  document.querySelectorAll(".profileSubScreen").forEach(el=>el.classList.toggle("activeSub",el.id===target+"SubScreen"));
  if(target==="weight")renderWeight();
+ if(target==="products"){
+  $("baseFoodSearch").value="";
+  renderFoods();
+ }
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function switchScreen(target){
  document.querySelectorAll("[data-screen]").forEach(el=>{
-  const hiddenSub=["productsScreen","randomizerScreen","addFoodSection","addMealSubScreen","editMealSubScreen"].includes(el.id);
+  const hiddenSub=["productsSubScreen","randomizerScreen","addFoodSection","addMealSubScreen","editMealSubScreen"].includes(el.id);
   const visible=target==="profile"?el.id==="profileScreen":el.dataset.screen===target&&!hiddenSub;
   el.classList.toggle("activeScreen",visible);
  });
@@ -1361,6 +1601,7 @@ function switchScreen(target){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 let activeMeal=null,mealDraft=[];
+let randomizerOpen=false;
 function rehomeMealTools(){
  const add=$("addFoodSection"),randomizer=$("randomizerScreen"),anchor=$("addMealSubScreen");
  if(add&&anchor){
@@ -1402,12 +1643,30 @@ function openMealAdd(meal,randomizerOnly=false){
  $("addFoodSection").removeAttribute("data-screen");
  $("addFoodSection").classList.add("openBody");
  const card=document.createElement("div");card.className="randomizerCard";
+ const header=document.createElement("div");header.className="randomizerHeader";
  const title=document.createElement("h3");title.textContent="Рандомайзер";
+ const toggle=document.createElement("button");
+ toggle.type="button";toggle.className="randomizerToggle";toggle.setAttribute("aria-label","Развернуть рандомайзер");
+ toggle.textContent="⌄";
  $("randomizerScreen").removeAttribute("data-screen");
  $("randomizerScreen").classList.add("openBody");
  const existingTitle=$("randomizerScreen").querySelector("h2");
  if(existingTitle)existingTitle.hidden=true;
- card.append(title,$("randomizerScreen"));
+ randomizerOpen=false;
+ const body=document.createElement("div");body.className="randomizerBody is-collapsed";body.hidden=true;
+ body.append($("randomizerScreen"));
+ const setRandomizerOpen=open=>{
+  randomizerOpen=open;
+  body.hidden=!open;
+  body.classList.toggle("is-collapsed",!open);
+  toggle.textContent=open?"⌃":"⌄";
+  toggle.setAttribute("aria-label",(open?"Свернуть":"Развернуть")+" рандомайзер");
+  toggle.setAttribute("aria-expanded",open?"true":"false");
+ };
+ toggle.onclick=e=>{e.stopPropagation();setRandomizerOpen(!randomizerOpen)};
+ header.onclick=()=>setRandomizerOpen(!randomizerOpen);
+ header.append(title,toggle);
+ card.append(header,body);
  $("addMealBody").append(card);
  if(randomizerOnly)card.scrollIntoView({behavior:"smooth",block:"start"});
  renderMealDraft();window.scrollTo({top:0,behavior:"smooth"});
@@ -1454,6 +1713,7 @@ $("editMealAdd").onclick=()=>openMealAdd(activeMeal);
 document.querySelectorAll(".navBtn").forEach(btn=>btn.onclick=()=>switchScreen(btn.dataset.target));
 $("profileWeightRow").onclick=()=>openProfileSub("weight");
 $("profileGoalsRow").onclick=()=>openProfileSub("goals");
+$("openProducts").onclick=()=>openProfileSub("products");
 $("weightBack").onclick=()=>switchScreen("profile");
 $("goalsBack").onclick=()=>switchScreen("profile");
 $("weightAdd").onclick=()=>{
@@ -1486,18 +1746,48 @@ $("targetWeightEdit").onclick=()=>{
 $("goalsSubContent").append($("goalsScreen"),$("normScreen"));
 $("goalsScreen").removeAttribute("data-screen");
 $("normScreen").removeAttribute("data-screen");
+$("productsBack").onclick=()=>switchScreen("profile");
 $("openFoodProductBase").onclick=()=>{
- document.querySelectorAll("[data-screen]").forEach(el=>el.classList.remove("activeScreen"));
- document.querySelectorAll(".mealSubScreen").forEach(el=>el.classList.remove("activeSub"));
- $("productsScreen").classList.add("activeScreen");$("productsScreen").open=true;
- window.scrollTo({top:0,behavior:"smooth"});
+ $("quickAddProductForm").reset();
+ $("qPortion").value="100";
+ $("qFormat").value="grams";
+ $("qPortionLabel").textContent="Порция, г";
+ if(typeof $("quickAddProductDialog").showModal==="function")$("quickAddProductDialog").showModal();else $("quickAddProductDialog").setAttribute("open","");
+ $("qName").focus();
 };
-$("productsBack").onclick=()=>{
- $("productsScreen").classList.remove("activeScreen");$("productsScreen").open=false;
- $("addMealSubScreen").classList.add("activeSub");
+$("qCancel").onclick=()=>{$("quickAddProductDialog").close?$("quickAddProductDialog").close():$("quickAddProductDialog").removeAttribute("open")};
+$("quickAddProductDialog").addEventListener("cancel",e=>{e.preventDefault();$("quickAddProductDialog").close?$("quickAddProductDialog").close():$("quickAddProductDialog").removeAttribute("open")});
+$("qFormat").onchange=()=>{
+ const pieces=$("qFormat").value==="pcs";
+ $("qPortionLabel").textContent=pieces?"Количество штук":"Порция, г";
+ $("qPortion").min=pieces?"0.1":"1";
+ $("qPortion").value=pieces?"1":"100";
+};
+$("quickAddProductForm").onsubmit=e=>{
+ e.preventDefault();
+ const parse=value=>{const n=Number(String(value??"").trim().replace(",","."));return Number.isFinite(n)&&n>=0?n:0};
+ const name=$("qName").value.trim();
+ if(!name)return;
+ const pieceWeight=parse($("qPc").value),pieces=$("qFormat").value==="pcs";
+ const portion=parse($("qPortion").value);
+ if(!(portion>0)||pieces&&!(pieceWeight>0))return;
+ const product=[name,parse($("qK").value),parse($("qB").value),parse($("qJ").value),parse($("qU").value),pieceWeight>0?pieceWeight:null,parse($("qF").value)];
+ normalizeFood(product);
+ S.hidden=S.hidden.filter(n=>n!==name);
+ S.own=S.own.filter(f=>normalizeProductName(f[0])!==normalizeProductName(name));
+ S.own.unshift(product);
+ save();
  fillFoods();
- renderMealDraft();
- window.scrollTo({top:0,behavior:"smooth"});
+ const index=foods().findIndex(f=>normalizeProductName(f[0])===normalizeProductName(name));
+ if(index>=0){
+  $("food").value=String(index);
+  $("foodComboLabel").textContent=name;
+  const grams=pieces?portion*pieceWeight:portion;
+  mealDraft.push({f:product.slice(),g:grams,m:activeMeal||$("meal").value,unit:pieces?"pcs":"grams",pcs:pieces?portion:null,pcG:pieces?pieceWeight:null});
+  renderMealDraft();
+ }
+ $("quickAddProductDialog").close?$("quickAddProductDialog").close():$("quickAddProductDialog").removeAttribute("open");
+ render();
 };
 $("openTransfer").onclick=()=>{$("transferScreen").open=true;$("transferScreen").classList.add("activeScreen");$("transferScreen").scrollIntoView({behavior:"smooth",block:"start"})};
 switchScreen("profile");
