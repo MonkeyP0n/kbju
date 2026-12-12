@@ -95,7 +95,9 @@ small,.note{color:var(--mute);font-size:13px;display:block}
  <form id="add">
   <label class="wide">Приём пищи<select id="meal"><option>Завтрак</option><option>Обед</option><option>Перекус</option><option>Ужин</option></select></label>
   <label class="wide">Продукт<select id="food"></select></label>
+  <label class="wide">Формат учёта<select id="addFormat"><option value="grams">По граммам</option><option value="pcs">Поштучно</option></select></label>
   <label><span id="gLabel">Вес, г</span><input id="grams" type="number" min="1" max="5000" step="any" value="100" required></label>
+  <label id="aPcWeightLabel" hidden><span id="aPcWeightLabelText">Вес одной штуки, г</span><input id="aPcWeight" type="number" min="1" max="2000" step="any"></label>
   <label>&nbsp;<button>Добавить</button></label>
  </form>
  <small id="per"></small>
@@ -179,7 +181,9 @@ small,.note{color:var(--mute);font-size:13px;display:block}
   <h2 id="editTitle" class="wide">Редактировать запись</h2>
   <label class="wide">Приём пищи<select id="eMeal"><option>Завтрак</option><option>Обед</option><option>Перекус</option><option>Ужин</option></select></label>
   <label class="wide">Название<input id="eName" maxlength="60" required></label>
-  <label class="wide">Вес, г<input id="eGrams" type="number" min="1" max="5000" step="any" required></label>
+  <label class="wide">Формат учёта<select id="eFormat"><option value="grams">По граммам</option><option value="pcs">Поштучно</option></select></label>
+  <label class="wide"><span id="eQuantityLabel">Вес, г</span><input id="eGrams" type="number" min="1" max="5000" step="any" required></label>
+  <label class="wide" id="ePcWeightLabel" hidden><span id="ePcWeightLabelText">Вес одной штуки, г</span><input id="ePcWeight" type="number" min="1" max="2000" step="any"></label>
   <label>Калории, ккал<input id="eK" type="number" min="0" max="10000" step="any" required></label>
   <label>Белки, г<input id="eB" type="number" min="0" max="1000" step="any" required></label>
   <label>Жиры, г<input id="eJ" type="number" min="0" max="1000" step="any" required></label>
@@ -231,7 +235,7 @@ function save(){try{localStorage.setItem("kbju",JSON.stringify(S))}catch(e){stor
 const foods=()=>S.own.concat(BASE.filter(f=>!S.hidden.includes(f[0])));
 const f1=n=>(Math.round(n*10)/10).toLocaleString("ru-RU");
 // продукты со штуками (f[5] — вес одной штуки в граммах) показываем в штуках
-const qty=(f,g,withG)=>f[5]?`${f1(g/f[5])} шт`+(withG?` (${f1(g)} г)`:""):`${f1(g)} г`;
+const qty=(f,g,withG,item)=>item&&item.unit==="pcs"?`${f1(item.pcs)} шт`+(withG?` (${f1(g)} г)`:""):(f[5]?`${f1(g/f[5])} шт`+(withG?` (${f1(g)} г)`:""): `${f1(g)} г`);
 function unitUI(selId,inputId,labelId,text,valPc,valG){
  const f=foods()[$(selId).value],inp=$(inputId),mode=f&&f[5]?"pc":"g";
  $(labelId).textContent=mode==="pc"?(text==="Вес"?"Количество":text)+", шт":text+", г";
@@ -311,7 +315,22 @@ function removeFood(f){
  box.append(b);
 }
 function pUnit(){if(foods()[$("pFood").value])unitUI("pFood","pMax","pLabel","Есть в наличии",6,300)}
-function per(){const f=foods()[$("food").value];if(!f){$("per").textContent="Список продуктов пуст.";return}unitUI("food","grams","gLabel","Вес",1,100);$("per").textContent=(f[5]?`1 шт ≈ ${f1(f[5])} г. `:"")+`На 100 г: ${f1(f[1])} ккал · Б ${f1(f[2])} · Ж ${f1(f[3])} · У ${f1(f[4])} · клетчатка ${f1(nutrient(f,4))} г`}
+function per(){
+ const f=foods()[$("food").value];
+ if(!f){$("per").textContent="Список продуктов пуст.";return}
+ const pcs=$("addFormat").value==="pcs";
+ $("gLabel").textContent=pcs?"Количество штук":"Вес, г";
+ $("grams").step=pcs?"any":"any";
+ $("grams").min=pcs?"0.1":"1";
+ const mode=pcs?"pcs":"grams";
+ if($("grams").dataset.addMode!==mode){
+  $("grams").dataset.addMode=mode;
+  $("grams").value=pcs?"1":"100";
+ }
+ $("aPcWeightLabel").hidden=!(pcs&&!f[5]);
+ if(pcs&&f[5])$("aPcWeight").value=f1(f[5]);
+ $("per").textContent=(pcs&&f[5]?`1 шт ≈ ${f1(f[5])} г. `:(pcs?"Укажите вес одной штуки. ":""))+`На 100 г: ${f1(f[1])} ккал · Б ${f1(f[2])} · Ж ${f1(f[3])} · У ${f1(f[4])} · клетчатка ${f1(nutrient(f,4))} г`;
+}
 const SHARE={"Завтрак":.25,"Обед":.35,"Перекус":.15,"Ужин":.25};
 const MEALS=Object.keys(SHARE);
 const total=items=>[0,1,2,3,4].map(k=>items.reduce((a,it)=>a+nutrient(it.f,k)*it.g/100,0));
@@ -391,7 +410,7 @@ function render(){
  inMeal.forEach(it=>{
   const v=[0,1,2,3,4].map(k=>nutrient(it.f,k)*it.g/100);v.forEach((x,k)=>sum[k]+=x);
   const li=document.createElement("li"),sp=document.createElement("span"),sm=document.createElement("small"),actions=document.createElement("div"),edit=document.createElement("button"),b=document.createElement("button");li.className="food";
-  sp.textContent=`${it.f[0]}, ${qty(it.f,it.g,true)}`;sm.textContent=`${f1(v[0])} ккал · Б ${f1(v[1])} · Ж ${f1(v[2])} · У ${f1(v[3])} · клетчатка ${f1(nutrient(it.f,4)*it.g/100)} г`+(isFast(it.f[0])&&v[3]>0?" · быстрые углеводы":"");sp.append(sm);
+  sp.textContent=`${it.f[0]}, ${qty(it.f,it.g,true,it)}`;sm.textContent=`${f1(v[0])} ккал · Б ${f1(v[1])} · Ж ${f1(v[2])} · У ${f1(v[3])} · клетчатка ${f1(nutrient(it.f,4)*it.g/100)} г`+(isFast(it.f[0])&&v[3]>0?" · быстрые углеводы":"");sp.append(sm);
   actions.className="foodActions";
   edit.type="button";edit.className="edit";edit.textContent="Изменить";edit.setAttribute("aria-label","Редактировать "+it.f[0]);edit.onclick=()=>openEdit(it);
   b.className="del";b.textContent="×";b.setAttribute("aria-label","Удалить "+it.f[0]);
@@ -411,18 +430,52 @@ function openEdit(it){
  editBase=[0,1,2,3,4].map(k=>nutrient(it.f,k));
  $("eMeal").value=it.m&&MEALS.includes(it.m)?it.m:"Завтрак";
  $("eName").value=it.f[0];$("eGrams").value=f1(it.g);
+ $("eFormat").dataset.mode="";
+ $("eFormat").value=it.unit==="pcs"?"pcs":"grams";
+ $("ePcWeight").value=f1(it.pcG||it.f[5]||"");
+ updateEditFormat();
+ if(it.unit==="pcs")$("eGrams").value=f1(it.pcs||it.g/(it.pcG||it.f[5]||1));
+ else $("eGrams").value=f1(it.g);
+ recalcEditTotals();
  ["eK","eB","eJ","eU","eF"].forEach((id,k)=>$(id).value=f1(nutrient(it.f,k)*it.g/100));
  if(typeof $("editDialog").showModal==="function")$("editDialog").showModal();else $("editDialog").setAttribute("open","");
  $("eName").focus();
 }
 function closeEdit(){$("editDialog").close?$("editDialog").close():$("editDialog").removeAttribute("open");editingItem=null;editingDay=null;editBase=null}
+function editEffectiveGrams(){
+ const qtyValue=+$("eGrams").value;
+ if($("eFormat").value==="pcs"){
+  const pc=+$("ePcWeight").value||editingItem?.pcG||editingItem?.f[5]||0;
+  return qtyValue>0&&pc>0?qtyValue*pc:0;
+ }
+ return qtyValue;
+}
+function updateEditFormat(){
+ const pcs=$("eFormat").value==="pcs";
+ const pc=editingItem?.pcG||editingItem?.f[5];
+ const previous=$("eFormat").dataset.mode;
+ if(previous&&previous!==($("eFormat").value)){
+  const quantity=+$("eGrams").value;
+  if(pcs&&pc&&quantity>0)$("eGrams").value=f1(quantity/pc);
+  else if(!pcs&&pc&&quantity>0)$("eGrams").value=f1(quantity*pc);
+ }
+ $("eFormat").dataset.mode=pcs?"pcs":"grams";
+ $("eQuantityLabel").textContent=pcs?"Количество штук":"Вес, г";
+ $("eGrams").min=pcs?"0.1":"1";
+ $("eGrams").step="any";
+ $("ePcWeightLabel").hidden=!(pcs&&!pc);
+ if(pcs&&pc)$("ePcWeight").value=f1(pc);
+ recalcEditTotals();
+}
 function recalcEditTotals(){
  if(!editBase||!editingItem)return;
- const g=+$("eGrams").value;
+ const g=editEffectiveGrams();
  if(!(g>0))return;
  ["eK","eB","eJ","eU","eF"].forEach((id,k)=>$(id).value=f1(editBase[k]*g/100));
 }
 $("eGrams").oninput=recalcEditTotals;
+$("eFormat").onchange=updateEditFormat;
+$("ePcWeight").oninput=recalcEditTotals;
 ["eK","eB","eJ","eU","eF"].forEach((id,k)=>{
  $(id).oninput=()=>{
   if(!editBase)return;
@@ -438,16 +491,24 @@ $("editForm").onsubmit=e=>{
  const dayItems=S.days[editingDay]||[];
  const i=dayItems.indexOf(editingItem);
  if(i<0){closeEdit();return}
- const name=$("eName").value.trim(),grams=+$("eGrams").value;
+ const name=$("eName").value.trim(),pieces=$("eFormat").value==="pcs";
+ const grams=pieces?editEffectiveGrams():+$("eGrams").value;
  if(!name||!(grams>0))return;
  const f=editingItem.f.slice();
  f[0]=name;
  f[1]=editBase[0];f[2]=editBase[1];f[3]=editBase[2];f[4]=editBase[3];f[6]=editBase[4];
- dayItems[i]={f,g:grams,m:$("eMeal").value};
+ dayItems[i]={f,g:grams,m:$("eMeal").value,unit:pieces?"pcs":"grams",pcs:pieces?+$("eGrams").value:null,pcG:pieces?(+$("ePcWeight").value||editingItem.pcG||editingItem.f[5]||null):null};
  save();closeEdit();render();
 };
-$("food").onchange=per;$("pFood").onchange=pUnit;$("day").onchange=render;
-$("add").onsubmit=e=>{e.preventDefault();const d=$("day").value;if(!d||!foods()[$("food").value])return;(S.days[d]||=[]).push({f:foods()[$("food").value].slice(),g:+$("grams").value*(foods()[$("food").value][5]||1),m:$("meal").value});save();render()};
+$("food").onchange=per;$("addFormat").onchange=per;$("pFood").onchange=pUnit;$("day").onchange=render;
+$("add").onsubmit=e=>{
+ e.preventDefault();const d=$("day").value,f=foods()[$("food").value];if(!d||!f)return;
+ const pieces=$("addFormat").value==="pcs",pcs=+$("grams").value,pcG=pieces?(+$("aPcWeight").value||f[5]||0):0;
+ if(pieces&&(!(pcs>0)||!(pcG>0)))return;
+ const g=pieces?pcs*pcG:+$("grams").value;
+ if(!(g>0))return;
+ (S.days[d]||=[]).push({f:f.slice(),g,m:$("meal").value,unit:pieces?"pcs":"grams",pcs:pieces?pcs:null,pcG:pieces?pcG:null});save();render();
+};
 $("own").onsubmit=e=>{e.preventDefault();const name=$("oName").value.trim();if(!name)return;
  if($("oFast").checked)S.fast=fastList().concat(name);
  S.own.unshift([name,+$("oK").value,+$("oB").value,+$("oJ").value,+$("oU").value,$("oPc").value>0?+$("oPc").value:null,+$("oF").value]);save();fillFoods();e.target.reset();$("undoBox").textContent=""};
@@ -475,6 +536,16 @@ $("norm").onsubmit=e=>{e.preventDefault();
  S.norm=calc($("sex").value,age,h,w,+$("act").value,+$("goal").value,S.t1d,S.carbDay);save();clearResult();render();
  msg.className="wide";msg.textContent=`Норма на день рассчитана: ${S.norm[0]} ккал, белки ${S.norm[1]} г, жиры ${S.norm[2]} г, углеводы ${S.norm[3]} г. Цели по приёмам пищи обновлены выше.`;
 };
+// Углеводные порции рандомайзера округляются до 10 г.
+// На границе интервала 225 г результат строго вниз (220 г), не вверх.
+function roundCarbPortionGrams(grams){
+ const w=Number(grams);
+ if(!(w>0)||!Number.isFinite(w))return 0;
+ const eps=1e-6;
+ const lower=Math.floor(w/10)*10;
+ const midpoint=lower+5;
+ return w<=midpoint+eps?lower:lower+10;
+}
 // граммы каждого продукта от 0 до запаса: минимум суммы квадратов относительных отклонений
 function solve(set,target){
  const g=solve0(set,target);
@@ -493,7 +564,7 @@ function solve0(set,target){
    const next=Math.min(set[i].max,Math.max(set[i].min||0,x[i]-a.reduce((s,v,k)=>s+v*r[k],0)/q)),d=next-x[i];
    x[i]=next;a.forEach((v,k)=>r[k]+=v*d);moved=Math.max(moved,Math.abs(d))});
   if(moved<1e-5)break}
- return x.map((v,i)=>set[i].f[5]?Math.round(v*10)/10:Math.round(v));
+ return x.map((v,i)=>set[i].f[5]?Math.round(v*10)/10:(role(set[i].f)==="carb"?roundCarbPortionGrams(v):Math.round(v)));
 }
 function clearResult(){$("result").textContent=""}
 function renderSet(){
@@ -533,7 +604,7 @@ $("solve").onsubmit=e=>{
 function showResult(set,target){
  const out=$("result");out.textContent="";
  set=set.map(p=>p.fixed?{...p,min:p.max,max:p.max}:p);
- const day=$("day").value,g=solve(set,target),picked=set.map((p,i)=>({f:p.f,g:g[i]}));
+ const day=$("day").value,g=solve(set,target),picked=set.map((p,i)=>({f:p.f,g:role(p.f)==="carb"?roundCarbPortionGrams(g[i]):g[i]}));
  const ul=document.createElement("ul"),sum=[0,0,0,0,0];
  picked.forEach((p,i)=>{const li=document.createElement("li"),sp=document.createElement("span"),sm=document.createElement("small"),v=[0,1,2,3,4].map(k=>nutrient(p.f,k)*p.g/100);
   sp.textContent=`${p.f[0]}: ${qty(p.f,p.g,true)}`+(set[i].fixed?" (заданная порция)":"")+(isFast(p.f[0])&&p.f[4]>0?" · быстрые углеводы":"");
