@@ -40,7 +40,6 @@ dialog.editDialog{width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24
 dialog.editDialog::backdrop{background:rgba(0,0,0,.45)}
 .editActions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
 .editActions button{width:auto}
-#result{margin-top:10px}
 li.meal{border-top-width:2px;padding-top:12px;align-items:flex-start}
 li.meal>span{flex:1}
 li.meal b{font-size:17px}
@@ -203,15 +202,6 @@ small,.note{color:var(--mute);font-size:13px;display:block}
 .mealSubActions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 .diaryTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
 .diaryTools button{min-height:48px}
-.randomizerCard{border:1px solid #40506f;border-radius:14px;background:#202b45;padding:12px;margin:12px 0}
-.randomizerCard h3{margin:0 0 8px;font-size:16px}
-.randomizerCard form{margin-top:6px}
-.randomizerCard #result{margin-top:8px}
-.randomizerHeader{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-.randomizerHeader h3{margin:0!important}
-.randomizerToggle{width:40px;height:40px;border-radius:50%;padding:0!important;font-size:20px;line-height:1}
-.randomizerBody{overflow:hidden;transition:opacity .18s ease}
-.randomizerBody.is-collapsed{display:none!important}
 .comboBox{position:relative}
 .comboTrigger{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left}
 .comboMenu{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);max-height:220px;overflow:auto;border:1px solid #40506f;border-radius:10px;background:#202b45;padding:6px;box-shadow:0 12px 24px rgba(0,0,0,.35)}
@@ -222,8 +212,8 @@ small,.note{color:var(--mute);font-size:13px;display:block}
 .productControlRow{display:grid!important;grid-template-columns:minmax(0,1fr) 44px!important;gap:8px!important;align-items:start}
 .productControlRow .comboBox{min-width:0}
 .productAddBtn{width:44px;height:44px;border-radius:10px;padding:0!important;font-size:24px}
-.diaryToolSub,#addFoodSection,#randomizerScreen,#productsSubScreen{display:none!important}
-.diaryToolSub.activeSub,#addFoodSection.openBody,#randomizerScreen.openBody,#productsSubScreen.activeScreen,#productsSubScreen.activeSub{display:block!important}
+.diaryToolSub,#addFoodSection,#productsSubScreen{display:none!important}
+.diaryToolSub.activeSub,#addFoodSection.openBody,#productsSubScreen.activeScreen,#productsSubScreen.activeSub{display:block!important}
 @media(max-width:420px){.weightTargets,.weightDelta{grid-template-columns:1fr 1fr}.weightHistoryRow{grid-template-columns:minmax(100px,1fr) 68px 42px}.weightHistoryActions{grid-column:1/-1}}
 [data-screen]{display:none!important}
 [data-screen].activeScreen{display:block!important}
@@ -376,39 +366,6 @@ body{background:#10182a}
   <div id="reportFoods" aria-live="polite"></div>
  </div>
 </section>
-<section id="randomizerScreen" data-screen="diary">
- <h2>Подобрать порции из того, что есть</h2>
- <form id="pick">
-  <label class="wide">Продукт из базы
-   <div class="comboBox" id="pFoodCombo">
-    <button type="button" class="comboTrigger" id="pFoodComboTrigger"><span id="pFoodComboLabel">Выберите продукт</span><span>⌄</span></button>
-    <div class="comboMenu" id="pFoodComboMenu" hidden>
-     <input id="pFoodComboSearch" type="search" placeholder="Поиск продукта по названию..." autocomplete="off">
-     <div id="pFoodComboOptions"></div>
-    </div>
-   </div>
-   <select id="pFood" hidden></select>
-  </label>
-  <label><span id="pLabel">Есть в наличии, г</span><input id="pMax" type="number" min="1" max="10000" step="any" value="300" required></label>
-  <label>&nbsp;<button>В набор</button></label>
-  <label class="wide" style="display:flex;gap:8px;align-items:center;color:var(--fg)"><input type="checkbox" id="pFix" style="width:auto"> Съесть это количество целиком, не меняя порцию</label>
- </form>
- <ul id="pList"></ul>
- <form id="solve">
-  <label>Калории, ккал<input id="t0" type="number" min="1" max="10000" step="any"></label>
-  <label>Белки, г<input id="t1" type="number" min="1" max="1000" step="any"></label>
-  <label>Жиры, г<input id="t2" type="number" min="1" max="1000" step="any"></label>
-  <label>Углеводы, г<input id="t3" type="number" min="1" max="1500" step="any"></label>
-   <label>Клетчатка, г<input id="t4" type="number" min="0" max="200" step="any"></label>
-  <label class="wide">Приём пищи для записи<select id="pMeal"><option>Завтрак</option><option>Обед</option><option value="Перекус">Перекус/Другое</option><option>Ужин</option></select></label>
-  <button type="button" id="restMeal" class="wide alt">Подставить цель этого приёма пищи</button>
-  <button class="wide">Подобрать порции из набора</button>
-  <label class="wide" style="display:flex;gap:8px;align-items:center;color:var(--fg)"><input type="checkbox" id="pNoFast" style="width:auto"> Без быстрых углеводов в случайном подборе</label>
-  <button type="button" id="random" class="wide">Случайные продукты из всего списка</button>
- </form>
- <small>Пустое поле не учитывается. Цель считается выполненной при достижении не менее 80% по каждому заданному показателю. В наборе строго не может быть больше одного гарнира: гречка, перловка и другие крупы с ролью «гарнир» считаются одной категорией. Любая закреплённая, ручная или случайно выбранная позиция гарнира блокирует добавление следующей. Очередность набора: сначала закрепленные «Съесть целиком» и ручные позиции, затем только один гарнир как база приёма; после него — белки, жиры, отдельная роль клетчатки и добавка для добора. Гарнир ограничен 150–300 г с округлением до 10 г (225 г → 220 г). Белки — 20–55% калорий цели и 60–300 г, жиры — 3–22% и 5–40 г, клетчатка — до 150 г, добавка — 3–20% и 50–300 г при калориях цели от 250 ккал. Пошаговое округление углеводов не применяется к поштучным позициям.</small>
- <div id="result" aria-live="polite"></div>
-</section>
 <section id="productsSubScreen" class="profileSubScreen" data-profile-sub="products">
  <div class="subHeader"><button type="button" id="productsBack" class="subBack alt" aria-label="Назад">&lt;</button><h2>База продуктов</h2><span></span></div>
  <h3>Список продуктов: добавить или удалить</h3>
@@ -465,7 +422,7 @@ body{background:#10182a}
  <small id="xAvailable" aria-live="polite"></small>
  <small id="xmsg" aria-live="polite"></small>
 </details>
-<p class="note">Клетчатка в стандартной базе указана приблизительно; для точности сверяйте упаковку. Значения продуктов в списке средние и приблизительные. Записи хранятся только на этом устройстве. Версия приложения: 2.0.</p>
+<p class="note">Клетчатка в стандартной базе указана приблизительно; для точности сверяйте упаковку. Значения продуктов в списке средние и приблизительные. Записи хранятся только на этом устройстве. Версия приложения: 2.1.</p>
 </main>
 <nav class="bottomNav" aria-label="Основная навигация">
  <button type="button" class="navBtn active" data-target="profile" aria-label="Я"><span>●</span><span>Я</span></button>
@@ -533,13 +490,12 @@ const FIBER_BASE = {'Куриная грудка варёная': 0, 'Говяд
 BASE.forEach(f=>{if(f.length===5)f.push(null);f[6]=FIBER_BASE[f[0]]??0});
 const nutrient=(f,k)=>k===4?(Number(f[6])||0):(Number(f[k+1])||0);
 const $=id=>document.getElementById(id);
-const fresh=()=>({own:[],days:{},norm:null,set:[],hidden:[],goals:{},black:[],t1d:false,carbDay:null,prof:null,fast:null,noFast:null,done:{},weightHistory:[],startWeight:null,targetWeight:null});
+const fresh=()=>({own:[],days:{},norm:null,hidden:[],goals:{},black:[],t1d:false,carbDay:null,prof:null,fast:null,done:{},weightHistory:[],startWeight:null,targetWeight:null});
 let S=fresh();
 try{Object.assign(S,JSON.parse(localStorage.getItem("kbju"))||{})}catch(e){}
 // Мягкая миграция данных версии 1.3: старые записи сохраняются, клетчатка для них = 0.
 const normalizeFood=f=>{if(!Array.isArray(f))return f;if(f.length===5)f.push(null,0);else if(f.length===6)f.push(0);else if(f.length<7){while(f.length<7)f.push(0)}return f};
 (S.own||[]).forEach(normalizeFood);
-(S.set||[]).forEach(p=>normalizeFood(p.f));
 Object.values(S.days||{}).forEach(items=>(items||[]).forEach(it=>normalizeFood(it.f)));
 S.weightHistory=Array.isArray(S.weightHistory)?S.weightHistory.filter(r=>r&&r.date&&Number.isFinite(+r.weight)).map(r=>({date:String(r.date),weight:+r.weight})):[];
 if(S.norm&&S.norm.length<5)S.norm[4]=25;
@@ -742,10 +698,9 @@ function unitUI(selId,inputId,labelId,text,valPc,valG){
 const now=new Date();
 $("day").value=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
 function fillFoods(){
- const selectedFood=$("food").selectedOptions[0]?.textContent||"",selectedPick=$("pFood").selectedOptions[0]?.textContent||"";
+ const selectedFood=$("food").selectedOptions[0]?.textContent||"";
  const s=$("food");s.textContent="";foods().forEach((f,i)=>s.add(new Option(f[0],i)));
- const q=$("pFood");q.textContent="";foods().forEach((f,i)=>q.add(new Option(f[0],i)));
- filterFoodSelect(selectedFood);filterPickSelect(selectedPick);initProductCombos();per();pUnit();renderFoods();
+ filterFoodSelect(selectedFood);initProductCombos();per();renderFoods();
 }
 function filterFoodSelect(preferredName){
  const s=$("food"),query="";
@@ -758,13 +713,6 @@ function filterFoodSelect(preferredName){
   if(preserved)s.value=preserved.value;
  }
  per();
-}
-function filterPickSelect(preferredName){
- const s=$("pFood"),query="";
- const all=foods();
- s.textContent="";
- all.forEach((f,i)=>{if(!query||normalizeProductName(f[0]).includes(query))s.add(new Option(f[0],i))});
- if(preferredName){const preserved=Array.from(s.options).find(o=>o.textContent===preferredName);if(preserved)s.value=preserved.value}
 }
 function renderFoods(){
  const ul=$("foodList");ul.textContent="";
@@ -828,7 +776,6 @@ $("editFoodForm").onsubmit=e=>{
   S.fast=fastList().filter(n=>n!==newName);
  }
  if(!$("efFast").checked&&oldName!==newName)S.fast=fastList().filter(n=>n!==newName);
- (S.set||[]).forEach(p=>{if(p.f[0]===oldName)p.f=updated.slice()});
  save();closeFoodEdit();fillFoods();render();
 };
 function removeFood(f){
@@ -841,7 +788,6 @@ function removeFood(f){
  b.onclick=()=>{if(i>=0)S.own.splice(i,0,f);else S.hidden=S.hidden.filter(n=>n!==f[0]);save();fillFoods();box.textContent=""};
  box.append(b);
 }
-function pUnit(){if(foods()[$("pFood").value])unitUI("pFood","pMax","pLabel","Есть в наличии",6,300)}
 function per(){
  const f=foods()[$("food").value];
  if(!f){
@@ -880,7 +826,6 @@ function rankedProducts(query){
 }
 function initProductCombos(){
  setupProductCombo("food","foodComboTrigger","foodComboMenu","foodComboSearch","foodComboOptions","foodComboLabel",()=>per());
- setupProductCombo("pFood","pFoodComboTrigger","pFoodComboMenu","pFoodComboSearch","pFoodComboOptions","pFoodComboLabel",()=>pUnit());
 }
 function setupProductCombo(selectId,triggerId,menuId,searchId,optionsId,labelId,onChange){
  const trigger=$(triggerId),menu=$(menuId),search=$(searchId),options=$(optionsId),select=$(selectId),label=$(labelId);
@@ -895,7 +840,16 @@ function setupProductCombo(selectId,triggerId,menuId,searchId,optionsId,labelId,
   if(!matches.length){options.innerHTML='<span class="comboEmpty">Ничего не найдено</span>';return}
   matches.forEach(({f,i})=>{
    const b=document.createElement("button");b.type="button";b.className="comboOption"+(select.value===String(i)?" active":"");
-   b.textContent=f[0];b.onclick=()=>{select.value=String(i);sync();menu.hidden=true;search.value="";onChange();render();};
+   b.textContent=f[0];
+   b.addEventListener("click",e=>{
+    e.preventDefault();
+    e.stopPropagation();
+    select.value=String(i);
+    sync();
+    menu.hidden=true;
+    search.value="";
+    onChange();
+   });
    options.append(b);
   });
  };
@@ -905,7 +859,7 @@ function setupProductCombo(selectId,triggerId,menuId,searchId,optionsId,labelId,
  sync();render();
 }
 document.addEventListener("click",e=>{
- ["foodCombo","pFoodCombo"].forEach(id=>{
+ ["foodCombo"].forEach(id=>{
   const box=$(id);
   if(box&&!box.contains(e.target)){
    const menu=box.querySelector(".comboMenu");
@@ -1279,7 +1233,7 @@ $("editForm").onsubmit=e=>{
  save();closeEdit();render();
  if($("editMealSubScreen").classList.contains("activeSub"))openMealEdit($("eMeal").value);
 };
-$("food").onchange=per;$("addFormat").onchange=per;$("pFood").onchange=pUnit;$("day").onchange=render;
+$("food").onchange=per;$("addFormat").onchange=per;$("day").onchange=render;
 $("baseFoodSearch").oninput=renderFoods;
 $("clearBaseFoodSearch").onclick=()=>{$("baseFoodSearch").value="";renderFoods()};
 $("reportPreset").onchange=setReportPreset;
@@ -1347,181 +1301,18 @@ $("norm").onsubmit=e=>{e.preventDefault();
  if(!(w>=35&&w<=250))bad.push(["weight","вес от 35 до 250 кг"]);
  if($("carbDay").value.trim()!==""&&!(cd>=20&&cd<=600))bad.push(["carbDay","углеводы в сутки от 20 до 600 г или оставьте поле пустым"]);
  if(bad.length){msg.className="wide err";msg.textContent="Проверьте поля: "+bad.map(x=>x[1]).join("; ")+".";$(bad[0][0]).focus();return}
- S.t1d=$("t1d").checked;if(S.noFast==null)$("pNoFast").checked=S.t1d;S.carbDay=cd>0?cd:null;
+ S.t1d=$("t1d").checked;S.carbDay=cd>0?cd:null;
  S.prof=["sex","age","height","weight","act","goal"].map(id=>$(id).value);
- S.norm=calc($("sex").value,age,h,w,+$("act").value,+$("goal").value,S.t1d,S.carbDay);save();clearResult();render();
+ S.norm=calc($("sex").value,age,h,w,+$("act").value,+$("goal").value,S.t1d,S.carbDay);save();render();
  msg.className="wide";msg.textContent=`Норма на день рассчитана: ${S.norm[0]} ккал, белки ${S.norm[1]} г, жиры ${S.norm[2]} г, углеводы ${S.norm[3]} г. Цели по приёмам пищи обновлены выше.`;
 };
-// Углеводные порции рандомайзера округляются до 10 г.
-// На границе интервала 225 г результат строго вниз (220 г), не вверх.
-function roundCarbPortionGrams(grams){
- const w=Number(grams);
- if(!(w>0)||!Number.isFinite(w))return 0;
- const eps=1e-6;
- const lower=Math.floor(w/10)*10;
- const midpoint=lower+5;
- return w<=midpoint+eps?lower:lower+10;
-}
-function validRandomTarget(value){
- const n=Number(value);
- return Number.isFinite(n)&&n>0?n:0;
-}
-// граммы каждого продукта от 0 до запаса: минимум суммы квадратов относительных отклонений
-function solve(set,target){
- const g=solve0(set,target);
- if(!set.some(p=>p.f[5]))return g;
- const fixed=set.map((p,i)=>{if(!p.f[5])return p;let n=Math.round(g[i]/p.f[5]);if(p.min>0)n=Math.max(1,n);return{...p,min:n*p.f[5],max:n*p.f[5]}});
- return solve0(fixed,target);
-}
-function solve0(set,target){
- const keys=[0,1,2,3,4].filter(k=>target[k]>0);
- const A=set.map(p=>keys.map(k=>nutrient(p.f,k)/100/target[k]));
- const x=set.map(p=>p.min||0),r=keys.map((_,k)=>A.reduce((s,a,i)=>s+a[k]*x[i],0)-1);
- for(let it=0;it<20000;it++){
-  let moved=0;
-  A.forEach((a,i)=>{
-   const q=a.reduce((s,v)=>s+v*v,0);if(!q)return;
-   const next=Math.min(set[i].max,Math.max(set[i].min||0,x[i]-a.reduce((s,v,k)=>s+v*r[k],0)/q)),d=next-x[i];
-   x[i]=next;a.forEach((v,k)=>r[k]+=v*d);moved=Math.max(moved,Math.abs(d))});
-  if(moved<1e-5)break}
- return x.map((v,i)=>set[i].f[5]?Math.round(v*10)/10:(role(set[i].f)==="carb"?roundCarbPortionGrams(v):Math.round(v)));
-}
-function clearResult(){$("result").textContent=""}
-function renderSet(){
- const ul=$("pList");ul.textContent="";
- S.set.forEach((p,i)=>{
-  const li=document.createElement("li"),sp=document.createElement("span"),b=document.createElement("button");
-  sp.textContent=`${p.f[0]}: ${p.fixed?"съесть целиком":"есть"} ${qty(p.f,p.max)}`;b.className="del";b.type="button";b.textContent="×";
-  b.setAttribute("aria-label","Убрать "+p.f[0]);b.onclick=()=>{S.set.splice(i,1);save();renderSet()};li.append(sp,b);ul.append(li)});
- if(!S.set.length)ul.innerHTML="<li><small>Набор пуст. Добавьте продукты, которые у вас есть.</small></li>";
- clearResult();
-}
-$("pick").onsubmit=e=>{e.preventDefault();if(!foods()[$("pFood").value])return;const f=foods()[$("pFood").value].slice(),max=+$("pMax").value*(f[5]||1);
- const old=S.set.find(p=>p.f.join()===f.join());const fixed=$("pFix").checked;if(old){old.max=max;old.fixed=fixed}else S.set.push({f,max,fixed});save();renderSet()};
-$("solve").oninput=clearResult;
-$("restMeal").onclick=()=>{
- clearResult();
- const meal=$("pMeal").value,goal=mealNorm(meal);
- if(!goal){$("result").textContent="Сначала рассчитайте норму в разделе «Рассчитать мою норму» ниже или впишите цели вручную.";return}
- const eaten=total((S.days[$("day").value]||[]).filter(it=>it.m===meal));
- goal.forEach((n,k)=>{const left=n==null?0:n-eaten[k];$("t"+k).value=left>=1?Math.round(left):""});
- if(goal.every((n,k)=>!$("t"+k).value))$("result").textContent="Цель этого приёма пищи уже набрана.";
-};
-$("solve").onsubmit=e=>{
- e.preventDefault();const out=$("result"),target=[0,1,2,3,4].map(k=>validRandomTarget($("t"+k).value));out.textContent="";
- if(!S.set.length){out.textContent="Добавьте в набор хотя бы один продукт.";return}
- if(!target.some(v=>v>0)){out.textContent="Укажите хотя бы одну цель.";return}
- showResult(S.set,target);
-};
-function showResult(set,target){
- const out=$("result");out.textContent="";
- set=set.map(p=>p.fixed?{...p,min:p.max,max:p.max}:p);
- let hasCarb=false;
- set=set.filter(p=>{if(role(p.f)!=="carb")return true;if(hasCarb)return false;hasCarb=true;return true});
- const day=$("day").value,g=solve(set,target),picked=set.map((p,i)=>({f:p.f,g:role(p.f)==="carb"?roundCarbPortionGrams(g[i]):g[i]}));
- const ul=document.createElement("ul"),sum=[0,0,0,0,0];
- picked.forEach((p,i)=>{const li=document.createElement("li"),sp=document.createElement("span"),sm=document.createElement("small"),v=[0,1,2,3,4].map(k=>nutrient(p.f,k)*p.g/100);
-  sp.textContent=`${p.f[0]}: ${qty(p.f,p.g,true)}`+(set[i].fixed?" (заданная порция)":"")+(isFast(p.f[0])&&p.f[4]>0?" · быстрые углеводы":"");
-  sm.textContent=`${f1(v[0])} ккал · Б ${f1(v[1])} · Ж ${f1(v[2])} · У ${f1(v[3])} · клетчатка ${f1(v[4])} г`;sp.append(sm);li.append(sp);ul.append(li);sum.forEach((v,k)=>sum[k]+=nutrient(p.f,k)*p.g/100)});
- let below=[];
- ["Калории","Белки","Жиры","Углеводы","Клетчатка"].forEach((name,k)=>{
-  const li=document.createElement("li");li.className="num";
-  li.textContent=`${name}: ${f1(sum[k])}`+(target[k]?` из ${f1(target[k])}`:"");
-  if(validRandomTarget(target[k])&&sum[k]<target[k]*.8)below.push(name.toLowerCase());ul.append(li)});
- const note=document.createElement("small");
- const fs=[0,1,2,3,4].map(k=>set.reduce((a,p,i)=>a+(p.fixed?nutrient(p.f,k)*g[i]/100:0),0));
- const over=["калориям","белкам","жирам","углеводам","клетчатке"].filter((n,k)=>target[k]>0&&fs[k]>target[k]*1.05);
- const fixedNote=over.length?`Заданные порции уже превышают цель по ${over.join(", ")}. Уменьшите порцию или поднимите цель.`:"";
- const belowNote=below.length?`Недобор ниже 80% по ${below.join(", ")}. Это ближайший вариант: нажмите случайный подбор ещё раз или измените набор.`:"";
- note.textContent=[fixedNote,belowNote].filter(Boolean).join(" ")||"Все заданные цели выполнены: достигнуто не менее 80% от каждой цели.";
- out.append(ul,note);
- if(picked.some(p=>p.g>0)){const b=document.createElement("button");b.type="button";b.textContent="Добавить в черновик";
-  b.onclick=()=>{if(!activeMeal){activeMeal=$("pMeal").value}picked.filter(p=>p.g>0).forEach(p=>mealDraft.push({f:p.f.slice(),g:p.g,m:activeMeal,unit:"grams",pcs:null,pcG:null}));renderMealDraft();b.disabled=true;b.textContent="Добавлено в черновик"};out.append(b)}
-}
-// Роль продукта по тому, из чего складываются его калории
-function role(f){
- const k=f[1];if(k<=0)return"light";
- const p=f[2]*4/k,fa=f[3]*9/k,c=f[4]*4/k;
- if(/каш|овсянк/i.test(f[0]))return"carb"; // готовые каши — это гарнир, как гречка или рис
- if(f[5]&&p>=.25&&p>=c)return"protein";
- if(p>=.3&&p>=c)return"protein";
- if(fa>=.6)return"fat";
- if(/огур|помидор|морков|капуст|салат|яблок|банан|ягод|зелень/i.test(f[0])||(nutrient(f,4)>=2&&k<150&&c>=.5&&p<.25&&fa<.6))return"fiber";
- if(c>=.6)return k<100?"light":f[2]>=1?"carb":"sweet";
- return"light";
-}
-const ROLE_RU={protein:"белок",carb:"гарнир",fat:"жиры",fiber:"клетчатка",light:"добавка"};
-// Границы порции в калориях от цели приёма пищи, чтобы не было «тарелки творога и кусочка хлеба»
-const BOUNDS={protein:[.2,.55,300,60],carb:[.15,.55,300,150],fat:[.03,.22,40,5],fiber:[.03,.15,150,20],light:[.03,.2,300,50]};
-function bounded(f,K){
- const [lo,hi,gmax0,gmin]=BOUNDS[role(f)],dens=f[1]/100,gmax=f[5]?Math.min(gmax0,4*f[5]):gmax0;
- const min=Math.max(gmin,Math.round(lo*K/dens));
- const calculatedMax=f[5]?Math.min(gmax,4*f[5],Math.round(hi*K/dens)):Math.min(gmax,Math.round(hi*K/dens));
- return{f,min,max:Math.max(min,calculatedMax)};
-}
-// Набор из одного белкового продукта, одного гарнира и при необходимости добавки и источника жиров.
-function randomSet(list,target,fixedItems=[],manualItems=[]){
- target=[0,1,2,3,4].map(k=>validRandomTarget(target[k]));
- const kcal=target[0]>0?target[0]:4*(target[1]||0)+4*(target[3]||0)+9*(target[2]||0);
- if(kcal<=0)return null;
- const by={protein:[],carb:[],fat:[],fiber:[],light:[]},fixedNames=fixedItems.concat(manualItems).map(p=>p.f[0]),fixedRoles=fixedItems.concat(manualItems).map(p=>role(p.f));
- list.filter(f=>!fixedNames.includes(f[0])).forEach(f=>by[role(f)]?.push(f));
- const pick=a=>a[Math.floor(Math.random()*a.length)];
- const needCarb=!fixedRoles.includes("carb")&&(!target[3]||target[3]*4>=.15*kcal);
- const needProtein=!fixedRoles.includes("protein")&&(!target[1]||target[1]*4>=.1*kcal);
- const needFiber=target[4]>0&&!fixedRoles.includes("fiber");
-  const countCarbs=set=>set.filter(p=>role(p.f)==="carb").length;
- // вручную добавленные продукты обязательно попадают в приём пищи: заданные порции остаются, остальные подбираются до имеющегося количества
- const fixedSet=()=>{
-  let hasFixedCarb=false,hasManualCarb=false;
-  const fixed=fixedItems.flatMap(p=>{
-   if(role(p.f)==="carb"){if(hasFixedCarb)return[];hasFixedCarb=true}
-   return[{f:p.f,min:p.max,max:p.max,fixed:true}];
-  });
-  const manual=manualItems.flatMap(p=>{
-   if(role(p.f)==="carb"){if(hasFixedCarb||hasManualCarb)return[];hasManualCarb=true}
-   const b=bounded(p.f,kcal),lo=Math.min(b.min,p.max);
-   return[{f:p.f,min:lo,max:Math.max(lo,Math.min(b.max,p.max))}];
-  });
-  return fixed.concat(manual);
- };
- const good=[];let best=null,bestErr=Infinity;
- for(let t=0;t<600&&good.length<10;t++){
-  const set=fixedSet();
-  if(countCarbs(set)===0&&needCarb&&by.carb.length)set.push(bounded(pick(by.carb),kcal));
-  if(needProtein&&by.protein.length)set.push(bounded(pick(by.protein),kcal));
-  if(by.fat.length&&Math.random()<.5)set.push(bounded(pick(by.fat),kcal));
-  if(needFiber&&by.fiber.length)set.push(bounded(pick(by.fiber),kcal));
-  if(by.light.length&&Math.random()<.7&&kcal>=250)set.push(bounded(pick(by.light),kcal));
-  if(!set.length)continue;
-  if(new Set(set.map(p=>p.f[0])).size<set.length||set.some(p=>p.min>p.max))continue;
-  if(countCarbs(set)>1)continue;
-  const g=solve(set,target),used=set.map((p,i)=>({...p,g:g[i]}));
-  const err=Math.max(...[0,1,2,3,4].filter(k=>target[k]>0).map(k=>Math.abs(used.reduce((a,p)=>a+nutrient(p.f,k)*p.g/100,0)-target[k])/target[k]));
-  if(err<bestErr){bestErr=err;best=set}
-  const meets80=[0,1,2,3,4].filter(k=>target[k]>0).every(k=>{
-   const fact=used.reduce((a,p)=>a+nutrient(p.f,k)*p.g/100,0);
-   return Number.isFinite(fact)&&fact>=target[k]*.8;
-  });
-  if(meets80&&set.length>1)good.push(set);
- }
- return good.length?pick(good):best;
-}
-$("random").onclick=()=>{
- let target=[0,1,2,3,4].map(k=>validRandomTarget($("t"+k).value));
- if(!target.some(v=>v>0)){$("restMeal").click();target=[0,1,2,3,4].map(k=>validRandomTarget($("t"+k).value));if(!target.some(v=>v>0))return}
- const set=randomSet(foods().filter(f=>!S.black.includes(f[0])&&!($("pNoFast").checked&&isFast(f[0]))).map(f=>f.slice()),target,S.set.filter(p=>p.fixed),S.set.filter(p=>!p.fixed));
- if(!set){$("result").textContent="Не из чего выбирать. Добавьте продукты в список или уберите часть из чёрного списка.";return}
- showResult(set,target);
-};
-$("day").addEventListener("change",clearResult);
 const NAMES=["Ккал","Белки","Жиры","Углеводы","Клетчатка"];
 $("goalFields").innerHTML=MEALS.map((m,i)=>`<fieldset><legend>${m}</legend>${NAMES.map((n,k)=>`<label>${n}<input id="g${i}${k}" type="number" min="0" max="5000" step="any"></label>`).join("")}</fieldset>`).join("");
 function fillGoals(){MEALS.forEach((m,i)=>NAMES.forEach((n,k)=>$(`g${i}${k}`).value=S.goals[m]?.[k]??""))}
 $("goals").onsubmit=e=>{e.preventDefault();
  MEALS.forEach((m,i)=>S.goals[m]=NAMES.map((n,k)=>{const v=$(`g${i}${k}`).value;return v===""?null:+v}));
- save();clearResult();render();$("goalsMsg").textContent="Цели сохранены."};
-$("goalsReset").onclick=()=>{S.goals={};save();fillGoals();clearResult();render();$("goalsMsg").textContent="Свои цели сброшены."};
+ save();render();$("goalsMsg").textContent="Цели сохранены."};
+$("goalsReset").onclick=()=>{S.goals={};save();fillGoals();render();$("goalsMsg").textContent="Свои цели сброшены."};
 $("goals").oninput=()=>$("goalsMsg").textContent="";
 S.weightHistory=Array.isArray(S.weightHistory)?S.weightHistory:[];
 S.weightHistory=S.weightHistory.filter(r=>r&&r.date&&Number.isFinite(+r.weight)).map(r=>({date:String(r.date),weight:+r.weight}));
@@ -1603,8 +1394,8 @@ function renderWeight(){
 }
 function refreshAll(){
 if(S.prof)["sex","age","height","weight","act","goal"].forEach((id,i)=>$(id).value=S.prof[i]);
-$("t1d").checked=!!S.t1d;$("normMsg").textContent="";$("pNoFast").checked=S.noFast??!!S.t1d;$("pNoFast").onchange=()=>{S.noFast=$("pNoFast").checked;save()};$("carbDay").value=S.carbDay??"";
-fillGoals();fillFoods();render();renderSet();renderWeight();}
+$("t1d").checked=!!S.t1d;$("normMsg").textContent="";$("carbDay").value=S.carbDay??"";
+fillGoals();fillFoods();render();renderWeight();}
 refreshAll();
 $("reportPreset").value="today";setReportPreset();
 function openProfileSub(target){
@@ -1620,7 +1411,7 @@ function openProfileSub(target){
 }
 function switchScreen(target){
  document.querySelectorAll("[data-screen]").forEach(el=>{
-  const hiddenSub=["productsSubScreen","randomizerScreen","addFoodSection","addMealSubScreen","editMealSubScreen"].includes(el.id);
+  const hiddenSub=["productsSubScreen","addFoodSection","addMealSubScreen","editMealSubScreen"].includes(el.id);
   const visible=target==="profile"?el.id==="profileScreen":el.dataset.screen===target&&!hiddenSub;
   el.classList.toggle("activeScreen",visible);
  });
@@ -1633,20 +1424,12 @@ function switchScreen(target){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 let activeMeal=null,mealDraft=[];
-let randomizerOpen=false;
 function rehomeMealTools(){
- const add=$("addFoodSection"),randomizer=$("randomizerScreen"),anchor=$("addMealSubScreen");
+ const add=$("addFoodSection"),anchor=$("addMealSubScreen");
  if(add&&anchor){
   add.classList.remove("openBody");
   add.setAttribute("data-screen","diary");
   anchor.parentNode.insertBefore(add,anchor);
- }
- if(randomizer&&anchor){
-  randomizer.classList.remove("openBody");
-  randomizer.setAttribute("data-screen","diary");
-  const title=randomizer.querySelector("h2");
-  if(title)title.hidden=false;
-  anchor.parentNode.insertBefore(randomizer,anchor);
  }
 }
 function renderMealDraft(){
@@ -1661,7 +1444,7 @@ function renderMealDraft(){
   row.append(sp,remove);box.append(row);
  });
 }
-function openMealAdd(meal,randomizerOnly=false){
+function openMealAdd(meal){
  rehomeMealTools();
  if(!$("addMealSubScreen")||!$("addMealBody")||!$("addMealDraft")||!$("meal")||!$("addFoodSection"))return;
  activeMeal=meal||"Завтрак";mealDraft=[];
@@ -1674,33 +1457,6 @@ function openMealAdd(meal,randomizerOnly=false){
  $("addMealBody").append($("addFoodSection"));
  $("addFoodSection").removeAttribute("data-screen");
  $("addFoodSection").classList.add("openBody");
- const card=document.createElement("div");card.className="randomizerCard";
- const header=document.createElement("div");header.className="randomizerHeader";
- const title=document.createElement("h3");title.textContent="Рандомайзер";
- const toggle=document.createElement("button");
- toggle.type="button";toggle.className="randomizerToggle";toggle.setAttribute("aria-label","Развернуть рандомайзер");
- toggle.textContent="⌄";
- $("randomizerScreen").removeAttribute("data-screen");
- $("randomizerScreen").classList.add("openBody");
- const existingTitle=$("randomizerScreen").querySelector("h2");
- if(existingTitle)existingTitle.hidden=true;
- randomizerOpen=false;
- const body=document.createElement("div");body.className="randomizerBody is-collapsed";body.hidden=true;
- body.append($("randomizerScreen"));
- const setRandomizerOpen=open=>{
-  randomizerOpen=open;
-  body.hidden=!open;
-  body.classList.toggle("is-collapsed",!open);
-  toggle.textContent=open?"⌃":"⌄";
-  toggle.setAttribute("aria-label",(open?"Свернуть":"Развернуть")+" рандомайзер");
-  toggle.setAttribute("aria-expanded",open?"true":"false");
- };
- toggle.onclick=e=>{e.stopPropagation();setRandomizerOpen(!randomizerOpen)};
- header.onclick=()=>setRandomizerOpen(!randomizerOpen);
- header.append(title,toggle);
- card.append(header,body);
- $("addMealBody").append(card);
- if(randomizerOnly)card.scrollIntoView({behavior:"smooth",block:"start"});
  renderMealDraft();window.scrollTo({top:0,behavior:"smooth"});
 }
 function closeMealSub(){
@@ -1708,7 +1464,6 @@ function closeMealSub(){
  $("addMealSubScreen").classList.remove("activeSub");
  $("editMealSubScreen").classList.remove("activeSub");
  $("addFoodSection").classList.remove("openBody");
- $("randomizerScreen").classList.remove("openBody");
  rehomeMealTools();
  switchScreen("diary");
 }
@@ -1825,8 +1580,8 @@ $("openTransfer").onclick=()=>{$("transferScreen").open=true;$("transferScreen")
 switchScreen("profile");
 $("xcopy").onclick=async()=>{
  const cats=selectedTransferCategories(),sections={},names=[];
- if(cats.diary){sections.diary={days:S.days||{},done:S.done||{},set:S.set||[]};names.push("Данные дневника")}
- if(cats.profile){sections.profile={norm:S.norm,goals:S.goals||{},prof:S.prof,t1d:!!S.t1d,carbDay:S.carbDay??null,noFast:S.noFast,weightHistory:S.weightHistory||[],startWeight:S.startWeight??null,targetWeight:S.targetWeight??null};names.push("Данные профиля")}
+ if(cats.diary){sections.diary={days:S.days||{},done:S.done||{}};names.push("Данные дневника")}
+ if(cats.profile){sections.profile={norm:S.norm,goals:S.goals||{},prof:S.prof,t1d:!!S.t1d,carbDay:S.carbDay??null,weightHistory:S.weightHistory||[],startWeight:S.startWeight??null,targetWeight:S.targetWeight??null};names.push("Данные профиля")}
  if(cats.products){sections.products={own:S.own||[],hidden:S.hidden||[],black:S.black||[],fast:S.fast};names.push("База продуктов")}
  if(!names.length){$("xmsg").className="err";$("xmsg").textContent="Выберите хотя бы одну категорию данных.";return}
  const pkg={format:"kbju-transfer",version:1,categories:Object.keys(sections),sections};
@@ -1846,7 +1601,7 @@ function transferSectionsAvailable(d){
  if(d.format==="kbju-transfer"&&d.sections&&typeof d.sections==="object"){
   return["diary","profile","products"].filter(k=>Object.prototype.hasOwnProperty.call(d.sections,k));
  }
- const keys={diary:["days","done","set"],profile:["norm","goals","prof","t1d","carbDay","noFast","weightHistory","startWeight","targetWeight"],products:["own","hidden","black","fast"]};
+ const keys={diary:["days","done"],profile:["norm","goals","prof","t1d","carbDay","weightHistory","startWeight","targetWeight"],products:["own","hidden","black","fast"]};
  return["diary","profile","products"].filter(k=>keys[k].some(key=>Object.prototype.hasOwnProperty.call(d,key)));
 }
 $("xdata").oninput=()=>{
@@ -1868,20 +1623,18 @@ $("xfer").onsubmit=e=>{
  if(!available.length){$("xmsg").className="err";$("xmsg").textContent="В коде нет известных разделов для загрузки.";return}
  const legacy=d.format!=="kbju-transfer",sections=legacy?d:d.sections||{},loaded=[];
  if(cats.diary&&available.includes("diary")){
-  const src=legacy?{days:d.days||{},done:d.done||{},set:d.set||[]}:sections.diary||{};
+  const src=legacy?{days:d.days||{},done:d.done||{}}:sections.diary||{};
   S.days=src.days&&typeof src.days==="object"?src.days:{};
   S.done=src.done&&typeof src.done==="object"?src.done:{};
-  S.set=Array.isArray(src.set)?src.set:[];
   loaded.push("Данные дневника");
  }
  if(cats.profile&&available.includes("profile")){
-  const src=legacy?{norm:d.norm,goals:d.goals||{},prof:d.prof,t1d:d.t1d,carbDay:d.carbDay,noFast:d.noFast,weightHistory:d.weightHistory,targetWeight:d.targetWeight,startWeight:d.startWeight}:sections.profile||{};
+  const src=legacy?{norm:d.norm,goals:d.goals||{},prof:d.prof,t1d:d.t1d,carbDay:d.carbDay,weightHistory:d.weightHistory,targetWeight:d.targetWeight,startWeight:d.startWeight}:sections.profile||{};
   if(Object.prototype.hasOwnProperty.call(src,"norm"))S.norm=src.norm;
   if(Object.prototype.hasOwnProperty.call(src,"goals"))S.goals=src.goals&&typeof src.goals==="object"?src.goals:{};
   if(Object.prototype.hasOwnProperty.call(src,"prof"))S.prof=src.prof;
   if(Object.prototype.hasOwnProperty.call(src,"t1d"))S.t1d=!!src.t1d;
   if(Object.prototype.hasOwnProperty.call(src,"carbDay"))S.carbDay=src.carbDay??null;
-  if(Object.prototype.hasOwnProperty.call(src,"noFast"))S.noFast=src.noFast;
   if(Object.prototype.hasOwnProperty.call(src,"weightHistory"))S.weightHistory=Array.isArray(src.weightHistory)?src.weightHistory:[];
   if(Object.prototype.hasOwnProperty.call(src,"startWeight"))S.startWeight=src.startWeight??null;
   if(Object.prototype.hasOwnProperty.call(src,"targetWeight"))S.targetWeight=src.targetWeight??null;
@@ -1910,7 +1663,6 @@ $("xfer").onsubmit=e=>{
  }
  if(!loaded.length){$("xmsg").className="err";$("xmsg").textContent="Выбранные категории отсутствуют в вставленных данных.";return}
  (S.own||[]).forEach(normalizeFood);
- (S.set||[]).forEach(p=>normalizeFood(p.f));
  Object.values(S.days||{}).forEach(items=>(items||[]).forEach(it=>normalizeFood(it.f)));
  save();refreshAll();
  $("xmsg").className="";
