@@ -422,7 +422,7 @@ body{background:#10182a}
  <small id="xAvailable" aria-live="polite"></small>
  <small id="xmsg" aria-live="polite"></small>
 </details>
-<p class="note">Клетчатка в стандартной базе указана приблизительно; для точности сверяйте упаковку. Значения продуктов в списке средние и приблизительные. Записи хранятся только на этом устройстве. Версия приложения: 2.1.</p>
+<p class="note">Клетчатка в стандартной базе указана приблизительно; для точности сверяйте упаковку. Значения продуктов в списке средние и приблизительные. Записи хранятся только на этом устройстве. Версия приложения: 2.2.</p>
 </main>
 <nav class="bottomNav" aria-label="Основная навигация">
  <button type="button" class="navBtn active" data-target="profile" aria-label="Я"><span>●</span><span>Я</span></button>
@@ -916,17 +916,17 @@ function mealProgress(ms,goal){
 function macroProgress(factValue,targetValue){
  const fact=Number.isFinite(+factValue)?Math.max(0,+factValue):0;
  const target=Number.isFinite(+targetValue)?+targetValue:0;
- if(target<=0)return{st:"ok",pct:0};
+ if(target<=0)return{st:"ok",pct:0,fill:0};
  const pct=fact/target*100;
- return{st:pct>120?"over":pct<80?"under":"ok",pct};
+ return{st:pct>120?"over":pct<80?"under":"ok",pct,fill:Math.max(0,Math.min(100,Math.round(pct)))};
 }
 const show=v=>v??"—";
 function renderNorms(){
  const box=$("mealNorms");
- if(!MEALS.some(mealNorm)){box.innerHTML="<small>Задайте свои цели ниже или рассчитайте норму в разделе «Рассчитать мою норму».</small>";return}
+ if(!MEALS.some(m=>[0,1,2,3,4].some(k=>base(m,k)!=null))){box.innerHTML="<small>Задайте свои цели ниже или рассчитайте норму в разделе «Рассчитать мою норму».</small>";return}
  box.innerHTML='<div class="scroll"><table class="num"><tr><th>Приём пищи</th><th>Ккал</th><th>Б, г</th><th>Ж, г</th><th>У, г</th><th>Клетчатка, г</th><th>ХЕ</th></tr>'+
-  Object.keys(SHARE).map(m=>`<tr><td>${m==="Перекус"?"Перекус/Другое":m}</td>${(mealNorm(m)||[null,null,null,null,null]).map(v=>`<td>${show(v)}</td>`).join("")}<td>${xe((mealNorm(m)||[])[3])}</td></tr>`).join("")+
-  '</table></div><small>Недобор и перебор переносятся только из подтверждённых приёмов пищи и делятся поровну между всеми последующими. Предыдущие цели не меняются, а цель не опускается ниже половины обычной. Без своих целей дневная норма делится так: завтрак 25%, обед 35%, перекус 15%, ужин 25%.'+(S.t1d?' Углеводы при диабете 1 типа делятся иначе (25/30/15/30%) и не переносятся между приёмами пищи. 1 ХЕ принята за 12 г углеводов.':'')+'</small>';
+  Object.keys(SHARE).map(m=>`<tr><td>${m==="Перекус"?"Перекус/Другое":m}</td>${[0,1,2,3,4].map(k=>{const value=base(m,k);return `<td>${value==null?"—":f1(value)}</td>`}).join("")}<td>${xe(base(m,3))}</td></tr>`).join("")+
+  '</table></div><small>Показаны базовые цели на приёмы пищи без корректировки на перебор или недобор. Перерасчёт применяется только в разделе «Съедено» дневника. Без своих целей дневная норма делится так: завтрак 25%, обед 35%, перекус 15%, ужин 25%.'+(S.t1d?' Углеводы при диабете 1 типа делятся иначе (25/30/15/30%) и не переносятся между приёмами пищи. 1 ХЕ принята за 12 г углеводов.':'')+'</small>';
 }
 function renderDiaryWeek(){
  const selected=dateFromString($("day").value)||new Date();
@@ -950,7 +950,9 @@ function renderDiarySummary(sum){
  const eaten=Number.isFinite(+sum[0])?Math.max(0,+sum[0]):0;
  const left=kcalGoal>0?Math.max(0,kcalGoal-eaten):null;
  const pct=kcalGoal>0?Math.round(eaten/kcalGoal*100):null;
- const fill=kcalGoal>0?Math.max(0,Math.min(100,Math.round(pct))):0;
+ const calorieProgress=macroProgress(eaten,kcalGoal);
+ const fill=calorieProgress.fill;
+ const status=calorieProgress.st;
  const protein=Number.isFinite(+sum[1])?Math.max(0,+sum[1]):0;
  const fat=Number.isFinite(+sum[2])?Math.max(0,+sum[2]):0;
  const carbs=Number.isFinite(+sum[3])?Math.max(0,+sum[3]):0;
@@ -971,7 +973,7 @@ function renderDiarySummary(sum){
     <div class="diarySummaryLine"><span>% от цели по калориям</span><strong>${pct==null?"—":pct+"%"}</strong></div>
     <div class="diarySummaryLine"><span>Цель по калориям</span><strong>${kcalGoal>0?f1(kcalGoal)+" ккал":"не задана"}</strong></div>
    </div>
-   <span class="bar pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${fill}" aria-label="Выполнение цели калорий"><i style="width:${fill}%"></i></span>
+   <span class="bar pbar st-${status}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${fill}" aria-label="Выполнение цели калорий"><i style="width:${fill}%"></i></span>
    <div class="diaryMacroGrid">
     <div><span>Всего Жиров</span><strong>${f1(fat)} г</strong></div>
     <div><span>Всего Углеводов</span><strong>${f1(carbs)} г</strong></div>
@@ -1045,7 +1047,14 @@ function render(){
   actions.className="foodActions";
   edit.type="button";edit.className="edit";edit.textContent="Изменить";edit.setAttribute("aria-label","Редактировать "+it.f[0]);edit.onclick=()=>openEdit(it);
   b.className="del";b.textContent="×";b.setAttribute("aria-label","Удалить "+it.f[0]);
-  b.onclick=()=>{items.splice(items.indexOf(it),1);save();render()};
+  b.onclick=()=>{
+   const index=items.indexOf(it);
+   if(index>=0)items.splice(index,1);
+   if(MEALS.includes(meal)&&(S.done[day]||{})[meal]){
+    delete S.done[day][meal];
+   }
+   save();render();
+  };
   actions.append(edit,b);li.append(sp,actions);
   (collapse?collapse.querySelector(".mealFoodList"):ul).append(li);
  });
@@ -1054,8 +1063,9 @@ function render(){
  const t=$("totals");t.textContent="";
  ["Калории","Белки","Жиры","Углеводы","Клетчатка"].forEach((name,k)=>{
   const n=dayNorm(k)??(S.norm&&S.norm[k]),u=k?"г":"ккал",d=document.createElement("div");
-  d.className="m num"+(n&&sum[k]>n?" over":"");
-  d.innerHTML=`<div><span>${name}</span><span>${f1(sum[k])}${n?" из "+n:""} ${u}</span></div>`+(n?`<span class="bar"><i style="width:${Math.min(100,sum[k]/n*100)}%"></i></span>`:"");
+  const progress=n!=null&&n>0?macroProgress(sum[k],n):null;
+  d.className="m num"+(progress?` st-${progress.st}`:"");
+  d.innerHTML=`<div><span>${name}</span><span>${f1(sum[k])}${n?" из "+n:""} ${u}</span></div>`+(progress?`<span class="bar pbar st-${progress.st}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress.fill}" aria-label="Выполнение цели: ${name}"><i style="width:${progress.fill}%"></i></span>`:"");
   t.append(d)});
  renderDiarySummary(sum);
  $("normNote").textContent=S.norm||[0,1,2,3,4].some(k=>dayNorm(k)!=null)?"":"Чтобы видеть остаток до нормы, рассчитайте её ниже.";
